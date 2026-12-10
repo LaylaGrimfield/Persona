@@ -5,14 +5,15 @@ const pi=Math.PI, clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 function shade(h,k){return "rgb("+rgb(h).map(v=>Math.round(clamp(v*k,0,255))).join(",")+")";}
 class Renderer{
- constructor(canvas){this.canvas=canvas;this.ctx=canvas.getContext("2d");this.yaw=0;this.pitch=0;this.zoom=1;this.focus=null;this.images=new Map();this.character=null;this.assets=[];this.pending=false;
+ constructor(canvas){this.canvas=canvas;this.ctx=canvas.getContext("2d");this.yaw=0;this.pitch=0;this.zoom=1;this.focus=null;this.mannequin=false;this.images=new Map();this.character=null;this.assets=[];this.pending=false;
   let drag=null;canvas.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);});
   canvas.addEventListener("pointermove",e=>{if(!drag)return;this.yaw+=(e.clientX-drag[0])*.012;this.pitch=clamp(this.pitch+(e.clientY-drag[1])*.008,-.65,.65);drag=[e.clientX,e.clientY];this.request();});
   for(const t of ["pointerup","pointercancel","lostpointercapture"])canvas.addEventListener(t,()=>drag=null);
   canvas.addEventListener("wheel",e=>{e.preventDefault();this.zoom=clamp(this.zoom*Math.exp(-e.deltaY*.001),.65,2.4);this.request();},{passive:false});
   new ResizeObserver(()=>this.request()).observe(canvas);
  }
- set(c,a){this.character=c;this.assets=a;this.request();}
+ set(c,a){if(this.character?.id!==c?.id||!c||c.age<18)this.mannequin=false;this.character=c;this.assets=a;this.request();}
+ setMannequin(enabled){this.mannequin=!!enabled&&Number(this.character?.age)>=18;this.request();return this.mannequin;}
  camera(yaw,pitch=0,zoom=1,focus=null){this.yaw=yaw;this.pitch=pitch;this.zoom=zoom;this.focus=focus;this.request();}
  request(){if(this.pending)return;this.pending=true;requestAnimationFrame(()=>{this.pending=false;this.draw();});}
  transform(p){let [x,y,z]=p;y-=(this.centerY??.92);const a=this.yaw,b=this.pitch;const X=x*Math.cos(a)+z*Math.sin(a),Z=-x*Math.sin(a)+z*Math.cos(a);return [X,y*Math.cos(b)-Z*Math.sin(b),y*Math.sin(b)+Z*Math.cos(b)];}
@@ -30,7 +31,7 @@ class Renderer{
  // Closed clothing volume defined by horizontal elliptical cross-sections.
  garment(rings,color,res=28){
   for(let i=0;i<rings.length-1;i++)for(let j=0;j<res;j++){
-   const point=(ring,k)=>{const [y,rx,rz]=ring,t=k*2*pi/res;return [rx*Math.cos(t),y,rz*Math.sin(t)];};
+   const point=(ring,k)=>{const [y,rx,rz,front=0]=ring,t=k*2*pi/res;return [rx*Math.cos(t),y,rz*Math.sin(t)+front*Math.max(0,Math.sin(t))**2];};
    const ps=[point(rings[i],j),point(rings[i+1],j),point(rings[i+1],j+1),point(rings[i],j+1)];
    const angle=(j+.5)*2*pi/res,v=this.transform([Math.cos(angle),(this.centerY??.92),Math.sin(angle)]);
    if(v[2]<-.04)continue;
@@ -55,25 +56,26 @@ class Renderer{
   const tall=clamp(ch.height/170,.55,1.5),mass=clamp(Math.sqrt(ch.weight/65)/Math.sqrt(tall),.65,1.9),body=mass*(.85+ch.build*.003),frame=ch.frame==="feminine"?1:ch.frame==="masculine"?-1:0,shoulder=(.20+ch.shoulders*.0015-frame*.022)*body,hip=(.16+ch.hips*.0012+frame*.025)*body,waist=(.13+(ch.waist??50)*.0011-frame*.018)*body;
   const face=.105*(.8+ch.faceWidth*.004), eye=.018*(.65+ch.eyeSize*.007), nose=.022*(.65+ch.noseSize*.007),jaw=face*(.70+(ch.jawWidth??50)*.0035-frame*.045),lip=.026+(ch.lipShape??50)*.00012;
   const el=(x,y,z,rx,ry,rz,col,res)=>this.ellipsoid(x,y*tall,z,rx,ry*tall,rz,col,res);
-  const skin=ch.skin, top=ch.top, pants=ch.bottom, shoes=ch.shoes;
+  const mannequin=this.mannequin&&Number(ch.age)>=18, skin=mannequin?"#b5b8bf":ch.skin, top=mannequin?skin:ch.top, pants=mannequin?skin:ch.bottom, shoes=mannequin?skin:ch.shoes;
+  const bust=ch.age>=18?clamp(ch.bust??27,0,100)/100:0, projection=body*(.018+bust*.09);
   // All torso and upper/lower leg geometry is clothing, not exposed body geometry.
-  this.garment([[.91,hip*.87,.117*body],[1.00,waist,.108*body],[1.10,waist,.110*body],[1.22,shoulder*.86,.137*body],[1.32,shoulder,.123*body],[1.39,shoulder*.79,.09*body],[1.43,.052,.054]].map(([y,x,z])=>[y*tall,x,z]),top);
+  this.garment([[.91,hip*.87,.117*body,0],[1.00,waist,.108*body,0],[1.10,waist,.110*body,projection*.12],[1.17,shoulder*.77,.125*body,projection*.65],[1.23,shoulder*.86,.137*body,projection],[1.28,shoulder*.94,.132*body,projection*.64],[1.32,shoulder,.123*body,projection*.18],[1.39,shoulder*.79,.09*body,0],[1.43,.052,.054,0]].map(([y,x,z,front])=>[y*tall,x,z,front]),top);
   el(0,.92,0,hip,.15,.13*body,pants);
   el(0,1.43,0,.053,.10,.058,skin);
   for(const side of [-1,1]){
    const x=side*shoulder*.98, leg=side*hip*.53;
    el(x,1.29,0,.079*body,.15,.08*body,top);
-   const sleeve=ch.outfit==="formal"||ch.outfit==="adventure";
+   const sleeve=!mannequin&&(ch.outfit==="formal"||ch.outfit==="adventure");
    el(x*1.12,1.09,0,.066*body,.17,.069*body,sleeve?top:skin);
    el(x*1.25,.87,0,.055*body,.14,.054*body,sleeve?top:skin);
    el(x*1.28,.72,.01,.046,.078,.045,skin);
    el(leg,.68,0,.095*body,.29,.098*body,pants);
    el(leg,.30,0,.073*body,.24,.080*body,pants);
-   el(leg,.072,.045,.089*body,.073,.15*body,shoes);
+   el(leg,.072,.045,.089*body,.073,mannequin?.105*body:.15*body,shoes);
   }
-  if(ch.outfit==="formal"){el(0,1.26,.126*body,.029,.145,.013,"#d1d5dc");el(0,1.25,.143*body,.015,.11,.015,pants);}
-  if(ch.outfit==="adventure")el(0,.98,.12*body,hip*.9,.035,.038,"#6b4d34");
-  if(ch.outfit==="athletic")for(const sign of [-1,1])el(sign*shoulder*.7,1.19,.10*body,.022,.18,.018,"#a4b9b3");
+  if(!mannequin&&ch.outfit==="formal"){el(0,1.26,.126*body,.029,.145,.013,"#d1d5dc");el(0,1.25,.143*body,.015,.11,.015,pants);}
+  if(!mannequin&&ch.outfit==="adventure")el(0,.98,.12*body,hip*.9,.035,.038,"#6b4d34");
+  if(!mannequin&&ch.outfit==="athletic")for(const sign of [-1,1])el(sign*shoulder*.7,1.19,.10*body,.022,.18,.018,"#a4b9b3");
   el(0,1.65,0,face,.116,.10,skin,24);
   el(0,1.575,.004,jaw,.080,.087,skin,24);
   for(const sign of [-1,1]){
@@ -93,8 +95,8 @@ class Renderer{
    if(ch.hairStyle==="wavy"){for(const sign of [-1,1])for(let j=0;j<5;j++)el(sign*(face*.86+Math.sin(j*1.7)*.017),1.69-j*.07,-.044,.045,.065,.085,ch.hair);}
   }
   const slots={"left-ear":[-face,1.60,.022],"right-ear":[face,1.60,.022],"nose":[.018,1.615,.127],"left-brow":[-face*.44,1.70,.099],"right-brow":[face*.44,1.70,.099],"left-cheek":[-face*.68,1.60,.079],"right-cheek":[face*.68,1.60,.079],"left-forearm":[-shoulder*1.25,.87,.056*body],"right-forearm":[shoulder*1.25,.87,.056*body],"left-hand":[-shoulder*1.28,.72,.056],"right-hand":[shoulder*1.28,.72,.056],"neck":[0,1.45,.058]};
-  for(const a of ch.attachments){const asset=this.assets.find(x=>x.id===a.assetId),p=slots[a.slot];if(!asset||!p)continue;if(asset.type==="tattoo"&&a.slot.includes("forearm")&&["formal","adventure"].includes(ch.outfit))continue;this.decal([p[0],p[1]*tall,p[2]],a,asset);}
-  this.items.sort((a,b)=>a.z-b.z).forEach(i=>i.draw());c.fillStyle="#a0b0ba";c.font="12px system-ui";c.textAlign="left";c.fillText(ch.height+" cm  /  "+ch.weight+" kg",14,h-16);
+  for(const a of ch.attachments){const asset=this.assets.find(x=>x.id===a.assetId),p=slots[a.slot];if(!asset||!p)continue;if(!mannequin&&asset.type==="tattoo"&&a.slot.includes("forearm")&&["formal","adventure"].includes(ch.outfit))continue;this.decal([p[0],p[1]*tall,p[2]],a,asset);}
+  this.items.sort((a,b)=>a.z-b.z).forEach(i=>i.draw());c.fillStyle="#a0b0ba";c.font="12px system-ui";c.textAlign="left";c.fillText((mannequin?"FORM STUDY  /  ":"")+ch.height+" cm  /  "+ch.weight+" kg",14,h-16);
  }
  export(){this.draw();return this.canvas.toDataURL("image/png");}
 }
