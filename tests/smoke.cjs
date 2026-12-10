@@ -122,3 +122,18 @@ assert.equal(M.character({eyeStyle:"invalid",animeIntensity:999}).animeIntensity
 assert.equal(M.character({expression:"invalid"}).expression,"neutral");
 assert.equal(M.normalize({version:1,characters:[custom],assets:[],active:custom.id}).characters[0].eyeStyle,"sharp");
 console.log("PASS: "+customizationCases+" anime preset, expression and view combinations.");
+
+const atlas=M.initial(),person2=M.character({name:"Second"}),person3=M.character({name:"Third"});
+atlas.characters.push(person2,person3);
+const link=M.addRelationship(atlas,{from:atlas.characters[0].id,to:person2.id,type:"friend",label:"Trusted friend",reverseLabel:"Old friend",trust:85,events:[{title:"First meeting",date:"Chapter 1"}]});
+M.addRelationship(atlas,{from:person2.id,to:person3.id,type:"rival",trust:-80});
+assert.equal(M.linked(atlas,person2.id).length,2);
+assert.throws(()=>M.addRelationship(atlas,{from:person2.id,to:person2.id}));
+assert.throws(()=>M.addRelationship(atlas,{from:person2.id,to:"missing"}));
+const recovered=M.normalize(JSON.parse(JSON.stringify(atlas)));
+assert.equal(recovered.links.length,2);assert.equal(recovered.links[0].events[0].title,"First meeting");assert.equal(recovered.links[0].reverseLabel,"Old friend");
+assert.equal(M.normalize({...atlas,links:[...atlas.links,link,{from:"missing",to:person2.id}]}).links.length,2);
+M.removeCharacter(recovered,person2.id);assert.equal(recovered.links.length,0);assert.equal(recovered.characters.length,2);
+assert.equal(M.normalize({version:1,characters:[c],assets:[]}).links.length,0);
+validate(V.portrait(c,[]));assert.match(V.portrait(c,[]),/width="150" height="155"/);
+console.log("PASS: relationship creation, directed roles, timeline persistence, orphan cleanup, legacy migration and portrait rendering.");
