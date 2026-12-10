@@ -2,7 +2,7 @@
 (function(){
 "use strict";
 const M=globalThis.PersonaModel,$=id=>document.getElementById(id),renderer=new PersonaRenderer($("vector-sheet"));
-let state,tab="appearance",assetEdit=null,saveChain=Promise.resolve(),revision=0,workspace="studio",selectedLink=null,graphFilter="all",graphScope="connected",avatarStudio=null,avatarPromise=null,avatarRequest=0;
+let state,tab="appearance",assetEdit=null,saveChain=Promise.resolve(),revision=0,workspace="layered",selectedLink=null,graphFilter="all",graphScope="connected",avatarStudio=null,avatarPromise=null,avatarRequest=0;
 const e=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 const btn=(text,handler,cls)=>{const n=e("button",text,cls);n.type="button";n.addEventListener("click",handler);return n;};
 const active=()=>state?.characters.find(c=>c.id===state.active);
@@ -21,10 +21,10 @@ function field(parent,label,obj,key,config={},changed=()=>{persist();updatePrevi
  if(config.type==="number")input.addEventListener("change",()=>input.value=obj[key]);
  wrap.append(input);parent.append(wrap);return input;
 }
-function updatePreview(){const c=active();$("preview-name").textContent=c?.name||"No character selected";renderer.set(c,state.assets);const b=$("mannequin");b.disabled=!c||c.age<18;b.textContent=renderer.mannequin?"Clothed view":"Form study";b.setAttribute("aria-pressed",String(renderer.mannequin));}
+function updatePreview(){const c=active();if(workspace==="layered"){renderLayered();return;}$("preview-name").textContent=c?.name||"No character selected";renderer.set(c,state.assets);const b=$("mannequin");b.disabled=!c||c.age<18;b.textContent=renderer.mannequin?"Clothed view":"Form study";b.setAttribute("aria-pressed",String(renderer.mannequin));}
 function list(){const chars=$("characters"),assets=$("assets"),q=$("search").value.toLowerCase();chars.replaceChildren();assets.replaceChildren();
  for(const c of state.characters.filter(x=>[x.name,x.world,x.species,x.ethnicity].join(" ").toLowerCase().includes(q))){
- const b=btn("",()=>{state.active=c.id;assetEdit=null;persist();render();},"entry"+(state.active===c.id&&!assetEdit?" active":""));const sw=e("span",undefined,"swatch portrait");sw.innerHTML=PersonaVector.portrait(c,state.assets,'library-'+chars.children.length);const t=e("span");t.append(e("strong",c.name||"Unnamed"),e("small",[c.world||c.species,M.linked(state,c.id).length+" links"].join(" · ")));b.append(sw,t);chars.append(b);}
+ const b=btn("",()=>{state.active=c.id;assetEdit=null;persist();render();},"entry"+(state.active===c.id&&!assetEdit?" active":""));const sw=e("span",undefined,"swatch portrait");sw.innerHTML=PersonaLayers.portrait(c,state.assets,'library-'+chars.children.length);const t=e("span");t.append(e("strong",c.name||"Unnamed"),e("small",[c.world||c.species,M.linked(state,c.id).length+" links"].join(" · ")));b.append(sw,t);chars.append(b);}
  if(!chars.children.length)chars.append(e("p","No matching characters","empty"));
  for(const a of state.assets){const b=btn("",()=>{assetEdit=a.id;render();},"entry"+(assetEdit===a.id?" active":""));const sw=e("span",undefined,"swatch");sw.style.background=a.color;const t=e("span");t.append(e("strong",a.name||"Unnamed asset"),e("small",a.type+" · "+a.design));b.append(sw,t);assets.append(b);}
 }
@@ -34,6 +34,18 @@ function renderEditor(){const parent=$("fields"),c=active(),a=state.assets.find(
  const f=(label,key,opts)=>field(parent,label,c,key,opts,()=>{persist();updatePreview();if(["name","world","age","species","ethnicity","skin","hair","top"].includes(key))list();});
  const n=(label,key,min,max)=>f(label,key,{type:"number",min,max,step:1});
  const r=(label,key)=>f(label,key,{type:"range",min:0,max:100,step:1});
+ if(workspace==="layered"&&["appearance","body","wardrobe"].includes(tab)){
+  const refresh=()=>{persist();renderLayered();const selected=$("characters").querySelector(".entry.active .portrait");if(selected)selected.innerHTML=PersonaLayers.portrait(c,state.assets,"selected-thumb");};
+  const f=(label,key,opts)=>field(parent,label,c,key,opts,refresh);
+  const range=(label,key)=>f(label,key,{type:"range",min:0,max:100,step:1});
+  if(tab==="appearance"){
+   parent.append(e("p","Select independently authored art parts. The front and portrait use the same character.","muted small"));
+   f("Skin colour","skin",{type:"color"});f("Eye shape","eyeStyle",{options:M.eyeStyles});range("Eye size","eyeSize");f("Eye colour","eyes",{type:"color"});f("Expression","expression",{options:M.expressions});f("Hair style","hairStyle",{options:M.styles});f("Hair colour","hair",{type:"color"});
+  }
+  if(tab==="body"){parent.append(e("p","The starter pack has three shared body and garment width variants. Existing measurements remain in the character profile.","muted small"));range("Build","build");f("Height (profile cm)","height",{type:"number",min:60,max:300,step:1});f("Weight (profile kg)","weight",{type:"number",min:10,max:500,step:1});}
+  if(tab==="wardrobe"){f("Outfit","outfit",{options:M.outfits});f("Top colour","top",{type:"color"});f("Bottom colour","bottom",{type:"color"});f("Shoe colour","shoes",{type:"color"});}
+  return;
+ }
  if(tab==="identity"){f("Name","name");n("Age","age",0,10000);f("Pronouns","pronouns");f("Gender","gender");f("Ethnicity / heritage","ethnicity");f("Species","species");f("World / setting","world");f("Occupation","occupation");}
  if(tab==="body"){f("Body frame","frame",{options:[{value:"feminine",label:"Feminine"},{value:"neutral",label:"Neutral"},{value:"masculine",label:"Masculine"}]});n("Height (cm)","height",60,300);n("Weight (kg)","weight",10,500);r("Build","build");r("Muscle tone","muscleTone");r("Leg length","legLength");r("Arm length","armLength");r("Shoulder width","shoulders");r("Hip width","hips");r("Waist width","waist");if(c.age>=18){
  const sizing=e("div",undefined,"asset-box");sizing.append(e("strong","Bust & EU bra size"));
@@ -62,6 +74,25 @@ function assetEditor(parent,a){const refresh=()=>{persist();list();updatePreview
  const count=state.characters.filter(c=>c.attachments.some(x=>x.assetId===a.id)).length;parent.append(e("p","Used by "+count+" character(s). Changes apply to all linked characters.","muted small"),btn("Return to character",()=>{assetEdit=null;render();}),btn("Delete asset",()=>{if(!confirm("Delete this asset and remove all of its attachments?"))return;state.assets=state.assets.filter(x=>x.id!==a.id);for(const c of state.characters)c.attachments=c.attachments.filter(x=>x.assetId!==a.id);assetEdit=null;persist();render();},"danger"));
 }
 function characterName(id){return state.characters.find(c=>c.id===id)?.name||"Unknown";}
+let layeredView="front";
+function renderLayered(){
+ const c=active(),status=$("layer-status");$("layer-name").textContent=c?.name||"No character selected";
+ if(!c){$("layer-full").replaceChildren();$("layer-portrait").replaceChildren();status.textContent="Create a character to begin.";return;}
+ const v=PersonaLayers.recipe(c);
+ $("layer-full").innerHTML=PersonaLayers.compose(c,state.assets,{namespace:"main-layer"});
+ $("layer-portrait").innerHTML=PersonaLayers.compose(c,state.assets,{view:"portrait",namespace:"portrait-layer"});
+ status.textContent="Core Anime · "+v.bodyPreset+" build · "+c.hairStyle+" · "+c.outfit+" · Front and portrait";
+}
+async function exportLayer(format,view){
+ const c=active();if(!c)return;
+ try{
+  const svg=PersonaLayers.compose(c,state.assets,{view,transparent:true,namespace:"export"});
+  const name=nameFile(c.name)+"-"+view;
+  if(format==="svg"){download(name+".svg",new Blob([svg],{type:"image/svg+xml"}));return;}
+  const url=URL.createObjectURL(new Blob([svg],{type:"image/svg+xml"}));
+  try{const img=new Image();img.src=url;await img.decode();const canvas=document.createElement("canvas");canvas.width=img.naturalWidth*3;canvas.height=img.naturalHeight*3;canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));if(!blob)throw Error("PNG conversion failed.");download(name+".png",blob);}finally{URL.revokeObjectURL(url);}
+ }catch(err){alert("Export failed: "+err.message);}
+}
 let generationBusy=false;
 const generationKeys=["height","build","shoulders","legLength","skin","hairStyle","hair","hairVolume","eyeStyle","eyeSize","eyes","jawWidth","noseSize","lipShape","outfit","top","bottom"];
 const localGenerator=()=>["127.0.0.1","localhost"].includes(location.hostname)&&location.port==="8765";
@@ -107,7 +138,7 @@ async function openAvatar(){
   engine.visible=true;await engine.select(active());if(seq===avatarRequest&&workspace==="avatar")engine.show();
  }catch(e){if(seq===avatarRequest)$("avatar-status").textContent="3D studio unavailable: "+e.message;}
 }
-function switchWorkspace(next){workspace=next;document.querySelectorAll("[data-workspace]").forEach(b=>{b.classList.toggle("active",b.dataset.workspace===next);b.setAttribute("aria-pressed",String(b.dataset.workspace===next));});$("studio-workspace").hidden=next!=="studio";$("editor-workspace").hidden=next!=="studio";$("relationship-workspace").hidden=next!=="relationships";$("avatar-workspace").hidden=next!=="avatar";$("app-main").classList.toggle("relationship-mode",next!=="studio");if(next!=="avatar"){avatarRequest++;if(avatarStudio){avatarStudio.visible=false;avatarStudio.hide();}}if(next==="relationships")renderRelationships();else if(next==="avatar")openAvatar();else updatePreview();}
+function switchWorkspace(next){workspace=next;document.querySelectorAll("[data-workspace]").forEach(b=>{b.classList.toggle("active",b.dataset.workspace===next);b.setAttribute("aria-pressed",String(b.dataset.workspace===next));});$("layer-workspace").hidden=next!=="layered";$("studio-workspace").hidden=next!=="studio";$("editor-workspace").hidden=!["studio","layered"].includes(next);$("relationship-workspace").hidden=next!=="relationships";$("avatar-workspace").hidden=next!=="avatar";$("app-main").classList.toggle("relationship-mode",!["studio","layered"].includes(next));if(next!=="avatar"){avatarRequest++;if(avatarStudio){avatarStudio.visible=false;avatarStudio.hide();}}if(next==="relationships")renderRelationships();else if(next==="avatar")openAvatar();else{renderEditor();updatePreview();}}
 function renderRelationships(){
  const host=$("relationship-graph"),details=$("relationship-details"),rows=$("relationship-list"),focus=active();
  host.replaceChildren();details.replaceChildren();rows.replaceChildren();
@@ -180,6 +211,9 @@ function init(){
  document.querySelectorAll("[data-avatar-view]").forEach(b=>b.onclick=()=>{avatarStudio?.setView(b.dataset.avatarView);document.querySelectorAll("[data-avatar-view]").forEach(x=>x.classList.toggle("active",x===b));});
  $("avatar-png").onclick=async()=>{try{if(!avatarStudio)throw Error("Open a model first.");download(nameFile(active()?.name)+"-3d.png",await avatarStudio.screenshot());}catch(e){alert(e.message);}};
  $("avatar-source").onclick=async()=>{try{if(!avatarStudio)throw Error("Open a model first.");const data=await avatarStudio.exportModel();download(data.name,data.blob);}catch(e){alert(e.message);}};
- render();switchWorkspace("avatar");}
+ $("layer-png").onclick=()=>exportLayer("png","front");
+ $("layer-svg").onclick=()=>exportLayer("svg","front");
+ $("layer-portrait-png").onclick=()=>exportLayer("png","portrait");
+ render();switchWorkspace("layered");}
 M.load().then(s=>{state=s;init();persist();}).catch(err=>{$("status").textContent="Library unavailable: "+err.message;document.querySelectorAll("button").forEach(b=>b.disabled=true);});
 })();
