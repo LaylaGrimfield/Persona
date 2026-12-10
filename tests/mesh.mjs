@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { proportions, geometryPlan, loft } from "../src/mesh-studio.mjs";
+import { proportions, geometryPlan, loft, unifiedShell } from "../src/mesh-studio.mjs";
 const keys=["build","shoulders","waist","hips","legLength","armLength","animeIntensity","faceWidth","jawWidth","eyeSize","hairVolume"];
 let count=0;
 for(const height of [140,165,210])for(const key of keys)for(const value of [0,50,100]){
@@ -35,3 +35,27 @@ for(const part of detailed.parts){
  assert.ok(volume>0,part.name+" outward winding");
 }
 console.log("PASS: sculpted head, separate fingers, tapered hair, bald selection and outward mesh winding.");
+
+
+function inspectShell(shell){
+ const n=shell.positions.length/3,edges=new Map(),parent=Array.from({length:n},(_,i)=>i);
+ const root=a=>{while(parent[a]!==a){parent[a]=parent[parent[a]];a=parent[a];}return a;};
+ const connect=(a,b)=>{parent[root(a)]=root(b);};
+ for(let i=0;i<shell.indices.length;i+=3){
+  const tri=shell.indices.slice(i,i+3);assert.equal(new Set(tri).size,3);
+  for(let j=0;j<3;j++){const a=tri[j],b=tri[(j+1)%3];assert.ok(a>=0&&a<n&&b>=0&&b<n);const key=Math.min(a,b)*n+Math.max(a,b);edges.set(key,(edges.get(key)||0)+1);connect(a,b);}
+ }
+ assert.ok(shell.positions.every(Number.isFinite));
+ assert.ok([...edges.values()].every(x=>x===2),"watertight edge incidence");
+ assert.equal(new Set(parent.map((_,i)=>root(i))).size,1,"connected main shell");
+ assert.equal(shell.groups.reduce((n,g)=>n+g.count,0),shell.indices.length);
+ assert.ok(shell.groups.every(g=>g.count>0));
+ let volume=0;const xyz=shell.positions;
+ for(let i=0;i<shell.indices.length;i+=3){const a=shell.indices[i]*3,b=shell.indices[i+1]*3,c=shell.indices[i+2]*3;volume+=xyz[a]*(xyz[b+1]*xyz[c+2]-xyz[b+2]*xyz[c+1])+xyz[a+1]*(xyz[b+2]*xyz[c]-xyz[b]*xyz[c+2])+xyz[a+2]*(xyz[b]*xyz[c+1]-xyz[b+1]*xyz[c]);}
+ assert.ok(volume>0,"positive signed volume");
+}
+for(const c of [{},{build:0,shoulders:0,hips:0},{build:100,shoulders:100,hips:100},{legLength:100,armLength:0},{legLength:0,armLength:100}]){
+ const shell=unifiedShell(geometryPlan(c),120);inspectShell(shell);
+}
+const shell=unifiedShell(geometryPlan({}),160);inspectShell(shell);
+console.log("PASS: six unified-shell configurations, connected watertight topology, outward winding and material groups; default "+shell.positions.length/3+" vertices.");
