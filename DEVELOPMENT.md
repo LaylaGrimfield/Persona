@@ -1,5 +1,10 @@
 # Persona development ledger
 
+## 4.1.1 — exact material mask decoding
+
+- Decode PNG mask samples directly rather than using browser Canvas readback. This avoids colour conversion and privacy-related pixel modifications to integer region labels. Existing Atelier 01 pack is valid and needs no regeneration. Added strict dimensions, bounded decompression and PNG row-filter checks.
+- Added tests for all five PNG filter modes, split IDAT chunks, invalid labels and dimensions. Browser deployment remains to be verified.
+
 ## 4.1.0 — illustrated raster templates
 
 - Added local raster pack installation, dimension and material-mask validation, browser persistence, six independently recolourable regions, front and portrait preview, PNG export and library thumbnail integration. Adult illustrated template remains separate from legacy and starter vector artwork.
