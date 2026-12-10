@@ -19,6 +19,7 @@ jobs:
         with:
           node-version: '22'
       - run: node tests/smoke.cjs && node tests/avatar3d.mjs
+      - run: python3 -m unittest discover -s tests -p test_generator.py
       - uses: actions/configure-pages@v5
       - name: Package only public application code
         run: |
