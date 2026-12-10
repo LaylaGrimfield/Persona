@@ -1,5 +1,14 @@
 # Persona development ledger
 
+## 0.1.3 — continuous body geometry
+
+- Added independently adjustable leg length, arm length and muscle tone; existing characters and older backups default to the midpoint without altering other saved data.
+- Replaced disconnected upper/lower limb ellipsoids with interpolated cross-section meshes for more continuous silhouettes, and calculated surface normals from the actual mesh slope for improved lighting.
+- Refined neck and shoulder transitions; adjusted tattoo and jewellery anchor heights for limb-length changes.
+- Both clothed mode and adult non-explicit Form Study use the improved geometry.
+- 54 additional simulated renderer combinations across body frames, modes, slider extremes and camera directions passed; backward-compatible defaults and JavaScript syntax also verified.
+- Limitations: still a procedural preview; no production-quality rigged asset, real-browser visual verification or verified Pages deployment in this update.
+
 ## 0.1.2 follow-up
 
 Form Study now uses the selected character complexion rather than neutral gray. Smooth non-explicit mannequin geometry and the adult-only preview restriction remain unchanged. Mocked-canvas checks confirmed different complexions produce different rendered colors and the age restriction still applies.
