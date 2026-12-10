@@ -18,13 +18,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node tests/smoke.cjs
+      - run: node tests/smoke.cjs && node tests/avatar3d.mjs
       - uses: actions/configure-pages@v5
       - name: Package only public application code
         run: |
           mkdir -p dist/src
           cp index.html style.css dist/
-          cp src/model.js src/vector-renderer.js src/app.js dist/src/
+          cp src/model.js src/vector-renderer.js src/app.js src/studio3d.mjs dist/src/
           touch dist/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
