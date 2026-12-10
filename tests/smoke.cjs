@@ -137,3 +137,5 @@ M.removeCharacter(recovered,person2.id);assert.equal(recovered.links.length,0);a
 assert.equal(M.normalize({version:1,characters:[c],assets:[]}).links.length,0);
 validate(V.portrait(c,[]));assert.match(V.portrait(c,[]),/width="150" height="155"/);
 console.log("PASS: relationship creation, directed roles, timeline persistence, orphan cleanup, legacy migration and portrait rendering.");
+
+const p1=V.portrait(c,[],"library-0"),p2=V.portrait(c,[],"library-1");validate(p1);validate(p2);const portraitIds=x=>[...x.matchAll(/\sid="([^"]+)"/g)].map(y=>y[1]);assert.ok(portraitIds(p1).every(x=>!portraitIds(p2).includes(x)));for(const match of p1.matchAll(/url\(#([^)]*)\)/g))assert.ok(portraitIds(p1).includes(match[1]));console.log("PASS: unique library portrait SVG IDs and references.");
