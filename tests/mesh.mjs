@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { proportions, geometryPlan, loft, unifiedShell, shellMaterial, MESH_VERSION } from "../src/mesh-studio.mjs";
+import { proportions, geometryPlan, loft, unifiedShell, shellMaterial, MESH_VERSION, chestFitOffset, advanceSpring } from "../src/mesh-studio.mjs";
 const keys=["build","shoulders","waist","hips","legLength","armLength","animeIntensity","faceWidth","jawWidth","eyeSize","hairVolume"];
 let count=0;
 for(const height of [140,165,210])for(const key of keys)for(const value of [0,50,100]){
@@ -60,7 +60,7 @@ for(const c of [{},{build:0,shoulders:0,hips:0},{build:100,shoulders:100,hips:10
 const shell=unifiedShell(geometryPlan({}),160);inspectShell(shell);
 console.log("PASS: six unified-shell configurations, connected watertight topology, outward winding and material groups; default "+shell.positions.length/3+" vertices.");
 
-assert.equal(MESH_VERSION,"4.3.3");
+assert.equal(MESH_VERSION,"4.4.0");
 for(const c of [{},{build:0,shoulders:0,hips:100},{build:100,shoulders:100,hips:0}]){
  const plan=geometryPlan(c),p=plan.p,h=p.h,hem=p.hip-.035*h,neck=h-p.headH-.025*h;
  assert.equal(shellMaterial(plan,0,neck-.01*h,.03*h),0,"shirt stays opaque below collar");
@@ -70,3 +70,18 @@ for(const c of [{},{build:0,shoulders:0,hips:100},{build:100,shoulders:100,hips:
  const crown=plan.parts.find(v=>v.name==="scalp crown");assert.ok(crown.positions.every(Number.isFinite));
 }
 console.log("PASS: fixed version, deterministic collar and waist materials, fitted scalp.");
+
+const low=geometryPlan({bust:0}),high=geometryPlan({bust:100}),p=high.p;
+const y=p.shoulder-.087*p.h,z=.052*p.h;
+assert.ok(chestFitOffset(high.p,0,y,z)>chestFitOffset(low.p,0,y,z));
+assert.equal(chestFitOffset(high.p,0,y,-z),0);
+assert.equal(chestFitOffset(high.p,p.shoulderW,y,z),0);
+assert.equal(chestFitOffset(high.p,0,p.shoulder,z),0);
+const lo=unifiedShell(low,120),hi=unifiedShell(high,120);
+assert.deepEqual(lo.indices,hi.indices);
+assert.ok(hi.positions.some((v,i)=>i%3===2&&v>lo.positions[i]+.005),"actual 3D depth changes");
+inspectShell(lo);inspectShell(hi);
+let state={x:0,v:.56},peak=0;for(let i=0;i<360;i++){state=advanceSpring(state,0,1/60,54,10);peak=Math.max(peak,Math.abs(state.x));}
+assert.ok(peak>.005&&peak<.1);assert.ok(Math.abs(state.x)<.001&&Math.abs(state.v)<.001);
+assert.deepEqual(advanceSpring({x:0,v:0},0,1/60),{x:0,v:0});
+console.log("PASS: localized clothed chest depth, unchanged mesh topology, stationary spring and damped settling.");
