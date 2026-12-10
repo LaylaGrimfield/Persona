@@ -29,3 +29,5 @@ main.relationship-mode{grid-template-columns:minmax(205px,245px) minmax(0,1fr)}.
 
 /* Asset-based illustration workspace */
 [hidden]{display:none!important}.layer-preview{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;align-items:start}.layer-panel{background:#f3eef5;border-radius:12px;overflow:hidden;border:1px solid #554760;color:#6b5b78;padding:8px;min-width:0}.layer-panel>p{font-size:10px;font-weight:700;letter-spacing:.14em;text-align:center;margin:4px 0}.layer-panel svg{display:block;width:100%;height:auto}.layer-panel #layer-full svg{max-height:72vh}.layer-panel #layer-portrait svg{max-height:43vh}#layer-workspace .section-title{flex-wrap:wrap}@media(max-width:650px){.layer-preview{grid-template-columns:1fr 1fr}.layer-panel{padding:3px}.layer-panel #layer-full svg{max-height:none}}
+
+.layer-panel canvas{display:block;width:auto;max-width:100%;height:auto;margin:auto}.layer-panel #layer-full canvas{max-height:72vh}.layer-panel #layer-portrait canvas{max-height:43vh}.portrait canvas{display:block;width:100%;height:100%;object-fit:contain}
