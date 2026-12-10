@@ -1,5 +1,11 @@
 # Persona development ledger
 
+## 4.3.0 — original browser mesh lab
+
+- Added a separate browser-native parametric 3D prototype. Closed ring loft geometry is rebuilt from shared landmarks and saved parameters; original clothed torso, trousers, sleeves, head, eyes, hair, hands and footwear. Three.js renders the meshes locally using the existing pinned CDN import map. No Blender, avatar assets, import or service.
+- Baselines reference British adult anthropometric estimates (https://amesweb.info/ergonomics/anthropometry-definition.aspx); NASA Appendix E (https://www.nasa.gov/reference/appendix-e-vol-2/) provides further anthropometric context. Stylization ratios and cross-section profiles are original design estimates, not measured anatomical surfaces.
+- 99 geometry configurations passed in a JavaScript harness, including closed indexed topology and parameter response. Existing studio remains default. No connected skeletal mesh, rigging, professional anime artwork, physical garment simulation, tattoo projection or individual wardrobe assets yet. WebGL/browser appearance and Pages deployment unverified.
+
 ## 4.2.0 — parametric Atelier rig
 
 - Added bounded, calibrated inverse image deformation for Atelier 01, using saved height, build, shoulder, waist, hip, clothed bust fit, leg length, face width, jaw width and eye size parameters. Neutral geometry preserves original pixels exactly; other positions use alpha-aware bilinear resampling. Full-body and portrait exports use the same warped image. Material recolouring is cached independently.
