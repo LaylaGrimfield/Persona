@@ -35,4 +35,15 @@ const host={innerHTML:"",querySelector:()=>({style:{}})},renderer=new sandbox.Pe
 renderer.set(c,s.assets);assert.equal(renderer.setMannequin(true),true);renderer.set(M.character({age:17}),[]);assert.equal(renderer.setMannequin(true),false);assert.ok(!renderer.exportSVG().includes("Form study"));
 assert.notEqual(V.sheet(M.character({...c,bust:0}),[]),V.sheet(M.character({...c,bust:100}),[]));
 const legacy=M.character({id:"old"});for(const key of ["legLength","armLength","muscleTone"])assert.equal(legacy[key],50);
+let fitCases=0;
+for(const band of M.bands){let last=-1;for(const cup of M.cups){
+ const size=M.character({...c,band,bust:M.cupToBust(cup)}),fit=V.dimensions(size).fit;
+ assert.ok(fit.projection>=last);last=fit.projection;assert.ok(fit.apexY<fit.lowerY&&fit.lowerY<=249);
+ for(const view of V.views){validate(V.sheet(size,[],{view}));fitCases++;}
+}}
+const loose=V.dimensions(M.character({...c,bust:85,support:0})).fit,firm=V.dimensions(M.character({...c,bust:85,support:100})).fit;
+assert.ok(loose.apexY>firm.apexY);assert.ok(V.dimensions(M.character({...c,bust:60,band:"100"})).fit.projection>V.dimensions(M.character({...c,bust:60,band:"65"})).fit.projection);
+assert.equal(M.character({id:"legacy"}).support,50);
+assert.ok(Math.abs(M.bustMeasurements(M.character({band:"75",bust:M.cupToBust("C")})).bust-92)<.2);
+console.log("PASS: "+fitCases+" individual size/view combinations, band and support response.");
 console.log("PASS: schema, cup sizes, generation, "+cases+" vector sheets, view selection, transparency, escaped labels, adult-only study.");
