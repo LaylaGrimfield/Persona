@@ -26,3 +26,18 @@ function fixture(invalid=false){
  await assert.rejects(A.decodeMask(fixture(),4,5),/dimensions/);
  console.log("PASS: direct PNG material decoder, all five row filters, split IDAT, invalid labels and dimensions.");
 })().catch(err=>{console.error(err);process.exitCode=1;});
+
+
+const w=120,h=240,original=new Uint8ClampedArray(w*h*4);
+for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4;if(x>=10&&x<w-10){original[i]=(x*83+y*19)%256;original[i+1]=(y*67+x*31)%256;original[i+2]=77;original[i+3]=255;}}
+const neutral=A.deform(original,w,h,{}),g=neutral.geometry;
+assert.equal(neutral.pixels.length,g.width*g.height*4);
+for(let y=0;y<h;y++)assert.deepEqual(Array.from(neutral.pixels.slice(((y+g.py)*g.width+g.px)*4,((y+g.py)*g.width+g.px+w)*4)),Array.from(original.slice(y*w*4,(y+1)*w*4)));
+for(const k of Object.keys(A.rigDefaults)){
+ const changed=A.deform(original,w,h,{[k]:k==="height"?225:100});
+ assert.ok(changed.pixels.some((v,i)=>v!==neutral.pixels[i]),k);
+}
+for(const v of [0,100]){const params=Object.fromEntries(Object.keys(A.rigDefaults).map(k=>[k,k==="height"?(v?300:60):v]));const g=A.rigGeometry(489,1521,params);let last=-Infinity;for(let y=0;y<=1521;y++){const p=g.mapY(y);assert.ok(p>last);assert.ok(Math.abs(g.inverseY(p)-y)<.00001);assert.ok(g.rowScale(y)>.7&&g.rowScale(y)<1.4);last=p;}const crop=A.cropFor({width:489,height:1521,portrait:[93,0,300,355]},g,"portrait");assert.ok(crop[0]>=0&&crop[1]>=0&&crop[0]+crop[2]<=g.width&&crop[1]+crop[3]<=g.height);}
+assert.equal(A.supportsRig({id:"atelier-01",width:489,height:1521}),true);assert.equal(A.supportsRig({id:"other",width:489,height:1521}),false);
+assert.ok(A.rigGeometry(489,1521,{bust:100}).rowScale(1521*.263)>A.rigGeometry(489,1521,{bust:0}).rowScale(1521*.263));
+console.log("PASS: ten independent parameter responses, exact neutral pixel identity, monotone coordinate mapping, bounds and portrait crop.");
