@@ -1,5 +1,11 @@
 # Persona development ledger
 
+## 4.3.1 — mesh sculpting pass
+
+- Replaced per-ring easing with shape-preserving cubic interpolation. Added continuous head relief for the nose bridge, cheeks and shallow eye sockets, surface-following eye artwork, eyelids and mouth curves. Added tapered hair meshes, palm/finger/thumb geometry and a trouser yoke, and revised sleeve and arm transitions.
+- Preserved browser-only generation, saved character parameters and all other workspaces. Still uses intersecting closed meshes rather than a single rigged character surface; no physical simulation or professional artwork guarantee.
+- Existing 99 configuration tests plus detailed part, bald selection and outward winding checks passed in JS harness. Actual rendered appearance and deployment not verified.
+
 ## 4.3.0 — original browser mesh lab
 
 - Added a separate browser-native parametric 3D prototype. Closed ring loft geometry is rebuilt from shared landmarks and saved parameters; original clothed torso, trousers, sleeves, head, eyes, hair, hands and footwear. Three.js renders the meshes locally using the existing pinned CDN import map. No Blender, avatar assets, import or service.
