@@ -158,14 +158,14 @@ async function openAvatar(){
  try{
   avatarPromise||=import("./studio3d.mjs").then(({AvatarStudio})=>avatarStudio=new AvatarStudio($("avatar-stage"),$("avatar-status"),$("avatar-fields"),persist)).catch(e=>{avatarPromise=null;throw e;});
   const engine=await avatarPromise;if(seq!==avatarRequest||workspace!=="avatar")return;
-  engine.visible=true;await engine.select(active());if(seq===avatarRequest&&workspace==="avatar")engine.show();
+  engine.visible=true;engine.setMotionEnabled($("mesh-secondary-motion").checked);await engine.select(active());if(seq===avatarRequest&&workspace==="avatar")engine.show();
  }catch(e){if(seq===avatarRequest)$("avatar-status").textContent="3D studio unavailable: "+e.message;}
 }
 let meshEngine=null,meshPromise=null,meshRequest=0,meshFrame=null;
 async function refreshMesh(){
  const seq=++meshRequest;
  try{
-  meshPromise||=import("./mesh-studio.mjs?v=4.3.3").then(({MeshStudio})=>meshEngine=new MeshStudio($("mesh-stage"),$("mesh-status"))).catch(err=>{meshPromise=null;throw err;});
+  meshPromise||=import("./mesh-studio.mjs?v=4.4.0").then(({MeshStudio})=>meshEngine=new MeshStudio($("mesh-stage"),$("mesh-status"))).catch(err=>{meshPromise=null;throw err;});
   const engine=await meshPromise;if(seq!==meshRequest||workspace!=="mesh")return;
   engine.visible=true;await engine.select(active());
  }catch(err){if(seq===meshRequest)$("mesh-status").textContent="3D unavailable: "+err.message;}
@@ -178,7 +178,7 @@ function meshParameters(){
  const color=(label,key)=>field(parent,label,c,key,{type:"color"},change);
  parent.append(e("h3","Proportions"));
  field(parent,"Height (cm)",c,"height",{type:"number",min:140,max:210,step:1},change);
- for(const [label,key] of [["Build","build"],["Shoulders","shoulders"],["Waist","waist"],["Hips","hips"],["Leg length","legLength"],["Arm length","armLength"]])range(label,key);
+ for(const [label,key] of [["Build","build"],["Shoulders","shoulders"],["Bust / chest fit","bust"],["Waist","waist"],["Hips","hips"],["Leg length","legLength"],["Arm length","armLength"]])range(label,key);
  parent.append(e("h3","Head and hair"));
  for(const [label,key] of [["Anime stylization","animeIntensity"],["Face width","faceWidth"],["Jaw width","jawWidth"],["Eye size","eyeSize"],["Hair volume","hairVolume"]])range(label,key);
  field(parent,"Hair silhouette",c,"hairStyle",{options:M.styles},change);
@@ -253,6 +253,8 @@ function init(){
  const typePicker=$("graph-type");for(const type of ["all",...M.relationshipTypes]){const option=e("option",type==="all"?"All relationship types":type);option.value=type;typePicker.append(option);}
  typePicker.onchange=()=>{graphFilter=typePicker.value;renderRelationships();};$("graph-scope").onchange=()=>{graphScope=$("graph-scope").value;renderRelationships();};$("new-link").onclick=newRelationship;
  document.querySelectorAll("[data-mesh-view]").forEach(b=>b.onclick=()=>{meshEngine?.view(b.dataset.meshView);document.querySelectorAll("[data-mesh-view]").forEach(x=>x.classList.toggle("active",x===b));});
+ $("mesh-motion").onclick=()=>meshEngine?.previewMotion();
+ $("mesh-secondary-motion").onchange=ev=>meshEngine?.setMotionEnabled(ev.target.checked);
  $("mesh-png").onclick=async()=>{try{if(!meshEngine)throw Error("Open a character first.");download(nameFile(active()?.name)+"-mesh.png",await meshEngine.png());}catch(err){alert(err.message);}};
  $("avatar-generate").onclick=generateAvatar;
  $("avatar-import").onclick=()=>$("avatar-file").click();
