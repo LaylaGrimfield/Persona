@@ -32,5 +32,11 @@ for(const bust of [0,27,50,100])for(const mode of [false,true])for(const yaw of 
  renderer.set(M.character({...c,bust}),s.assets);assert.equal(renderer.setMannequin(mode),mode);renderer.camera(yaw);assert.ok(renderer.items.length&&renderer.items.every(i=>Number.isFinite(i.z)));
 }
 renderer.set(M.character({age:17}),s.assets);assert.equal(renderer.setMannequin(true),false);
+const legacy=M.character({id:"old"});
+for(const key of ["legLength","armLength","muscleTone"])assert.equal(legacy[key],50);
+for(const frame of M.frames)for(const mode of [false,true])for(const value of [0,50,100])for(const yaw of [0,Math.PI/2,Math.PI]){
+ renderer.set(M.character({...c,frame,legLength:value,armLength:100-value,muscleTone:value}),s.assets);
+ renderer.setMannequin(mode);renderer.camera(yaw);assert.ok(renderer.items.length&&renderer.items.every(i=>Number.isFinite(i.z)));
+}
 assert.ok(paths>0);assert.match(renderer.export(),/^data:image\/png/);
 console.log("PASS: schema, asset links, bounds, duplicate IDs, renderer geometry across outfits and cameras, export API.");
