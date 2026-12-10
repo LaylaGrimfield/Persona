@@ -55,3 +55,11 @@ for(const band of M.bands)for(const cup of M.cups){
 }
 console.log("PASS: "+fitCases+" individual size/view combinations, band and support response.");
 console.log("PASS: schema, cup sizes, generation, "+cases+" vector sheets, view selection, transparency, escaped labels, adult-only study.");
+
+let sharedCases=0;
+function baseLayer(svg,view){return svg.match(new RegExp('<g id="'+view+'-body">([\\s\\S]*?)</g>'))?.[1];}
+for(const band of M.bands)for(const cup of M.cups)for(const support of [0,50,100]){
+ const size=M.character({...c,band,bust:M.cupToBust(cup),support,age:25});
+ for(const view of V.views){const dressed=V.sheet(size,[],{view}),study=V.sheet(size,[],{view,study:true});validate(dressed);validate(study);assert.ok(baseLayer(dressed,view));assert.equal(baseLayer(dressed,view),baseLayer(study,view));assert.ok(study.includes('<g id="'+view+'-clothing"></g>'));sharedCases++;}
+}
+console.log("PASS: "+sharedCases+" shared-body comparisons across clothing modes.");
