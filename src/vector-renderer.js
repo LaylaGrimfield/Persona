@@ -13,15 +13,19 @@ const ellipse=(x,y,rx,ry,fill,stroke="none",sw=1)=>'<ellipse cx="'+n(x)+'" cy="'
 const group=(id,content,transform="")=>'<g id="'+id+'"'+(transform?' transform="'+transform+'"':'')+'>'+content+'</g>';
 const txt=(x,y,v,size=12,fill="#a9b8c2",anchor="middle")=>'<text x="'+x+'" y="'+y+'" font-family="system-ui,sans-serif" font-size="'+size+'" fill="'+fill+'" text-anchor="'+anchor+'">'+esc(v)+'</text>';
 // Approximate tailoring geometry, not a medical model or a garment fit guarantee.
+const extendedDesign=c=>Number(c?.age)>=18&&c.proportionMode==="stylized"&&num(c.bust,27)>100;
+const canStudy=c=>Number(c?.age)>=18&&!extendedDesign(c);
 function garmentFit(c,baseShoulders,build){
  const band=clamp(num(c.band,75),60,120), size=clamp(num(c.bust,27),0,100)/100;
  const support=clamp(num(c.support,50),0,100)/100;
  const active=Number(c.age)>=18, fullness=active?size:0;
  const bandFactor=Math.pow(band/75,.75);
- const nominal=active?clamp((3+35*Math.pow(fullness,1.18))*bandFactor,2,47):0;
+ const extension=extendedDesign(c)?Math.log1p((clamp(num(c.bust,100),100,10000)-100)/100):0;
+ const baseNominal=active?clamp((3+35*Math.pow(fullness,1.18))*bandFactor,2,47):0;
+ const nominal=baseNominal+18*extension;
  const relaxation=1-support, projection=nominal*(1-.12*relaxation);
- const width=active?Math.min(baseShoulders*1.25,baseShoulders*(.83+.28*fullness)*Math.pow(band/75,.24)):baseShoulders*.83;
- const apexY=202+nominal*(.13+.48*relaxation);
+ const width=(active?Math.min(baseShoulders*1.25,baseShoulders*(.83+.28*fullness)*Math.pow(band/75,.24)):baseShoulders*.83)+extension*12;
+ const apexY=Math.min(245,202+nominal*(.13+.48*relaxation));
  const lowerY=Math.min(270,apexY+12+nominal*(.28+.28*relaxation));
  const returnY=Math.max(260,lowerY+12);
  return {band,projection,width,apexY,lowerY,returnY,support,depth:31*build*clamp(Math.pow(band/75,.28),.92,1.15)};
@@ -114,12 +118,15 @@ function figure(c,assets,view,study){
  return defs+g("figure",assembled,side&&sign===-1?"scale(-1 1)":"");
 }
 function sheet(c,assets=[],options={}){
- const chosen=views.includes(options.view)?[options.view]:views, width=chosen.length*320,height=740,study=!!options.study&&Number(c?.age)>=18;
+ const chosen=views.includes(options.view)?[options.view]:views,height=740,study=!!options.study&&canStudy(c);
+ const scale=c?clamp(num(c.height,165)/165,.55,1.09):1,metrics=c?dimensions(c):null;
+ const extent=metrics?Math.max(metrics.shoulders+36*metrics.build,metrics.hips*1.1,metrics.fit.width+8,metrics.fit.depth+metrics.fit.projection+12):0;
+ const panelWidth=Math.max(320,Math.ceil((extent*scale+24)*2/20)*20),width=chosen.length*panelWidth;
  let content=options.transparent?"":'<rect width="100%" height="100%" fill="#151d24"/>';
  if(!c)return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+width+' '+height+'" width="'+width+'" height="'+height+'">'+content+txt(width/2,360,"Select a character",20)+'</svg>';
- const scale=clamp(num(c.height,165)/165,.55,1.09),offset=650-625*scale,metrics=dimensions(c);
- for(let i=0;i<chosen.length;i++){const view=chosen[i],x=i*320,mid=x+160;let part="";
-  if(options.guides){for(const [y,label] of [[70,"Head"],[170,"Shoulder"],[metrics.hipY,"Hip"],[metrics.kneeY,"Knee"],[625,"Floor"]]){const gy=n(offset+y*scale);part+=path("M "+(x+12)+" "+gy+" H "+(x+308),"none","#677782",.75,'stroke-dasharray="4 5" opacity=".45"')+txt(x+14,gy-4,label,9,"#7f909c","start");}}
+ const offset=650-625*scale;
+ for(let i=0;i<chosen.length;i++){const view=chosen[i],x=i*panelWidth,mid=x+panelWidth/2;let part="";
+  if(options.guides){for(const [y,label] of [[70,"Head"],[170,"Shoulder"],[metrics.hipY,"Hip"],[metrics.kneeY,"Knee"],[625,"Floor"]]){const gy=n(offset+y*scale);part+=path("M "+(x+12)+" "+gy+" H "+(x+panelWidth-12),"none","#677782",.75,'stroke-dasharray="4 5" opacity=".45"')+txt(x+14,gy-4,label,9,"#7f909c","start");}}
   if(!options.transparent&&i>0)part+=path("M "+x+" 16 V 706","none","#303d47",1);
   part+=txt(mid,24,names[view].toUpperCase(),13,options.transparent?"#52616a":"#a8b7c1");
   part+='<g transform="translate('+mid+' '+n(650-625*scale)+') scale('+n(scale)+')">'+figure(c,assets,view,study)+'</g>';
@@ -130,8 +137,8 @@ function sheet(c,assets=[],options={}){
 }
 class Renderer{
  constructor(host){this.host=host;this.character=null;this.assets=[];this.mannequin=false;this.view="all";this.guides=false;this.zoom=1;this.pending=false;}
- set(c,a){if(this.character?.id!==c?.id||!c||c.age<18)this.mannequin=false;this.character=c;this.assets=a;this.request();}
- setMannequin(v){this.mannequin=!!v&&Number(this.character?.age)>=18;this.request();return this.mannequin;}
+ set(c,a){if(this.character?.id!==c?.id||!canStudy(c))this.mannequin=false;this.character=c;this.assets=a;this.request();}
+ setMannequin(v){this.mannequin=!!v&&canStudy(this.character);this.request();return this.mannequin;}
  setView(v){this.view=views.includes(v)?v:"all";this.zoom=1;this.request();}
  setGuides(v){this.guides=!!v;this.request();}
  setZoom(v){this.zoom=clamp(v,.5,64);this.applyZoom();}
