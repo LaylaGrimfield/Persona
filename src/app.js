@@ -165,7 +165,7 @@ let meshEngine=null,meshPromise=null,meshRequest=0,meshFrame=null;
 async function refreshMesh(){
  const seq=++meshRequest;
  try{
-  meshPromise||=import("./mesh-studio.mjs").then(({MeshStudio})=>meshEngine=new MeshStudio($("mesh-stage"),$("mesh-status"))).catch(err=>{meshPromise=null;throw err;});
+  meshPromise||=import("./mesh-studio.mjs?v=4.3.3").then(({MeshStudio})=>meshEngine=new MeshStudio($("mesh-stage"),$("mesh-status"))).catch(err=>{meshPromise=null;throw err;});
   const engine=await meshPromise;if(seq!==meshRequest||workspace!=="mesh")return;
   engine.visible=true;await engine.select(active());
  }catch(err){if(seq===meshRequest)$("mesh-status").textContent="3D unavailable: "+err.message;}
