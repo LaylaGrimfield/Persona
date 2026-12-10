@@ -1,5 +1,12 @@
 # Persona development ledger
 
+## 2.0.0 — anime-first character studio and story atlas
+
+- Redesigned navigation, palette and workspace layout. Illustration editing is the default, with separate body and identity tabs; library portraits are cropped from the existing native SVG renderer.
+- Added first-class directed relationship records with stable endpoints, typed/status relationships, forward/reverse roles, closeness, trust, notes, and milestone timelines. Added a graph with character focus and type filters, relationship list and dossier editor.
+- Preserved IndexedDB and additive version 1 backup format, character records, existing free-text relationship notes, assets, exports and renderer. Deletes cascade to links; imports discard invalid/orphan links. No server, external dependencies or data uploads.
+- Regression suite and relationship migration, cleanup, timeline and portrait tests passed in JavaScript harness. Graph uses a bounded radial layout (80 displayed nodes) rather than a physics engine; browser interaction and deployment not verified. Artwork engine retains 0.2.9 geometry rather than a complete new drawing engine.
+
 ## 0.2.9 — anime illustration studio
 
 - Added four illustration presets, anime intensity, eye shape/tilt, iris size, lashes, shine, chin sharpness, hair volume and six expressions. Defaults preserve old saved characters and controls persist per character.
