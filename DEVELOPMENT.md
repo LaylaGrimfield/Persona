@@ -1,5 +1,13 @@
 # Persona development ledger
 
+## 0.2.1 — improved bust sizing and garment fit
+
+- EU band and cup now affect clothed front width and side projection through a nonlinear fitting model. Replaced the previous nearly flat front contour and minimal linear profile response.
+- Added garment support slider: relaxed to firm shifts the fitted garment contour vertically without changing the saved cup size.
+- Live approximate bust and underbust circumferences using European-style cup increments (2 cm per cup; 11 cm AA midpoint). These are illustrative estimates, not actual anthropometric measurements, precise volume predictions or a physical garment simulation.
+- Existing characters default to medium support; previous cup selections remain compatible. The non-explicit Form Study is unchanged.
+- 624 size/view combinations, monotonic cup response, band response, support response and legacy defaults passed programmatic checks. Actual visual browser testing and deployment confirmation remain outstanding.
+
 ## 0.2.0 — SVG turnaround sheets
 
 - Replaced the active Canvas pseudo-3D viewport with a native SVG vector renderer in src/vector-renderer.js. Four fixed orthographic illustrations share body proportions and appearance data: front, left, right and back.
