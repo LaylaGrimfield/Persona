@@ -1,10 +1,10 @@
-# Persona 4.1
+# Persona 4.2
 
 Anime character design and relationship atlas. The default Anime Studio uses versioned, independently replaceable art layers and runs entirely in the browser. No Blender, model import, generation backend or API key is needed for this workspace.
 
 ## Illustrated template packs
 
-Install a Persona illustrated-template JSON pack once in Anime Studio. The pack stays in separate browser IndexedDB storage and applies automatically to adult character previews. Six region colours can be customized without losing the source art's detail. The pack is backed up separately from character metadata; reinstall it when switching devices. Geometry, hairstyle, outfit and pose are fixed in the first illustrated template. PNG exports preserve transparency. The starter vector pack remains available.
+Install a Persona illustrated-template JSON pack once in Anime Studio. The pack stays in separate browser IndexedDB storage and applies automatically to adult character previews. Six region colours can be customized without losing the source art's detail. The pack is backed up separately from character metadata; reinstall it when switching devices. Atelier 01 supports bounded live deformation of ten existing appearance parameters; other packs need their own calibration. Hairstyle, outfit design and pose remain fixed in this template. PNG exports preserve transparency. The starter vector pack remains available.
 
 ## Workspaces
 
