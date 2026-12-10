@@ -227,6 +227,12 @@ class Renderer{
  draw(){this.host.innerHTML=this.exportSVG();this.applyZoom();}
  exportSVG(transparent=false){return sheet(this.character,this.assets,{view:this.view,study:this.mannequin,guides:this.guides,transparent});}
 }
-globalThis.PersonaVector={sheet,dimensions,garmentFit,tattooProjection,views};
+// A cropped front illustration uses the same character geometry as the turnaround.
+function portrait(c,assets=[]){
+ const svg=sheet(c,assets,{view:"front",transparent:true}),scale=clamp(num(c.height,165)/165,.55,1.09),offset=650-625*scale;
+ const x=160-75*scale,y=offset+18*scale,w=150*scale,h=155*scale;
+ return svg.replace(/viewBox="0 0 320 740" width="320" height="740"/,'viewBox="'+n(x)+' '+n(y)+' '+n(w)+' '+n(h)+'" width="150" height="155"');
+}
+globalThis.PersonaVector={sheet,portrait,dimensions,garmentFit,tattooProjection,views};
 globalThis.PersonaRenderer=Renderer;
 })();
