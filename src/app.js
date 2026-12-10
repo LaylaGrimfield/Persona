@@ -1,7 +1,7 @@
 /* Persona workspace controller. */
 (function(){
 "use strict";
-const M=globalThis.PersonaModel,$=id=>document.getElementById(id),renderer=new PersonaRenderer($("canvas"));
+const M=globalThis.PersonaModel,$=id=>document.getElementById(id),renderer=new PersonaRenderer($("vector-sheet"));
 let state,tab="identity",assetEdit=null,saveChain=Promise.resolve(),revision=0;
 const e=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 const btn=(text,handler,cls)=>{const n=e("button",text,cls);n.type="button";n.addEventListener("click",handler);return n;};
@@ -55,8 +55,17 @@ function init(){
  $("duplicate").onclick=()=>{const c=active();if(!c)return;const d=M.character({...structuredClone(c),id:M.uid(),name:c.name+" (copy)",attachments:c.attachments.map(x=>({...x,id:M.uid()}))});state.characters.push(d);state.active=d.id;persist();render();};
  $("remove").onclick=()=>{const c=active();if(!c||!confirm("Delete "+c.name+"?"))return;state.characters=state.characters.filter(x=>x.id!==c.id);state.active=state.characters[0]?.id||null;persist();render();};
  $("search").oninput=list;$("tabs").onclick=ev=>{const t=ev.target.closest("[data-tab]");if(t){tab=t.dataset.tab;renderEditor();}};
- document.querySelectorAll("[data-camera]").forEach(b=>b.onclick=()=>{const preset={front:[0,0,1],side:[Math.PI/2,0,1],back:[Math.PI,0,1],portrait:[0,0,2.4,1.58]}[b.dataset.camera];renderer.camera(...preset);});
- $("export-image").onclick=()=>{const c=active();if(!c)return;const a=e("a");a.href=renderer.export();a.download=nameFile(c.name)+".png";a.click();};
+ const updateZoom=()=>{$("zoom-readout").textContent=Math.round(renderer.zoom*100)+"%";};
+ document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{renderer.setView(b.dataset.view);document.querySelectorAll("[data-view]").forEach(x=>{x.classList.toggle("active",x===b);x.setAttribute("aria-pressed",String(x===b));});$("sheet-scroll").scrollTo(0,0);updateZoom();});
+ $("zoom-in").onclick=()=>{renderer.setZoom(renderer.zoom*1.25);updateZoom();};
+ $("zoom-out").onclick=()=>{renderer.setZoom(renderer.zoom/1.25);updateZoom();};
+ $("zoom-reset").onclick=()=>{renderer.setZoom(1);$("sheet-scroll").scrollTo(0,0);updateZoom();};
+ $("sheet-scroll").addEventListener("wheel",ev=>{if(!ev.ctrlKey&&!ev.metaKey)return;ev.preventDefault();renderer.setZoom(renderer.zoom*Math.exp(-ev.deltaY*.003));updateZoom();},{passive:false});
+ $("guides").onchange=ev=>renderer.setGuides(ev.target.checked);
+ const saveSVG=transparent=>{const c=active();if(!c)return;download(nameFile(c.name)+"-"+renderer.view+(transparent?"-transparent":"")+".svg",new Blob([renderer.exportSVG(transparent)],{type:"image/svg+xml"}));};
+ $("export-svg").onclick=()=>saveSVG(false);
+ $("export-transparent").onclick=()=>saveSVG(true);
+ $("export-image").onclick=async()=>{const c=active();if(!c)return;const url=URL.createObjectURL(new Blob([renderer.exportSVG()],{type:"image/svg+xml"}));try{const img=new Image();img.src=url;await img.decode();const canvas=document.createElement("canvas");canvas.width=img.naturalWidth*3;canvas.height=img.naturalHeight*3;const ctx=canvas.getContext("2d");ctx.drawImage(img,0,0,canvas.width,canvas.height);const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));if(!blob)throw Error("PNG conversion failed");download(nameFile(c.name)+"-"+renderer.view+".png",blob);}catch(err){alert("PNG export failed: "+err.message);}finally{URL.revokeObjectURL(url);}};
  $("backup").onclick=()=>download("persona-library-"+new Date().toISOString().slice(0,10)+".json",new Blob([JSON.stringify(state,null,2)],{type:"application/json"}));
  $("restore").onclick=()=>$("import-file").click();$("import-file").onchange=async()=>{const input=$("import-file"),f=input.files[0];input.value="";if(!f)return;try{if(f.size>100*1024*1024)throw Error("Backup exceeds 100 MB.");const next=M.normalize(JSON.parse(await f.text()));if(!confirm("Replace this browser library with "+next.characters.length+" characters and "+next.assets.length+" assets? Export your current library first if needed."))return;state=next;assetEdit=null;persist();render();}catch(err){alert("Import failed: "+err.message);}};
  render();}
