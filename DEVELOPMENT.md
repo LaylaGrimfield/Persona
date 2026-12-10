@@ -1,5 +1,11 @@
 # Persona development ledger
 
+## 0.2.9 — anime illustration studio
+
+- Added four illustration presets, anime intensity, eye shape/tilt, iris size, lashes, shine, chin sharpness, hair volume and six expressions. Defaults preserve old saved characters and controls persist per character.
+- Added hime, twin-tails, messy and side-part hairstyles, refined front/profile eyes and facial linework, without changing body geometry or tattoo projection.
+- Previous smoke suite plus 96 preset/expression/view combinations passed in a JavaScript harness. Browser appearance and Pages deployment not yet verified.
+
 ## 0.2.8 — anime-inspired illustration
 
 - Restored the v0.2.6 soft-light renderer and removed v0.2.7 hard color bands. Introduced a warmer highlight palette, muted cool shadows, reduced inset shadow intensity and fine ink contours.
