@@ -20,11 +20,17 @@ assert.equal(M.character().gender,"Female");
 assert.equal(M.character().frame,"feminine");
 assert.equal(M.character({id:"legacy",gender:""}).frame,"neutral");
 assert.equal(M.character({frame:"masculine",waist:500}).waist,100);
+for(const cup of M.cups)assert.equal(M.bustToCup(M.cupToBust(cup)),cup);
+for(const preset of ["Random",...Object.keys(M.presets)]){const g=M.generate(preset);assert.ok(g.age>=18);assert.equal(g.frame,"feminine");assert.ok(M.bands.includes(g.band));}
 const renderer=new sandbox.PersonaRenderer(canvas);
 for(const frame of M.frames)for(const height of [60,170,300])for(const outfit of M.outfits)for(const yaw of [0,Math.PI/2,Math.PI]){
  renderer.set(M.character({...c,height,outfit,frame}),s.assets);renderer.camera(yaw);
  assert.ok(renderer.items.length>0);
  assert.ok(renderer.items.every(i=>Number.isFinite(i.z)));
 }
+for(const bust of [0,27,50,100])for(const mode of [false,true])for(const yaw of [0,Math.PI/2,Math.PI]){
+ renderer.set(M.character({...c,bust}),s.assets);assert.equal(renderer.setMannequin(mode),mode);renderer.camera(yaw);assert.ok(renderer.items.length&&renderer.items.every(i=>Number.isFinite(i.z)));
+}
+renderer.set(M.character({age:17}),s.assets);assert.equal(renderer.setMannequin(true),false);
 assert.ok(paths>0);assert.match(renderer.export(),/^data:image\/png/);
 console.log("PASS: schema, asset links, bounds, duplicate IDs, renderer geometry across outfits and cameras, export API.");
