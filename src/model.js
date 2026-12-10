@@ -57,17 +57,37 @@ function character(raw={}){
 function asset(raw={}){
  return {id:id(raw.id),name:str(raw.name,"New asset",200),type:choice(raw.type,["tattoo","piercing"],"tattoo"),design:choice(raw.design,["star","diamond","lines","image","stud","ring"],"star"),color:color(raw.color,"#323232"),image:typeof raw.image==="string"&&raw.image.length<=2000000&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(raw.image)?raw.image:""};
 }
+// Relationships are independent, directed records; character IDs never depend on display names.
+const relationshipTypes=["friend","family","partner","rival","mentor","colleague","ally","enemy","acquaintance","custom"];
+const relationshipStatuses=["active","strained","distant","ended","unknown"];
+function relationship(raw={}){
+ return {id:id(raw.id),from:str(raw.from,"",100),to:str(raw.to,"",100),type:choice(raw.type,relationshipTypes,"acquaintance"),label:str(raw.label,"",200),reverseLabel:str(raw.reverseLabel,"",200),status:choice(raw.status,relationshipStatuses,"active"),closeness:clamp(raw.closeness,0,100,50),trust:clamp(raw.trust,-100,100,0),notes:str(raw.notes),events:Array.isArray(raw.events)?raw.events.slice(0,500).filter(x=>x&&typeof x==="object").map(x=>({id:id(x.id),date:str(x.date,"",100),title:str(x.title,"",200),notes:str(x.notes)})):[]};
+}
+function linked(state,characterId){return (state.links||[]).filter(r=>r.from===characterId||r.to===characterId);}
+function addRelationship(state,raw){
+ const r=relationship(raw),ids=new Set(state.characters.map(x=>x.id));
+ if(r.from===r.to||!ids.has(r.from)||!ids.has(r.to))throw Error("Choose two different existing characters.");
+ if((state.links||[]).some(x=>x.id===r.id))throw Error("Duplicate relationship identifier.");
+ (state.links||=[]).push(r);return r;
+}
+function removeCharacter(state,characterId){
+ state.characters=state.characters.filter(x=>x.id!==characterId);
+ state.links=(state.links||[]).filter(x=>x.from!==characterId&&x.to!==characterId);
+ if(state.active===characterId)state.active=state.characters[0]?.id||null;
+}
 function normalize(raw){
  if(!raw||raw.version!==1||!Array.isArray(raw.characters)||!Array.isArray(raw.assets))throw Error("Unsupported Persona library format.");
  const chars=raw.characters.slice(0,5000).filter(x=>x&&typeof x==="object").map(character), assets=raw.assets.slice(0,1000).filter(x=>x&&typeof x==="object").map(asset);
  if(new Set(chars.map(x=>x.id)).size!==chars.length||new Set(assets.map(x=>x.id)).size!==assets.length)throw Error("Duplicate identifiers in library.");
  const ids=new Set(assets.map(x=>x.id));for(const c of chars)c.attachments=c.attachments.filter(a=>ids.has(a.assetId));
- return {version:1,characters:chars,assets,active:chars.some(c=>c.id===raw.active)?raw.active:chars[0]?.id||null};
+ const charIds=new Set(chars.map(x=>x.id)),seen=new Set();
+ const links=(Array.isArray(raw.links)?raw.links:[]).slice(0,20000).filter(x=>x&&typeof x==="object").map(relationship).filter(r=>{if(r.from===r.to||!charIds.has(r.from)||!charIds.has(r.to)||seen.has(r.id))return false;seen.add(r.id);return true;});
+ return {version:1,characters:chars,assets,links,active:chars.some(c=>c.id===raw.active)?raw.active:chars[0]?.id||null};
 }
-function initial(){const c=character({name:"New character"});return {version:1,characters:[c],assets:[asset({name:"Geometric star",type:"tattoo",design:"star"}),asset({name:"Silver ring",type:"piercing",design:"ring",color:"#c1c6cd"})],active:c.id};}
+function initial(){const c=character({name:"New character"});return {version:1,characters:[c],links:[],assets:[asset({name:"Geometric star",type:"tattoo",design:"star"}),asset({name:"Silver ring",type:"piercing",design:"ring",color:"#c1c6cd"})],active:c.id};}
 let dbPromise;
 function db(){return dbPromise||=new Promise((resolve,reject)=>{const req=indexedDB.open("persona-studio",1);req.onupgradeneeded=()=>req.result.createObjectStore("library");req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
 async function load(){const d=await db();return new Promise((resolve,reject)=>{const req=d.transaction("library").objectStore("library").get("state");req.onsuccess=()=>{try{resolve(req.result?normalize(req.result):initial());}catch(e){reject(e);}};req.onerror=()=>reject(req.error);});}
 async function save(state){const d=await db();return new Promise((resolve,reject)=>{const tx=d.transaction("library","readwrite");tx.objectStore("library").put(state,"state");tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||Error("Save aborted"));});}
-globalThis.PersonaModel={uid,character,asset,normalize,initial,load,save,slots,defaultSurfaceAngle,styles,eyeStyles,expressions,animePresets,outfits,frames,cups,bands,cupToBust,bustToCup,bustMeasurements,presets,generate};
+globalThis.PersonaModel={uid,character,asset,normalize,initial,load,save,slots,defaultSurfaceAngle,styles,eyeStyles,expressions,animePresets,relationshipTypes,relationshipStatuses,relationship,linked,addRelationship,removeCharacter,outfits,frames,cups,bands,cupToBust,bustToCup,bustMeasurements,presets,generate};
 })();
