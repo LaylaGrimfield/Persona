@@ -1,6 +1,12 @@
 # Persona development ledger
 
-## 0.2.4 — extended stylized sizing
+## 0.2.5 — rollback and surface-anchored tattoos
+
+- Restored the corrected v0.2.3 application baseline (commit 546f9a6797a56787209b11c9002c24a45dcea97c) before extending tattoos. Removed stylized sizing UI and geometry. Values above 100 are clamped for standard rendering, with previous custom size retained in the backup record as previousCustomBust.
+- Added per-placement surface angle and vertical offset. Tattoos use an approximate cylindrical projection, hide when facing away or occluded by sleeves, and maintain orientation on opposite views; hair-front layers can occlude tattoos. Existing placements default to a slot-appropriate angle. Piercing behavior is retained.
+- Full previous smoke suite and new front/side/back visibility, mirroring, foreshortening, sleeve and data migration tests passed in a JavaScript harness. This is not a continuous UV texture or full surface wrapping system; actual visual testing and Pages deployment remain unverified.
+
+## 0.2.4 (reverted) — extended stylized sizing
 
 - Standard mode retains AA–K and the original 0–100 scale. Stylized clothed mode offers AA–Z design labels, a 0–250 slider and numeric input up to 10000.
 - Custom numeric values survive saved-character normalization and backup import. Switching to standard mode clamps the active value to 100. Values above Z are labeled Custom.
