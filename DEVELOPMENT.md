@@ -1,5 +1,12 @@
 # Persona development ledger
 
+## 0.2.3 — single base silhouette and clothing overlay
+
+- Removed the separate legacy torso silhouette used by Form Study. The same non-explicit base geometry now drives all views, and garment paths follow the same torso contour landmarks. Clothing toggling no longer substitutes a different body shape.
+- Trousers are separate overlays of the shared leg geometry; sleeves, shoes and shirt details are separate clothing elements. Profile arms render above the torso/clothing rather than twice.
+- Reduced excessive forward projection, softened the upper profile transition and replaced the artificial horizontal garment seam with smaller drape lines. This is a stylized silhouette, not a physical tissue or cloth simulation.
+- 1968 programmatic dressed/Form Study base-layer comparisons passed across the EU band/cup range, three support settings, four views and additional body extremes. No explicit anatomical features added. Browser visual verification and Pages deployment remain unconfirmed.
+
 ## 0.2.2 — garment drape refinement
 
 - Relaxed garment support shifts fitted contours down and slightly reduces forward projection at larger sizes; firm support retains a higher profile.
