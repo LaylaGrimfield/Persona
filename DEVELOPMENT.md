@@ -1,5 +1,11 @@
 # Persona development ledger
 
+## 0.2.2 — garment drape refinement
+
+- Relaxed garment support shifts fitted contours down and slightly reduces forward projection at larger sizes; firm support retains a higher profile.
+- Profile curves use separate upper transition, lower contour and waist return, avoiding the previous fixed lower-contour cutoff. Front garment outline follows the same fitting landmarks.
+- 2340 individual front/profile size and support combinations checked for finite coordinates and ordered contour landmarks. This is a stylized clothed fitting approximation, not physical tissue simulation; non-explicit Form Study remains unchanged. Browser visual verification and Pages deployment are outstanding.
+
 ## 0.2.1 — improved bust sizing and garment fit
 
 - EU band and cup now affect clothed front width and side projection through a nonlinear fitting model. Replaced the previous nearly flat front contour and minimal linear profile response.
