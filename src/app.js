@@ -21,7 +21,7 @@ function field(parent,label,obj,key,config={},changed=()=>{persist();updatePrevi
  if(config.type==="number")input.addEventListener("change",()=>input.value=obj[key]);
  wrap.append(input);parent.append(wrap);return input;
 }
-function updatePreview(){const c=active();if(workspace==="layered"){renderLayered();return;}$("preview-name").textContent=c?.name||"No character selected";renderer.set(c,state.assets);const b=$("mannequin");b.disabled=!c||c.age<18;b.textContent=renderer.mannequin?"Clothed view":"Form study";b.setAttribute("aria-pressed",String(renderer.mannequin));}
+function updatePreview(){const c=active();if(workspace==="mesh"){refreshMesh();return;}if(workspace==="layered"){renderLayered();return;}$("preview-name").textContent=c?.name||"No character selected";renderer.set(c,state.assets);const b=$("mannequin");b.disabled=!c||c.age<18;b.textContent=renderer.mannequin?"Clothed view":"Form study";b.setAttribute("aria-pressed",String(renderer.mannequin));}
 function illustrated(c){return !!c&&Number(c.age)>=18&&PersonaArt.active();}
 function thumb(host,c,namespace){if(illustrated(c))host.replaceChildren(PersonaArt.canvas(c,"portrait",false,true));else host.innerHTML=PersonaLayers.portrait(c,state.assets,namespace);}
 function list(){const chars=$("characters"),assets=$("assets"),q=$("search").value.toLowerCase();chars.replaceChildren();assets.replaceChildren();
@@ -161,7 +161,31 @@ async function openAvatar(){
   engine.visible=true;await engine.select(active());if(seq===avatarRequest&&workspace==="avatar")engine.show();
  }catch(e){if(seq===avatarRequest)$("avatar-status").textContent="3D studio unavailable: "+e.message;}
 }
-function switchWorkspace(next){workspace=next;document.querySelectorAll("[data-workspace]").forEach(b=>{b.classList.toggle("active",b.dataset.workspace===next);b.setAttribute("aria-pressed",String(b.dataset.workspace===next));});$("layer-workspace").hidden=next!=="layered";$("studio-workspace").hidden=next!=="studio";$("editor-workspace").hidden=!["studio","layered"].includes(next);$("relationship-workspace").hidden=next!=="relationships";$("avatar-workspace").hidden=next!=="avatar";$("app-main").classList.toggle("relationship-mode",!["studio","layered"].includes(next));if(next!=="avatar"){avatarRequest++;if(avatarStudio){avatarStudio.visible=false;avatarStudio.hide();}}if(next==="relationships")renderRelationships();else if(next==="avatar")openAvatar();else{renderEditor();updatePreview();}}
+let meshEngine=null,meshPromise=null,meshRequest=0,meshFrame=null;
+async function refreshMesh(){
+ const seq=++meshRequest;
+ try{
+  meshPromise||=import("./mesh-studio.mjs").then(({MeshStudio})=>meshEngine=new MeshStudio($("mesh-stage"),$("mesh-status"))).catch(err=>{meshPromise=null;throw err;});
+  const engine=await meshPromise;if(seq!==meshRequest||workspace!=="mesh")return;
+  engine.visible=true;await engine.select(active());
+ }catch(err){if(seq===meshRequest)$("mesh-status").textContent="3D unavailable: "+err.message;}
+}
+function meshParameters(){
+ const parent=$("mesh-fields"),c=active();parent.replaceChildren();
+ if(!c||Number(c.age)<18){parent.append(e("p","Select an adult character.","muted"));return;}
+ const change=()=>{persist();if(meshFrame)cancelAnimationFrame(meshFrame);meshFrame=requestAnimationFrame(()=>{meshFrame=null;refreshMesh();});};
+ const range=(label,key)=>field(parent,label,c,key,{type:"range",min:0,max:100,step:1},change);
+ const color=(label,key)=>field(parent,label,c,key,{type:"color"},change);
+ parent.append(e("h3","Proportions"));
+ field(parent,"Height (cm)",c,"height",{type:"number",min:140,max:210,step:1},change);
+ for(const [label,key] of [["Build","build"],["Shoulders","shoulders"],["Waist","waist"],["Hips","hips"],["Leg length","legLength"],["Arm length","armLength"]])range(label,key);
+ parent.append(e("h3","Head and hair"));
+ for(const [label,key] of [["Anime stylization","animeIntensity"],["Face width","faceWidth"],["Jaw width","jawWidth"],["Eye size","eyeSize"],["Hair volume","hairVolume"]])range(label,key);
+ field(parent,"Hair silhouette",c,"hairStyle",{options:M.styles},change);
+ for(const [label,key] of [["Skin","skin"],["Hair","hair"],["Eyes","eyes"],["Top","top"],["Trousers","bottom"],["Shoes","shoes"]])color(label,key);
+ parent.append(e("p","Original procedural geometry. Hair choices currently share a small number of silhouette families; the prototype uses a single clothed outfit.","muted small"));
+}
+function switchWorkspace(next){workspace=next;document.querySelectorAll("[data-workspace]").forEach(b=>{b.classList.toggle("active",b.dataset.workspace===next);b.setAttribute("aria-pressed",String(b.dataset.workspace===next));});$("mesh-workspace").hidden=next!=="mesh";if(next!=="mesh"){meshRequest++;if(meshEngine){meshEngine.seq++;meshEngine.hide();}}$("layer-workspace").hidden=next!=="layered";$("studio-workspace").hidden=next!=="studio";$("editor-workspace").hidden=!["studio","layered"].includes(next);$("relationship-workspace").hidden=next!=="relationships";$("avatar-workspace").hidden=next!=="avatar";$("app-main").classList.toggle("relationship-mode",!["studio","layered"].includes(next));if(next!=="avatar"){avatarRequest++;if(avatarStudio){avatarStudio.visible=false;avatarStudio.hide();}}if(next==="mesh"){meshParameters();refreshMesh();}else if(next==="relationships")renderRelationships();else if(next==="avatar")openAvatar();else{renderEditor();updatePreview();}}
 function renderRelationships(){
  const host=$("relationship-graph"),details=$("relationship-details"),rows=$("relationship-list"),focus=active();
  host.replaceChildren();details.replaceChildren();rows.replaceChildren();
@@ -202,7 +226,7 @@ function renderRelationships(){
  details.append(btn("+ Add milestone",()=>{r.events.push({id:M.uid(),date:"",title:"New event",notes:""});change();}),btn("Refresh graph",renderRelationships),btn("Delete relationship",()=>{if(!confirm("Delete this relationship and its timeline?"))return;state.links=state.links.filter(x=>x!==r);selectedLink=null;change();},"danger"));
 }
 function newRelationship(){const c=active(),other=state.characters.find(x=>x.id!==c?.id);if(!c||!other){alert("Create at least two characters first.");return;}const r=M.addRelationship(state,{from:c.id,to:other.id});selectedLink=r.id;graphScope="all";$("graph-scope").value="all";persist();renderRelationships();}
-function render(){list();renderEditor();updatePreview();if(workspace==="relationships")renderRelationships();else if(workspace==="avatar")openAvatar();}
+function render(){list();renderEditor();if(workspace==="mesh")meshParameters();updatePreview();if(workspace==="relationships")renderRelationships();else if(workspace==="avatar")openAvatar();}
 function init(){
  const picker=$("generation-preset");for(const p of ["Random",...Object.keys(M.presets)]){const o=e("option",p);o.value=p;picker.append(o);}
  $("generate").onclick=()=>{const c=M.generate(picker.value);state.characters.push(c);state.active=c.id;assetEdit=null;tab="appearance";persist();render();};
@@ -228,6 +252,8 @@ function init(){
  document.querySelectorAll("[data-workspace]").forEach(b=>b.onclick=()=>switchWorkspace(b.dataset.workspace));
  const typePicker=$("graph-type");for(const type of ["all",...M.relationshipTypes]){const option=e("option",type==="all"?"All relationship types":type);option.value=type;typePicker.append(option);}
  typePicker.onchange=()=>{graphFilter=typePicker.value;renderRelationships();};$("graph-scope").onchange=()=>{graphScope=$("graph-scope").value;renderRelationships();};$("new-link").onclick=newRelationship;
+ document.querySelectorAll("[data-mesh-view]").forEach(b=>b.onclick=()=>{meshEngine?.view(b.dataset.meshView);document.querySelectorAll("[data-mesh-view]").forEach(x=>x.classList.toggle("active",x===b));});
+ $("mesh-png").onclick=async()=>{try{if(!meshEngine)throw Error("Open a character first.");download(nameFile(active()?.name)+"-mesh.png",await meshEngine.png());}catch(err){alert(err.message);}};
  $("avatar-generate").onclick=generateAvatar;
  $("avatar-import").onclick=()=>$("avatar-file").click();
  $("avatar-file").onchange=async()=>{const file=$("avatar-file").files[0];$("avatar-file").value="";if(!file)return;try{if(!avatarStudio)await openAvatar();if(!avatarStudio)throw Error("3D studio unavailable");await avatarStudio.importFile(file);}catch(e){$("avatar-status").textContent="Import failed: "+e.message;}};
