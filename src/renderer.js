@@ -56,9 +56,9 @@ class Renderer{
   const tall=clamp(ch.height/170,.55,1.5),mass=clamp(Math.sqrt(ch.weight/65)/Math.sqrt(tall),.65,1.9),body=mass*(.85+ch.build*.003),frame=ch.frame==="feminine"?1:ch.frame==="masculine"?-1:0,shoulder=(.20+ch.shoulders*.0015-frame*.022)*body,hip=(.16+ch.hips*.0012+frame*.025)*body,waist=(.13+(ch.waist??50)*.0011-frame*.018)*body;
   const face=.105*(.8+ch.faceWidth*.004), eye=.018*(.65+ch.eyeSize*.007), nose=.022*(.65+ch.noseSize*.007),jaw=face*(.70+(ch.jawWidth??50)*.0035-frame*.045),lip=.026+(ch.lipShape??50)*.00012;
   const el=(x,y,z,rx,ry,rz,col,res)=>this.ellipsoid(x,y*tall,z,rx,ry*tall,rz,col,res);
-  const mannequin=this.mannequin&&Number(ch.age)>=18, skin=mannequin?"#b5b8bf":ch.skin, top=mannequin?skin:ch.top, pants=mannequin?skin:ch.bottom, shoes=mannequin?skin:ch.shoes;
+  const mannequin=this.mannequin&&Number(ch.age)>=18, skin=ch.skin, top=mannequin?skin:ch.top, pants=mannequin?skin:ch.bottom, shoes=mannequin?skin:ch.shoes;
   const bust=ch.age>=18?clamp(ch.bust??27,0,100)/100:0, projection=body*(.018+bust*.09);
-  // All torso and upper/lower leg geometry is clothing, not exposed body geometry.
+  // Shared smooth silhouette: clothing colours in normal mode, character skin tone in adult form study.
   this.garment([[.91,hip*.87,.117*body,0],[1.00,waist,.108*body,0],[1.10,waist,.110*body,projection*.12],[1.17,shoulder*.77,.125*body,projection*.65],[1.23,shoulder*.86,.137*body,projection],[1.28,shoulder*.94,.132*body,projection*.64],[1.32,shoulder,.123*body,projection*.18],[1.39,shoulder*.79,.09*body,0],[1.43,.052,.054,0]].map(([y,x,z,front])=>[y*tall,x,z,front]),top);
   el(0,.92,0,hip,.15,.13*body,pants);
   el(0,1.43,0,.053,.10,.058,skin);
