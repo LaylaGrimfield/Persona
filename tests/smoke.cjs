@@ -108,3 +108,17 @@ for(const view of V.views)for(const hairStyle of M.styles)for(const eyeSize of [
  animeCases++;
 }
 console.log("PASS: "+animeCases+" anime-style eye, hair and view combinations.");
+
+let customizationCases=0;
+for(const preset of Object.values(M.animePresets))for(const expression of M.expressions)for(const view of V.views){
+ const size=M.character({...preset,expression,hairStyle:"hime"});
+ const svg=V.sheet(size,[],{view});validate(svg);
+ const ids=new Set([...svg.matchAll(/\sid="([^"]+)"/g)].map(x=>x[1]));for(const match of svg.matchAll(/url\(#([^)]*)\)/g))assert.ok(ids.has(match[1]));
+ customizationCases++;
+}
+const classic=M.character(),custom=M.character({...classic,animeIntensity:100,eyeStyle:"sharp",eyeTilt:100,irisSize:100,lashIntensity:100,shine:100,hairVolume:100,chinSharpness:100,expression:"smile"});
+assert.notEqual(V.sheet(classic,[],{view:"front"}),V.sheet(custom,[],{view:"front"}));
+assert.equal(M.character({eyeStyle:"invalid",animeIntensity:999}).animeIntensity,100);
+assert.equal(M.character({expression:"invalid"}).expression,"neutral");
+assert.equal(M.normalize({version:1,characters:[custom],assets:[],active:custom.id}).characters[0].eyeStyle,"sharp");
+console.log("PASS: "+customizationCases+" anime preset, expression and view combinations.");
