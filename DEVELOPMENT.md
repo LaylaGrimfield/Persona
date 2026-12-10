@@ -1,5 +1,15 @@
 # Persona development ledger
 
+## 0.2.0 — SVG turnaround sheets
+
+- Replaced the active Canvas pseudo-3D viewport with a native SVG vector renderer in src/vector-renderer.js. Four fixed orthographic illustrations share body proportions and appearance data: front, left, right and back.
+- Each view has named layers for rear hair, body, clothing, face, front hair and attachments. Uses Bézier silhouettes, contour lines, garment hems and seams, eye/iris detail, layered hair and shading gradients.
+- Existing body, EU cup size, identity and asset controls remain compatible. Hip, waist, bust, limb length, and muscle tone modify vector geometry; profile depth and frontal width are derived from shared measurements. Existing IndexedDB and JSON format unchanged.
+- All-four or single-view navigation, 50%–6400% in-app zoom, scroll-based panning, alignment guides, transparent or regular SVG download, and PNG raster export at 3x nominal resolution.
+- Native vector artwork is resolution-independent. Imported raster tattoos remain raster, and the in-app zoom has a practical cap. Styles are still procedural, not calibrated anatomical drawings or photorealistic character renders. Adult Form Study remains non-explicit.
+- 72 complete sheet combinations (288 individual views) plus 4 standalone transparent views passed structural and finite-coordinate checks. Also tested escaped text, distinct IDs, cup-size effects and adult preview gating. Browser visual testing and live Pages deployment are not yet confirmed.
+- The previous canvas renderer is retained in source history but is no longer loaded by the application.
+
 ## 0.1.3 — continuous body geometry
 
 - Added independently adjustable leg length, arm length and muscle tone; existing characters and older backups default to the midpoint without altering other saved data.
