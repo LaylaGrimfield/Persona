@@ -1,5 +1,9 @@
 # Persona development ledger
 
+## 0.1.2 follow-up
+
+Form Study now uses the selected character complexion rather than neutral gray. Smooth non-explicit mannequin geometry and the adult-only preview restriction remain unchanged. Mocked-canvas checks confirmed different complexions produce different rendered colors and the age restriction still applies.
+
 ## 0.1.2 — quick generation and fitting controls
 
 - Adult female body presets: Balanced, Petite, Tall, Athletic, Curvy, Full figure and Random. Generates a separate editable character with randomized adult age, name, appearance and clothing.
