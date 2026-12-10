@@ -13,12 +13,13 @@ const frames=["feminine","neutral","masculine"];
 const cups=["AA","A","B","C","D","E","F","G","H","I","J","K"];
 const extendedCups=[...cups,"L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z"];
 const extendedBustMax=250;
+const customBustMax=10000;
 const bands=Array.from({length:13},(_,i)=>String(60+i*5));
 const cupToBust=c=>Math.round(Math.max(0,extendedCups.indexOf(c))*100/(cups.length-1));
-const bustToCup=v=>extendedCups[Math.min(extendedCups.length-1,Math.round(clamp(v,0,extendedBustMax,27)*(cups.length-1)/100))];
+const bustToCup=v=>Number(v)>cupToBust("Z")?"Custom":extendedCups[Math.min(extendedCups.length-1,Math.round(clamp(v,0,extendedBustMax,27)*(cups.length-1)/100))];
 // EU-style sizing midpoints, not a medical or brand-specific fit prediction.
 function bustMeasurements(c){
- const band=Number(choice(String(c.band??"75"),bands,"75")), index=clamp(c.bust,0,c.proportionMode==="stylized"?extendedBustMax:100,27)*(cups.length-1)/100;
+ const band=Number(choice(String(c.band??"75"),bands,"75")), index=clamp(c.bust,0,c.proportionMode==="stylized"?customBustMax:100,27)*(cups.length-1)/100;
  const difference=11+2*index;
  return {underbust:band,bust:Math.round((band+difference)*10)/10,difference:Math.round(difference*10)/10,cup:bustToCup(c.bust)};
 }
@@ -40,7 +41,7 @@ const defaults={name:"Untitled character",age:25,pronouns:"she/her",gender:"Fema
 function character(raw={}){
  const c={id:id(raw.id),...defaults};
  for(const k of ["name","pronouns","gender","ethnicity","species","world","occupation","bio","personality","relationships","notes"])c[k]=str(raw[k],defaults[k]);
- for(const [k,min,max] of [["age",0,10000],["height",60,300],["weight",10,500],["build",0,100],["shoulders",0,100],["hips",0,100],["waist",0,100],["bust",0,extendedBustMax],["support",0,100],["legLength",0,100],["muscleTone",0,100],["armLength",0,100],["faceWidth",0,100],["jawWidth",0,100],["lipShape",0,100],["noseSize",0,100],["eyeSize",0,100]])c[k]=clamp(raw[k],min,max,defaults[k]);
+ for(const [k,min,max] of [["age",0,10000],["height",60,300],["weight",10,500],["build",0,100],["shoulders",0,100],["hips",0,100],["waist",0,100],["bust",0,customBustMax],["support",0,100],["legLength",0,100],["muscleTone",0,100],["armLength",0,100],["faceWidth",0,100],["jawWidth",0,100],["lipShape",0,100],["noseSize",0,100],["eyeSize",0,100]])c[k]=clamp(raw[k],min,max,defaults[k]);
  for(const k of ["skin","hair","eyes","top","bottom","shoes"])c[k]=color(raw[k],defaults[k]);
  c.proportionMode=choice(raw.proportionMode,["standard","stylized"],"standard");
  const extended=c.proportionMode==="stylized"&&c.age>=18;
@@ -68,5 +69,5 @@ let dbPromise;
 function db(){return dbPromise||=new Promise((resolve,reject)=>{const req=indexedDB.open("persona-studio",1);req.onupgradeneeded=()=>req.result.createObjectStore("library");req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
 async function load(){const d=await db();return new Promise((resolve,reject)=>{const req=d.transaction("library").objectStore("library").get("state");req.onsuccess=()=>{try{resolve(req.result?normalize(req.result):initial());}catch(e){reject(e);}};req.onerror=()=>reject(req.error);});}
 async function save(state){const d=await db();return new Promise((resolve,reject)=>{const tx=d.transaction("library","readwrite");tx.objectStore("library").put(state,"state");tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||Error("Save aborted"));});}
-globalThis.PersonaModel={uid,character,asset,normalize,initial,load,save,slots,styles,outfits,frames,cups,extendedCups,extendedBustMax,bands,cupToBust,bustToCup,bustMeasurements,presets,generate};
+globalThis.PersonaModel={uid,character,asset,normalize,initial,load,save,slots,styles,outfits,frames,cups,extendedCups,extendedBustMax,customBustMax,bands,cupToBust,bustToCup,bustMeasurements,presets,generate};
 })();
