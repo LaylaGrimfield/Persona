@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { proportions, geometryPlan, loft, unifiedShell } from "../src/mesh-studio.mjs";
+import { proportions, geometryPlan, loft, unifiedShell, shellMaterial, MESH_VERSION } from "../src/mesh-studio.mjs";
 const keys=["build","shoulders","waist","hips","legLength","armLength","animeIntensity","faceWidth","jawWidth","eyeSize","hairVolume"];
 let count=0;
 for(const height of [140,165,210])for(const key of keys)for(const value of [0,50,100]){
@@ -59,3 +59,14 @@ for(const c of [{},{build:0,shoulders:0,hips:0},{build:100,shoulders:100,hips:10
 }
 const shell=unifiedShell(geometryPlan({}),160);inspectShell(shell);
 console.log("PASS: six unified-shell configurations, connected watertight topology, outward winding and material groups; default "+shell.positions.length/3+" vertices.");
+
+assert.equal(MESH_VERSION,"4.3.3");
+for(const c of [{},{build:0,shoulders:0,hips:100},{build:100,shoulders:100,hips:0}]){
+ const plan=geometryPlan(c),p=plan.p,h=p.h,hem=p.hip-.035*h,neck=h-p.headH-.025*h;
+ assert.equal(shellMaterial(plan,0,neck-.01*h,.03*h),0,"shirt stays opaque below collar");
+ assert.equal(shellMaterial(plan,0,neck+.01*h,.03*h),2,"neck above collar");
+ assert.equal(shellMaterial(plan,0,hem+.01*h,.03*h),0,"shirt above hem");
+ assert.equal(shellMaterial(plan,0,hem-.01*h,.03*h),1,"trousers below hem");
+ const crown=plan.parts.find(v=>v.name==="scalp crown");assert.ok(crown.positions.every(Number.isFinite));
+}
+console.log("PASS: fixed version, deterministic collar and waist materials, fitted scalp.");
