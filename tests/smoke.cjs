@@ -63,3 +63,28 @@ for(const band of M.bands)for(const cup of M.cups)for(const support of [0,50,100
  for(const view of V.views){const dressed=V.sheet(size,[],{view}),study=V.sheet(size,[],{view,study:true});validate(dressed);validate(study);assert.ok(baseLayer(dressed,view));assert.equal(baseLayer(dressed,view),baseLayer(study,view));assert.ok(study.includes('<g id="'+view+'-clothing"></g>'));sharedCases++;}
 }
 console.log("PASS: "+sharedCases+" shared-body comparisons across clothing modes.");
+
+// Extended design values are retained, standard mode stays backward-compatible.
+for(const cup of M.extendedCups)assert.equal(M.bustToCup(M.cupToBust(cup)),cup);
+for(const value of [251,500,1000,10000]){
+ const size=M.character({age:25,proportionMode:"stylized",bust:value});
+ assert.equal(size.bust,value);
+ assert.equal(M.normalize({version:1,characters:[size],assets:[],active:size.id}).characters[0].bust,value);
+ assert.equal(M.bustToCup(value),"Custom");
+ for(const view of V.views)validate(V.sheet(size,[],{view}));
+ renderer.set(size,[]);assert.equal(renderer.setMannequin(true),false);
+ assert.ok(!V.sheet(size,[],{study:true}).includes("Form study"));
+}
+assert.equal(M.character({age:17,proportionMode:"stylized",bust:1000}).bust,100);
+assert.equal(M.character({bust:1000}).bust,100);
+let lastExtended=-1,extendedChecks=0;
+for(const band of M.bands)for(const support of [0,25,50,75,100]){
+ lastExtended=-1;
+ for(const bust of [0,50,100,150,250,251,500,1000,2500,10000]){
+  const size=M.character({band,support,bust,proportionMode:"stylized"}),fit=V.dimensions(size).fit;
+  assert.ok(fit.projection>=lastExtended);lastExtended=fit.projection;
+  assert.ok(fit.apexY<fit.lowerY&&fit.lowerY<fit.returnY);
+  for(const view of V.views)validate(V.sheet(size,[],{view}));extendedChecks++;
+ }
+}
+console.log("PASS: "+extendedChecks+" extended sizing combinations and custom value persistence.");
