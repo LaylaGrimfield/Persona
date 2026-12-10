@@ -144,7 +144,7 @@ def build(data):
 STATIC = {"/":"index.html", "/index.html":"index.html", "/style.css":"style.css",
           "/src/model.js":"src/model.js", "/src/vector-renderer.js":"src/vector-renderer.js",
           "/src/app.js":"src/app.js", "/src/studio3d.mjs":"src/studio3d.mjs",
-          "/src/layer-composer.js":"src/layer-composer.js", "/assets/packs/core-anime/manifest.js":"assets/packs/core-anime/manifest.js"}
+          "/src/layer-composer.js":"src/layer-composer.js", "/src/illustrated-template.js":"src/illustrated-template.js", "/assets/packs/core-anime/manifest.js":"assets/packs/core-anime/manifest.js"}
 class Handler(BaseHTTPRequestHandler):
     def send_data(self, code, data, mime):
         self.send_response(code)
