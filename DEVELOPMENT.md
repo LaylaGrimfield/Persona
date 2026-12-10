@@ -1,5 +1,11 @@
 # Persona development ledger
 
+## 0.2.7 — cel-shaded vector artwork
+
+- Replaced smooth gradients and blurred inset lighting with hard-stop color bands for skin, hair, clothing, footwear and irises. Added clipped facial shadow planes and crisp neck/fabric overlap shading. Floor shadow is now a flat contact shape, omitted in transparent exports.
+- All four views use the same material palette with view-relative light direction. Geometry, tattoos, character data and clothing overlays remain unchanged. No blur filters remain in the renderer.
+- Existing regression suite plus 256 cel-shading configurations passed in the JavaScript harness, including hard-stop and reference integrity checks. Actual browser appearance and Pages deployment require separate verification.
+
 ## 0.2.6 — soft vector lighting
 
 - Added directional gradients, SVG alpha-clipped inset shadows for skin, garments and hair, clipped neck and garment overlap shading, and a subtle floor shadow. Transparent exports omit the floor shadow. Tattoos remain flat ink, without drop shadows.
