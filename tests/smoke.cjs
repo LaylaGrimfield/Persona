@@ -1,13 +1,8 @@
-const assert = require("node:assert/strict");
-const fs = require("node:fs");
-const vm = require("node:vm");
-const { randomUUID } = require("node:crypto");
-let paths = 0;
-const ctx = new Proxy({createLinearGradient:()=>({addColorStop(){}}),beginPath(){paths++;}}, {get(t,k){return t[k]??(()=>{});}});
-const canvas={clientWidth:550,clientHeight:700,getContext:()=>ctx,addEventListener(){},toDataURL:()=>"data:image/png;base64,test"};
-const sandbox=vm.createContext({crypto:{randomUUID},devicePixelRatio:1,ResizeObserver:class{observe(){}},requestAnimationFrame:fn=>fn(),console});
-for(const f of ["model","renderer","app"])new vm.Script(fs.readFileSync("src/"+f+".js","utf8"),{filename:f+".js"});
-for(const f of ["model","renderer"])vm.runInContext(fs.readFileSync("src/"+f+".js","utf8"),sandbox);
+const assert=require("node:assert/strict");
+const fs=require("node:fs"),vm=require("node:vm"),{randomUUID}=require("node:crypto");
+const sandbox=vm.createContext({crypto:{randomUUID},requestAnimationFrame:fn=>fn(),console});
+for(const f of ["model","vector-renderer","app"])new vm.Script(fs.readFileSync("src/"+f+".js","utf8"),{filename:f+".js"});
+for(const f of ["model","vector-renderer"])vm.runInContext(fs.readFileSync("src/"+f+".js","utf8"),sandbox);
 const M=sandbox.PersonaModel,s=M.initial(),c=s.characters[0],asset=s.assets[0];
 c.attachments.push({id:"test",assetId:asset.id,slot:"left-forearm",scale:1,rotation:0,opacity:1});
 assert.equal(M.normalize(JSON.parse(JSON.stringify(s))).characters[0].attachments[0].assetId,asset.id);
@@ -22,21 +17,22 @@ assert.equal(M.character({id:"legacy",gender:""}).frame,"neutral");
 assert.equal(M.character({frame:"masculine",waist:500}).waist,100);
 for(const cup of M.cups)assert.equal(M.bustToCup(M.cupToBust(cup)),cup);
 for(const preset of ["Random",...Object.keys(M.presets)]){const g=M.generate(preset);assert.ok(g.age>=18);assert.equal(g.frame,"feminine");assert.ok(M.bands.includes(g.band));}
-const renderer=new sandbox.PersonaRenderer(canvas);
-for(const frame of M.frames)for(const height of [60,170,300])for(const outfit of M.outfits)for(const yaw of [0,Math.PI/2,Math.PI]){
- renderer.set(M.character({...c,height,outfit,frame}),s.assets);renderer.camera(yaw);
- assert.ok(renderer.items.length>0);
- assert.ok(renderer.items.every(i=>Number.isFinite(i.z)));
+
+const V=sandbox.PersonaVector;
+function validate(svg){
+ assert.match(svg,/^<svg/);assert.doesNotMatch(svg,/\b(?:NaN|Infinity|undefined)\b/);
+ const stack=[];for(const match of svg.matchAll(/<\/?([a-zA-Z][\w-]*)(?:\s[^<>]*)?\/?>/g)){const tag=match[0];if(tag.startsWith("</"))assert.equal(stack.pop(),match[1]);else if(!tag.endsWith("/>"))stack.push(match[1]);}assert.equal(stack.length,0);
+ const ids=[...svg.matchAll(/\sid="([^"]+)"/g)].map(x=>x[1]);assert.equal(ids.length,new Set(ids).size);
 }
-for(const bust of [0,27,50,100])for(const mode of [false,true])for(const yaw of [0,Math.PI/2,Math.PI]){
- renderer.set(M.character({...c,bust}),s.assets);assert.equal(renderer.setMannequin(mode),mode);renderer.camera(yaw);assert.ok(renderer.items.length&&renderer.items.every(i=>Number.isFinite(i.z)));
+let cases=0;
+for(const frame of M.frames)for(const outfit of M.outfits)for(const value of [0,50,100])for(const study of [false,true]){
+ const svg=V.sheet(M.character({...c,frame,outfit,bust:value,legLength:value,armLength:100-value,muscleTone:value}),s.assets,{study,guides:true});
+ validate(svg);for(const view of V.views)assert.ok(svg.includes('id="view-'+view+'"'));cases++;
 }
-renderer.set(M.character({age:17}),s.assets);assert.equal(renderer.setMannequin(true),false);
-const legacy=M.character({id:"old"});
-for(const key of ["legLength","armLength","muscleTone"])assert.equal(legacy[key],50);
-for(const frame of M.frames)for(const mode of [false,true])for(const value of [0,50,100])for(const yaw of [0,Math.PI/2,Math.PI]){
- renderer.set(M.character({...c,frame,legLength:value,armLength:100-value,muscleTone:value}),s.assets);
- renderer.setMannequin(mode);renderer.camera(yaw);assert.ok(renderer.items.length&&renderer.items.every(i=>Number.isFinite(i.z)));
-}
-assert.ok(paths>0);assert.match(renderer.export(),/^data:image\/png/);
-console.log("PASS: schema, asset links, bounds, duplicate IDs, renderer geometry across outfits and cameras, export API.");
+for(const view of V.views){const svg=V.sheet(c,[],{view,transparent:true});validate(svg);assert.match(svg,/viewBox="0 0 320 740"/);assert.ok(!svg.includes('fill="#151d24"'));}
+const evil=V.sheet(M.character({name:"<script>alert(1)</script>"}),[]);assert.ok(!evil.includes("<script>"));assert.ok(evil.includes("&lt;script&gt;"));
+const host={innerHTML:"",querySelector:()=>({style:{}})},renderer=new sandbox.PersonaRenderer(host);
+renderer.set(c,s.assets);assert.equal(renderer.setMannequin(true),true);renderer.set(M.character({age:17}),[]);assert.equal(renderer.setMannequin(true),false);assert.ok(!renderer.exportSVG().includes("Form study"));
+assert.notEqual(V.sheet(M.character({...c,bust:0}),[]),V.sheet(M.character({...c,bust:100}),[]));
+const legacy=M.character({id:"old"});for(const key of ["legLength","armLength","muscleTone"])assert.equal(legacy[key],50);
+console.log("PASS: schema, cup sizes, generation, "+cases+" vector sheets, view selection, transparency, escaped labels, adult-only study.");
