@@ -21,3 +21,6 @@ main.relationship-mode{grid-template-columns:minmax(205px,245px) minmax(0,1fr)}.
 
 /* Atelier paper is separate from the dark workspace chrome. */
 .studio .sheet-scroll{background:#f3eef5;border-color:#554760}.studio .sheet-scroll svg{color:#65566e}.swatch.portrait{background:#e8dceb}.studio .section-title h2{font-size:21px;letter-spacing:-.02em}
+
+/* Real-time avatar workspace */
+.avatar-stage{height:clamp(380px,65vh,820px);background:#eee8f1;border-radius:16px;overflow:hidden;border:1px solid var(--line);display:grid;place-items:center;color:#51445f;min-width:0}.avatar-stage canvas{width:100%;height:100%;display:block;touch-action:none}.avatar-stage p{padding:18px;text-align:center}.relationship-workspace a{color:var(--accent)}#avatar-fields{max-height:70vh;overflow:auto}#avatar-fields p{font-size:12px;color:var(--muted)}@media(max-width:650px){#avatar-fields{max-height:none}.avatar-stage{height:55vh}}
