@@ -19,7 +19,7 @@ function garmentFit(c,baseShoulders,build){
  const active=Number(c.age)>=18, fullness=active?size:0;
  const bandFactor=Math.pow(band/75,.75);
  const nominal=active?clamp((3+35*Math.pow(fullness,1.18))*bandFactor,2,47):0;
- const relaxation=1-support, projection=nominal*(1-.12*relaxation*fullness);
+ const relaxation=1-support, projection=nominal*(1-.12*relaxation);
  const width=active?Math.min(baseShoulders*1.25,baseShoulders*(.83+.28*fullness)*Math.pow(band/75,.24)):baseShoulders*.83;
  const apexY=202+nominal*(.13+.48*relaxation);
  const lowerY=Math.min(270,apexY+12+nominal*(.28+.28*relaxation));
