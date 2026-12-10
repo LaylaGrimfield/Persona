@@ -13,19 +13,15 @@ const ellipse=(x,y,rx,ry,fill,stroke="none",sw=1)=>'<ellipse cx="'+n(x)+'" cy="'
 const group=(id,content,transform="")=>'<g id="'+id+'"'+(transform?' transform="'+transform+'"':'')+'>'+content+'</g>';
 const txt=(x,y,v,size=12,fill="#a9b8c2",anchor="middle")=>'<text x="'+x+'" y="'+y+'" font-family="system-ui,sans-serif" font-size="'+size+'" fill="'+fill+'" text-anchor="'+anchor+'">'+esc(v)+'</text>';
 // Approximate tailoring geometry, not a medical model or a garment fit guarantee.
-const extendedDesign=c=>Number(c?.age)>=18&&c.proportionMode==="stylized"&&num(c.bust,27)>100;
-const canStudy=c=>Number(c?.age)>=18&&!extendedDesign(c);
 function garmentFit(c,baseShoulders,build){
  const band=clamp(num(c.band,75),60,120), size=clamp(num(c.bust,27),0,100)/100;
  const support=clamp(num(c.support,50),0,100)/100;
  const active=Number(c.age)>=18, fullness=active?size:0;
  const bandFactor=Math.pow(band/75,.75);
- const extension=extendedDesign(c)?Math.log1p((clamp(num(c.bust,100),100,10000)-100)/100):0;
- const baseNominal=active?clamp((3+35*Math.pow(fullness,1.18))*bandFactor,2,47):0;
- const nominal=baseNominal+18*extension;
+ const nominal=active?clamp((3+35*Math.pow(fullness,1.18))*bandFactor,2,47):0;
  const relaxation=1-support, projection=nominal*(1-.12*relaxation);
- const width=(active?Math.min(baseShoulders*1.25,baseShoulders*(.83+.28*fullness)*Math.pow(band/75,.24)):baseShoulders*.83)+extension*12;
- const apexY=Math.min(245,202+nominal*(.13+.48*relaxation));
+ const width=active?Math.min(baseShoulders*1.25,baseShoulders*(.83+.28*fullness)*Math.pow(band/75,.24)):baseShoulders*.83;
+ const apexY=202+nominal*(.13+.48*relaxation);
  const lowerY=Math.min(270,apexY+12+nominal*(.28+.28*relaxation));
  const returnY=Math.max(260,lowerY+12);
  return {band,projection,width,apexY,lowerY,returnY,support,depth:31*build*clamp(Math.pow(band/75,.28),.92,1.15)};
@@ -36,6 +32,32 @@ function dimensions(c){
  const leg=(num(c.legLength)-50)*.65,arm=(num(c.armLength)-50)*.55, muscle=num(c.muscleTone)/100;
  return {fit:garmentFit(c,shoulders,build),shoulders,hips,waist,build,leg,arm,muscle,head:34+num(c.faceWidth)*.12,jaw:.65+num(c.jawWidth)*.004,bust:c.age>=18?num(c.bust,27)*.20:0,depth:31*build,neck:13*build,hipY:337-leg,kneeY:477-leg*.48,ankleY:605,armEnd:372+arm};
 }
+// Orthographic projection of a decal anchored to a local cylindrical surface.
+function tattooProjection(c,a,view){
+ const d=dimensions(c),slot=a.slot||"left-forearm",side=view==="left"||view==="right",back=view==="back";
+ const q=slot.startsWith("left-")?1:slot.startsWith("right-")?-1:1;
+ const limb=slot.includes("forearm")||slot.includes("hand"),ear=slot.includes("ear"),cheek=slot.includes("cheek"),brow=slot.includes("brow");
+ if(side&&(limb||ear||cheek||brow)&&((view==="left")!==(q===1)))return null;
+ if(back&&(cheek||brow||slot==="nose"))return null;
+ const fallback=limb?45:ear?90:cheek?35:brow?20:0;
+ const angle=clamp(num(a.surfaceAngle,fallback),-180,180)*q*Math.PI/180;
+ const camera=({front:0,left:Math.PI/2,right:-Math.PI/2,back:Math.PI})[view];
+ if(camera===undefined)return null;
+ const facing=Math.cos(angle-camera);
+ if(facing<=.08)return null;
+ const {shoulders:S,build:B,head:R,depth:D,neck:N,armEnd:E}=d;
+ let center=0,radius=0,y=0;
+ if(limb){const hand=slot.includes("hand");center=side?-D*.12:(back?-q:q)*(S+(hand?17:12)*B);radius=(hand?7:10)*B;y=E-(hand?-4:53);}
+ else if(ear){center=side?-8:(back?-q:q)*(R-1);radius=5;y=96;}
+ else if(cheek||brow){center=side?(brow?20:17):(back?-q:q)*R*.47;radius=R*.22;y=brow?73:101;}
+ else if(slot==="nose"){center=side?34:0;radius=4;y=99;}
+ else if(slot==="neck"){radius=N*.82;y=145;}
+ else return null;
+ const displacement=side?Math.cos(angle)*radius:(back?-1:1)*Math.sin(angle)*radius;
+ const vertical=clamp(num(a.verticalOffset,0),-30,30);
+ const travel=limb?(slot.includes("hand")?9:30):slot==="neck"?8:5;
+ return {x:center+displacement,y:y+vertical*travel/30,facing,mirror:view==="left"?-1:1};
+}
 function figure(c,assets,view,study){
  const d=dimensions(c),back=view==="back",side=view==="left"||view==="right",sign=view==="left"?-1:1,skin=col(c.skin),hair=col(c.hair,"#39271f"),eyes=col(c.eyes,"#586c78"),top=col(c.top,"#445d57"),pants=col(c.bottom,"#252d39"),shoes=col(c.shoes,"#252525"),outline=tone(skin,.60),detail=tone(skin,.76),hline=tone(hair,.66),st=tone(top,.64),sp=tone(pants,.65),longSleeve=!study&&["formal","adventure"].includes(c.outfit);
  const {shoulders:S,hips:H,waist:W,head:R,jaw:J,hipY:Y,kneeY:K,ankleY:A,armEnd:E,build:B,muscle:M,neck:N,depth:D,bust:U,fit:F}=d;
@@ -44,7 +66,7 @@ function figure(c,assets,view,study){
  const fill=id=>"url(#"+ids+id+")",defs='<defs>'+grad("skin",skin)+grad("hair",hair)+grad("top",top)+grad("pants",pants)+grad("shoes",shoes)+'</defs>';
  const line=(p,color=detail,width=1.35)=>path(p,"none",color,width);
  const skinF=fill("skin"),topF=fill("top"),pantsF=fill("pants"),hairF=fill("hair");
- let rearHair="",body="",clothing="",face="",frontHair="",marks="",nearArm="";
+ let rearHair="",body="",clothing="",face="",frontHair="",marks="",jewelry="",nearArm="";
  const style=c.hairStyle, long=["long","wavy","braid","ponytail"].includes(style), short=style==="short",bald=style==="bald";
  const hairBottom=long?241:style==="bob"?157:113;
  if(!bald){
@@ -106,27 +128,26 @@ function figure(c,assets,view,study){
  const slotMap={};
  if(side){const near=view==="left"?"left":"right";slotMap[near+"-ear"]=[-8,96];slotMap[near+"-brow"]=[24,72];slotMap[near+"-cheek"]=[22,101];slotMap[near+"-forearm"]=[-D*.12,E-52];slotMap[near+"-hand"]=[-D*.12,E+4];slotMap.nose=[37,98];slotMap.neck=[7,145];}
  else {for(const [q,sideName] of [[-1,back?"left":"right"],[1,back?"right":"left"]]){slotMap[sideName+"-ear"]=[q*R,98];slotMap[sideName+"-forearm"]=[q*(S+12*B),E-55];slotMap[sideName+"-hand"]=[q*(S+17*B),E+4];if(!back){slotMap[sideName+"-brow"]=[q*R*.46,72];slotMap[sideName+"-cheek"]=[q*R*.62,101];}}if(!back){slotMap.nose=[5,102];slotMap.neck=[0,147];}}
- for(const a of c.attachments||[]){const p=slotMap[a.slot],asset=assets.find(x=>x.id===a.assetId);if(!p||!asset||longSleeve&&a.slot.includes("forearm"))continue;const color=col(asset.color,"#333333"),size=asset.type==="piercing"?3.4:10;let art="";
+ for(const a of c.attachments||[]){const asset=assets.find(x=>x.id===a.assetId);if(!asset||longSleeve&&a.slot.includes("forearm"))continue;const projected=asset.type==="tattoo"?tattooProjection(c,a,view):null;const p=asset.type==="tattoo"?(projected?[projected.x,projected.y]:null):slotMap[a.slot];if(!p)continue;const color=col(asset.color,"#333333"),size=asset.type==="piercing"?3.4:10;let art="";
   if(asset.type==="piercing")art=ellipse(0,0,size,size,asset.design==="ring"?"none":color,color,1.5);
   else if(asset.design==="image"&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(asset.image||""))art='<image x="-11" y="-11" width="22" height="22" href="'+asset.image+'"/>';
   else if(asset.design==="lines")art=path("M -9 -5 H 9 M -9 0 H 9 M -9 5 H 9","none",color,1.8);
   else if(asset.design==="diamond")art=path("M 0 -10 L 8 0 0 10 -8 0 Z",color);
   else {let points=[];for(let i=0;i<10;i++){let t=i*Math.PI/5-Math.PI/2,rr=i%2?4:10;points.push(n(Math.cos(t)*rr)+" "+n(Math.sin(t)*rr));}art=path("M "+points.join(" L ")+" Z",color);}
-  marks+='<g transform="translate('+n(p[0])+' '+n(p[1])+') rotate('+clamp(num(a.rotation,0),-180,180)+') scale('+clamp(num(a.scale,1),.3,2)+')" opacity="'+clamp(num(a.opacity,1),0,1)+'">'+art+'</g>';
+  const scale=clamp(num(a.scale,1),.3,2),rotation=clamp(num(a.rotation,0),-180,180),opacity=clamp(num(a.opacity,1),0,1);
+  if(projected){marks+='<g data-surface-tattoo="true" data-facing="'+n(projected.facing)+'" transform="translate('+n(p[0])+' '+n(p[1])+') scale('+n(projected.mirror*projected.facing)+' 1) rotate('+rotation+') scale('+scale+')" opacity="'+opacity+'">'+art+'</g>';}
+  else jewelry+='<g transform="translate('+n(p[0])+' '+n(p[1])+') rotate('+rotation+') scale('+scale+')" opacity="'+opacity+'">'+art+'</g>';
  }
- const assembled=g("hair-rear",rearHair)+g("body",body)+g("clothing",clothing)+g("near-arm",nearArm)+g("face",face,side?"scale("+n(R/40)+" 1)":"")+g("hair-front",frontHair)+g("attachments",marks);
+ const assembled=g("hair-rear",rearHair)+g("body",body)+g("clothing",clothing)+g("near-arm",nearArm)+g("face",face,side?"scale("+n(R/40)+" 1)":"")+g("attachments",marks)+g("hair-front",frontHair)+g("jewelry",jewelry);
  return defs+g("figure",assembled,side&&sign===-1?"scale(-1 1)":"");
 }
 function sheet(c,assets=[],options={}){
- const chosen=views.includes(options.view)?[options.view]:views,height=740,study=!!options.study&&canStudy(c);
- const scale=c?clamp(num(c.height,165)/165,.55,1.09):1,metrics=c?dimensions(c):null;
- const extent=metrics?Math.max(metrics.shoulders+36*metrics.build,metrics.hips*1.1,metrics.fit.width+8,metrics.fit.depth+metrics.fit.projection+12):0;
- const panelWidth=Math.max(320,Math.ceil((extent*scale+24)*2/20)*20),width=chosen.length*panelWidth;
+ const chosen=views.includes(options.view)?[options.view]:views, width=chosen.length*320,height=740,study=!!options.study&&Number(c?.age)>=18;
  let content=options.transparent?"":'<rect width="100%" height="100%" fill="#151d24"/>';
  if(!c)return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+width+' '+height+'" width="'+width+'" height="'+height+'">'+content+txt(width/2,360,"Select a character",20)+'</svg>';
- const offset=650-625*scale;
- for(let i=0;i<chosen.length;i++){const view=chosen[i],x=i*panelWidth,mid=x+panelWidth/2;let part="";
-  if(options.guides){for(const [y,label] of [[70,"Head"],[170,"Shoulder"],[metrics.hipY,"Hip"],[metrics.kneeY,"Knee"],[625,"Floor"]]){const gy=n(offset+y*scale);part+=path("M "+(x+12)+" "+gy+" H "+(x+panelWidth-12),"none","#677782",.75,'stroke-dasharray="4 5" opacity=".45"')+txt(x+14,gy-4,label,9,"#7f909c","start");}}
+ const scale=clamp(num(c.height,165)/165,.55,1.09),offset=650-625*scale,metrics=dimensions(c);
+ for(let i=0;i<chosen.length;i++){const view=chosen[i],x=i*320,mid=x+160;let part="";
+  if(options.guides){for(const [y,label] of [[70,"Head"],[170,"Shoulder"],[metrics.hipY,"Hip"],[metrics.kneeY,"Knee"],[625,"Floor"]]){const gy=n(offset+y*scale);part+=path("M "+(x+12)+" "+gy+" H "+(x+308),"none","#677782",.75,'stroke-dasharray="4 5" opacity=".45"')+txt(x+14,gy-4,label,9,"#7f909c","start");}}
   if(!options.transparent&&i>0)part+=path("M "+x+" 16 V 706","none","#303d47",1);
   part+=txt(mid,24,names[view].toUpperCase(),13,options.transparent?"#52616a":"#a8b7c1");
   part+='<g transform="translate('+mid+' '+n(650-625*scale)+') scale('+n(scale)+')">'+figure(c,assets,view,study)+'</g>';
@@ -137,8 +158,8 @@ function sheet(c,assets=[],options={}){
 }
 class Renderer{
  constructor(host){this.host=host;this.character=null;this.assets=[];this.mannequin=false;this.view="all";this.guides=false;this.zoom=1;this.pending=false;}
- set(c,a){if(this.character?.id!==c?.id||!canStudy(c))this.mannequin=false;this.character=c;this.assets=a;this.request();}
- setMannequin(v){this.mannequin=!!v&&canStudy(this.character);this.request();return this.mannequin;}
+ set(c,a){if(this.character?.id!==c?.id||!c||c.age<18)this.mannequin=false;this.character=c;this.assets=a;this.request();}
+ setMannequin(v){this.mannequin=!!v&&Number(this.character?.age)>=18;this.request();return this.mannequin;}
  setView(v){this.view=views.includes(v)?v:"all";this.zoom=1;this.request();}
  setGuides(v){this.guides=!!v;this.request();}
  setZoom(v){this.zoom=clamp(v,.5,64);this.applyZoom();}
@@ -147,6 +168,6 @@ class Renderer{
  draw(){this.host.innerHTML=this.exportSVG();this.applyZoom();}
  exportSVG(transparent=false){return sheet(this.character,this.assets,{view:this.view,study:this.mannequin,guides:this.guides,transparent});}
 }
-globalThis.PersonaVector={sheet,dimensions,garmentFit,views};
+globalThis.PersonaVector={sheet,dimensions,garmentFit,tattooProjection,views};
 globalThis.PersonaRenderer=Renderer;
 })();
