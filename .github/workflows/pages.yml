@@ -18,14 +18,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node tests/smoke.cjs && node tests/avatar3d.mjs && node tests/layers.cjs
+      - run: node tests/smoke.cjs && node tests/avatar3d.mjs && node tests/layers.cjs && node tests/illustrated.cjs
       - run: python3 -m unittest discover -s tests -p test_generator.py
       - uses: actions/configure-pages@v5
       - name: Package only public application code
         run: |
           mkdir -p dist/src
           cp index.html style.css dist/
-          cp src/model.js src/vector-renderer.js src/app.js src/studio3d.mjs src/layer-composer.js dist/src/
+          cp src/model.js src/vector-renderer.js src/app.js src/studio3d.mjs src/layer-composer.js src/illustrated-template.js dist/src/
           mkdir -p dist/assets/packs/core-anime
           cp assets/packs/core-anime/manifest.js dist/assets/packs/core-anime/
           touch dist/.nojekyll
