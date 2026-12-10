@@ -1,5 +1,12 @@
 # Persona development ledger
 
+## 0.1.2 — quick generation and fitting controls
+
+- Adult female body presets: Balanced, Petite, Tall, Athletic, Curvy, Full figure and Random. Generates a separate editable character with randomized adult age, name, appearance and clothing.
+- EU-style band labels 60–120 and cup labels AA–K; synchronized continuous 0–100 bust control. Cup-to-morph conversion is illustrative, not an anatomically calibrated bra-size measurement; band selection is stored as fitting metadata.
+- Bust morph affects fitted upper garment geometry; adult-only neutral gray mannequin form study for non-explicit proportions, without detailed intimate anatomy. Defaults to clothing and resets on character change or age below 18.
+- Syntax, all 12 cup round trips, 70 generated characters, 24 additional mocked-canvas render combinations and minor age restriction validated. Browser visual verification and Pages deployment not yet confirmed.
+
 ## 0.1.1 — female-first character design
 
 New characters default to an adult woman (25 years, she/her) with a feminine frame. All identity and appearance values remain editable. Existing profiles preserve their existing identity and receive a neutral frame if none was specified.
