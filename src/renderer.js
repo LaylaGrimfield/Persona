@@ -5,7 +5,7 @@ const pi=Math.PI, clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 function shade(h,k){return "rgb("+rgb(h).map(v=>Math.round(clamp(v*k,0,255))).join(",")+")";}
 class Renderer{
- constructor(canvas){this.canvas=canvas;this.ctx=canvas.getContext("2d");this.yaw=0;this.pitch=0;this.zoom=1;this.images=new Map();this.character=null;this.assets=[];this.pending=false;
+ constructor(canvas){this.canvas=canvas;this.ctx=canvas.getContext("2d");this.yaw=0;this.pitch=0;this.zoom=1;this.focus=null;this.images=new Map();this.character=null;this.assets=[];this.pending=false;
   let drag=null;canvas.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);});
   canvas.addEventListener("pointermove",e=>{if(!drag)return;this.yaw+=(e.clientX-drag[0])*.012;this.pitch=clamp(this.pitch+(e.clientY-drag[1])*.008,-.65,.65);drag=[e.clientX,e.clientY];this.request();});
   for(const t of ["pointerup","pointercancel","lostpointercapture"])canvas.addEventListener(t,()=>drag=null);
@@ -13,22 +13,22 @@ class Renderer{
   new ResizeObserver(()=>this.request()).observe(canvas);
  }
  set(c,a){this.character=c;this.assets=a;this.request();}
- camera(yaw,pitch=0,zoom=1){this.yaw=yaw;this.pitch=pitch;this.zoom=zoom;this.request();}
+ camera(yaw,pitch=0,zoom=1,focus=null){this.yaw=yaw;this.pitch=pitch;this.zoom=zoom;this.focus=focus;this.request();}
  request(){if(this.pending)return;this.pending=true;requestAnimationFrame(()=>{this.pending=false;this.draw();});}
- transform(p){let [x,y,z]=p;y-=.92;const a=this.yaw,b=this.pitch;const X=x*Math.cos(a)+z*Math.sin(a),Z=-x*Math.sin(a)+z*Math.cos(a);return [X,y*Math.cos(b)-Z*Math.sin(b),y*Math.sin(b)+Z*Math.cos(b)];}
+ transform(p){let [x,y,z]=p;y-=(this.centerY??.92);const a=this.yaw,b=this.pitch;const X=x*Math.cos(a)+z*Math.sin(a),Z=-x*Math.sin(a)+z*Math.cos(a);return [X,y*Math.cos(b)-Z*Math.sin(b),y*Math.sin(b)+Z*Math.cos(b)];}
  project(p){const [x,y,z]=this.transform(p);return [this.w/2+x*this.s,this.h*.51-y*this.s,z];}
  ellipsoid(cx,cy,cz,rx,ry,rz,color,res=14){const lat=10;
   const point=(i,j)=>{const a=i*pi/lat,b=j*2*pi/res;return [cx+rx*Math.sin(a)*Math.cos(b),cy+ry*Math.cos(a),cz+rz*Math.sin(a)*Math.sin(b)];};
   for(let i=0;i<lat;i++)for(let j=0;j<res;j++){
    const ps=[point(i,j),point(i+1,j),point(i+1,j+1),point(i,j+1)], mid=ps.reduce((a,p)=>a.map((v,k)=>v+p[k]/4),[0,0,0]);
-   const n=[(mid[0]-cx)/rx,(mid[1]-cy)/ry,(mid[2]-cz)/rz], v=this.transform([n[0],n[1]+.92,n[2]]);
+   const n=[(mid[0]-cx)/rx,(mid[1]-cy)/ry,(mid[2]-cz)/rz], v=this.transform([n[0],n[1]+(this.centerY??.92),n[2]]);
    if(v[2]<-.04)continue;
    const projected=ps.map(p=>this.project(p));const light=clamp(.65+.25*v[2]+.18*v[1]-.12*v[0],.45,1.12);
    this.items.push({z:projected.reduce((a,p)=>a+p[2]/4,0),draw:()=>{const c=this.ctx;c.beginPath();projected.forEach((p,k)=>k?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.fillStyle=shade(color,light);c.fill();c.strokeStyle=c.fillStyle;c.lineWidth=.55;c.stroke();}});
   }
  }
  decal(pos,a,asset,normal=[0,0,1]){
-  const n=this.transform([normal[0],normal[1]+.92,normal[2]]);if(n[2]<.15)return;
+  const n=this.transform([normal[0],normal[1]+(this.centerY??.92),normal[2]]);if(n[2]<.15)return;
   const p=this.project(pos), size=this.s*.045*a.scale, c=this.ctx;
   this.items.push({z:p[2]+.005,draw:()=>{c.save();c.translate(p[0],p[1]);c.rotate(a.rotation*pi/180);c.scale(Math.max(.2,n[2]),1);c.globalAlpha=a.opacity;c.strokeStyle=asset.color;c.fillStyle=asset.color;c.lineWidth=Math.max(1,size*.19);
    if(asset.type==="piercing"){c.beginPath();c.arc(0,0,size*.38,0,2*pi);if(asset.design==="ring")c.stroke();else c.fill();}
@@ -37,7 +37,7 @@ class Renderer{
    c.restore();}});
  }
  draw(){const canvas=this.canvas,c=this.ctx,dpr=Math.min(devicePixelRatio||1,2),w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
-  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);c.setTransform(dpr,0,0,dpr,0,0);this.w=w;this.h=h;this.s=Math.min(w*.75,h*.44)*this.zoom;this.items=[];
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);c.setTransform(dpr,0,0,dpr,0,0);this.w=w;this.h=h;const tallFit=clamp((this.character?.height||170)/170,.55,1.5);this.centerY=(this.focus??.92)*tallFit;this.s=Math.min(w*.75,h*.44/Math.max(1,tallFit))*this.zoom;this.items=[];
   const bg=c.createLinearGradient(0,0,w,h);bg.addColorStop(0,"#202a33");bg.addColorStop(1,"#10171d");c.fillStyle=bg;c.fillRect(0,0,w,h);
   c.strokeStyle="#ffffff12";c.lineWidth=1;for(let i=-5;i<=5;i++){const p=this.project([i*.16,0,-.7]),q=this.project([i*.16,0,.7]);c.beginPath();c.moveTo(...p.slice(0,2));c.lineTo(...q.slice(0,2));c.stroke();const r=this.project([-.8,0,i*.16]),s=this.project([.8,0,i*.16]);c.beginPath();c.moveTo(...r.slice(0,2));c.lineTo(...s.slice(0,2));c.stroke();}
   const ch=this.character;if(!ch){c.fillStyle="#a5b2bf";c.font="15px system-ui";c.textAlign="center";c.fillText("Select or create a character",w/2,h/2);return;}
