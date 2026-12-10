@@ -37,13 +37,21 @@ function renderEditor(){const parent=$("fields"),c=active(),a=state.assets.find(
  if(tab==="identity"){f("Name","name");n("Age","age",0,10000);f("Pronouns","pronouns");f("Gender","gender");f("Ethnicity / heritage","ethnicity");f("Species","species");f("World / setting","world");f("Occupation","occupation");}
  if(tab==="appearance"){f("Body frame","frame",{options:[{value:"feminine",label:"Feminine"},{value:"neutral",label:"Neutral"},{value:"masculine",label:"Masculine"}]});n("Height (cm)","height",60,300);n("Weight (kg)","weight",10,500);r("Build","build");r("Muscle tone","muscleTone");r("Leg length","legLength");r("Arm length","armLength");r("Shoulder width","shoulders");r("Hip width","hips");r("Waist width","waist");if(c.age>=18){
  const sizing=e("div",undefined,"asset-box");sizing.append(e("strong","Bust & EU bra size"));
- const measurement=e("p",undefined,"small");const updateFit=()=>{const m=M.bustMeasurements(c);measurement.textContent=c.band+m.cup+" · Approx. "+m.underbust+" cm underbust / "+m.bust+" cm bust";persist();updatePreview();};
+ const measurement=e("p",undefined,"small");
+ const extended=c.proportionMode==="stylized";
+ field(sizing,"Proportion mode",c,"proportionMode",{options:[{value:"standard",label:"Standard"},{value:"stylized",label:"Stylized"}]},()=>{if(c.proportionMode==="standard")c.bust=Math.min(c.bust,100);persist();updatePreview();renderEditor();});
+ const readout=()=>{const m=M.bustMeasurements(c);measurement.textContent=extended&&c.bust>100?"Custom design value: "+c.bust+" · "+m.cup+" (illustrative sizing)":c.band+m.cup+" · Approx. "+m.underbust+" cm underbust / "+m.bust+" cm bust";};
+ const updateFit=()=>{readout();persist();updatePreview();};
  field(sizing,"EU band size",c,"band",{options:M.bands},updateFit);
- const cup={value:M.bustToCup(c.bust)};
- const cupSelect=field(sizing,"EU cup size",cup,"value",{options:M.cups},()=>{c.bust=M.cupToBust(cup.value);updateFit();renderEditor();});
- field(sizing,"Bust size",c,"bust",{type:"range",min:0,max:100,step:1},()=>{cupSelect.value=M.bustToCup(c.bust);updateFit();});
+ const cup={value:M.bustToCup(c.bust)},options=extended?[...M.extendedCups,"Custom"]:M.cups;
+ let slider,number;
+ const sync=()=>{cup.value=M.bustToCup(c.bust);cupSelect.value=cup.value;if(slider){slider.value=Math.min(Number(slider.max),c.bust);slider.parentElement.querySelector("output").textContent=slider.value;}if(number)number.value=c.bust;};
+ const cupSelect=field(sizing,extended?"Cup design label":"EU cup size",cup,"value",{options},()=>{if(cup.value!=="Custom"){c.bust=M.cupToBust(cup.value);sync();updateFit();}});
+ slider=field(sizing,"Bust size",c,"bust",{type:"range",min:0,max:extended?M.extendedBustMax:100,step:1},()=>{sync();updateFit();});
+ if(extended){number=field(sizing,"Custom numerical size",c,"bust",{type:"number",min:0,max:M.customBustMax,step:1},()=>{sync();updateFit();});}
+ sync();
  field(sizing,"Garment support (relaxed to firm)",c,"support",{type:"range",min:0,max:100,step:1},()=>{persist();updatePreview();});
- const m=M.bustMeasurements(c);measurement.textContent=c.band+m.cup+" · Approx. "+m.underbust+" cm underbust / "+m.bust+" cm bust";sizing.append(measurement,e("p","Band and cup affect fitted clothing width and profile. Lower support gives a lower, softer silhouette; higher support raises the fitted contour. Estimates are illustrative, not a measured bra fit.","muted small"));parent.append(sizing);
+ readout();sizing.append(measurement,e("p",extended?"Extended design labels are not standardized bra sizes. Type a custom value up to 10000; the slider remains 0–250.":"Band and cup affect fitted clothing width and profile. Lower support gives a lower, softer silhouette; higher support raises the fitted contour. Estimates are illustrative, not a measured bra fit.","muted small"));parent.append(sizing);
  }r("Face width","faceWidth");r("Jaw width","jawWidth");r("Lip shape","lipShape");r("Nose size","noseSize");r("Eye size","eyeSize");for(const [label,key] of [["Skin tone","skin"],["Hair colour","hair"],["Eye colour","eyes"]])f(label,key,{type:"color"});f("Hairstyle","hairStyle",{options:M.styles});}
  if(tab==="wardrobe"){f("Outfit preset","outfit",{options:M.outfits});for(const [label,key] of [["Top","top"],["Trousers","bottom"],["Shoes","shoes"]])f(label,key,{type:"color"});parent.append(e("p","Outfit presets remain clothed at every camera angle.","muted small"));}
  if(tab==="lore"){for(const [label,key] of [["Biography","bio"],["Personality","personality"],["Relationships","relationships"],["Notes","notes"]])f(label,key,{type:"textarea"});parent.append(e("h3","Custom attributes"));for(const attr of c.custom){const box=e("div",undefined,"asset-box");field(box,"Field name",attr,"key");field(box,"Value",attr,"value",{type:"textarea"});box.append(btn("Remove field",()=>{c.custom=c.custom.filter(x=>x!==attr);persist();renderEditor();},"danger"));parent.append(box);}parent.append(btn("+ Custom field",()=>{c.custom.push({key:"",value:""});persist();renderEditor();}));}
