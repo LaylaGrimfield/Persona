@@ -86,11 +86,19 @@ for(const view of V.views)for(const outfit of M.outfits)for(const style of M.sty
  validate(svg);
  const ids=new Set([...svg.matchAll(/\sid="([^"]+)"/g)].map(x=>x[1]));
  for(const match of svg.matchAll(/url\(#([^)]*)\)/g))assert.ok(ids.has(match[1]));
- assert.ok(svg.includes('id="'+view+'-skin-inset"'));
+ assert.ok(svg.includes('data-cel-material="skin"'));
+ assert.ok(svg.includes('data-cel-material="hair"'));
+ assert.ok(svg.includes('data-cel-material="fabric"'));
+ assert.ok(!svg.includes("feGaussianBlur"));
+ for(const material of ["skin","hair","top","pants","shoes","iris"]){
+  const grad=svg.match(new RegExp('<linearGradient id="'+view+'-'+material+'"[^>]*>(.*?)</linearGradient>'))?.[1];
+  assert.ok(grad);const offsets=[...grad.matchAll(/offset="([^"]+)"/g)].map(x=>Number(x[1]));
+  assert.ok(offsets.some((x,i)=>i>0&&x===offsets[i-1]));
+ }
  assert.ok(svg.includes('id="'+view+'-neck-shadow-clip"'));
  assert.equal(svg.includes('id="'+view+'-garment-shadow-clip"'),!study);
  assert.ok(svg.includes('id="'+view+'-floor-shadow"'));
  assert.ok(!V.sheet(size,[],{view,study,transparent:true}).includes('id="'+view+'-floor-shadow"'));
  lightingCases++;
 }
-console.log("PASS: "+lightingCases+" lighting configurations, SVG filter and clipping references, transparency.");
+console.log("PASS: "+lightingCases+" cel shading configurations, hard color stops, clipping references and transparency.");
