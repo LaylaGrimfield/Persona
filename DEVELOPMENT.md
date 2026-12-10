@@ -1,5 +1,11 @@
 # Persona development ledger
 
+## 2.1.1 — silhouette response and anime detail refinement
+
+- Fixed attenuation of existing standard-range clothing fit landmarks. The same fitted contour drives body base and garment overlay; the stored size range is unchanged.
+- Refined layered eye highlights, tapered lashes, upper eyelid linework, nose simplification, side-part fringe and distinct wavy locks.
+- All existing smoke checks and new fitted-path and SVG-reference checks passed in a JavaScript harness. Browser appearance and deployment not verified. Procedural vector art does not guarantee hand-drawn anime production quality.
+
 ## 2.1.0 — anime illustration engine
 
 - Replaced the entire figure drawing function with an anime-focused composition of shared proportion landmarks, inked Bézier silhouettes, separate face/eye and hair modules, material palettes, redesigned limbs and outfit-specific tailoring. Retained the existing measurement/model and surface-projection contracts, SVG sheet/export controller and portrait crop API.
