@@ -1,5 +1,11 @@
 # Persona development ledger
 
+## 4.3.3 — screenshot defects and versioning
+
+- Versioned application and mesh module URLs and added an explicit mesh engine version to the preview status. Previous deployment #165 confirmed successful, but reported screenshot resembles the older sphere-eye prototype.
+- Fitted scalp crown to the head profile, rounded chin, increased head and face detail sampling, reduced eye surface offsets, adjusted neck and trouser overlap and replaced interior-voxel material assignment with deterministic garment landmarks. Reduced portrait zoom.
+- All existing geometry tests and added garment-region checks passed in JS harness. Browser visual verification remains outstanding.
+
 ## 4.3.2 — continuous clothed shell
 
 - Added bounded implicit surface union and indexed marching tetrahedra for the main clothed figure. Torso, sleeves, arms, palms, trousers and neck share one connected surface with material groups and shared normals. Head, fingers, hair and shoes retain separate detail meshes. Parameter updates are debounced.
