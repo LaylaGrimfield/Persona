@@ -29,7 +29,7 @@ for(const frame of M.frames)for(const outfit of M.outfits)for(const value of [0,
  const svg=V.sheet(M.character({...c,frame,outfit,bust:value,legLength:value,armLength:100-value,muscleTone:value}),s.assets,{study,guides:true});
  validate(svg);for(const view of V.views)assert.ok(svg.includes('id="view-'+view+'"'));cases++;
 }
-for(const view of V.views){const svg=V.sheet(c,[],{view,transparent:true});validate(svg);assert.match(svg,/viewBox="0 0 320 740"/);assert.ok(!svg.includes('fill="#151d24"'));}
+for(const view of V.views){const svg=V.sheet(c,[],{view,transparent:true});validate(svg);assert.match(svg,/viewBox="0 0 320 740"/);assert.ok(!svg.includes('fill="#f3eef5"'));}
 const evil=V.sheet(M.character({name:"<script>alert(1)</script>"}),[]);assert.ok(!evil.includes("<script>"));assert.ok(evil.includes("&lt;script&gt;"));
 const host={innerHTML:"",querySelector:()=>({style:{}})},renderer=new sandbox.PersonaRenderer(host);
 renderer.set(c,s.assets);assert.equal(renderer.setMannequin(true),true);renderer.set(M.character({age:17}),[]);assert.equal(renderer.setMannequin(true),false);assert.ok(!renderer.exportSVG().includes("Form study"));
@@ -139,3 +139,17 @@ validate(V.portrait(c,[]));assert.match(V.portrait(c,[]),/width="150" height="15
 console.log("PASS: relationship creation, directed roles, timeline persistence, orphan cleanup, legacy migration and portrait rendering.");
 
 const p1=V.portrait(c,[],"library-0"),p2=V.portrait(c,[],"library-1");validate(p1);validate(p2);const portraitIds=x=>[...x.matchAll(/\sid="([^"]+)"/g)].map(y=>y[1]);assert.ok(portraitIds(p1).every(x=>!portraitIds(p2).includes(x)));for(const match of p1.matchAll(/url\(#([^)]*)\)/g))assert.ok(portraitIds(p1).includes(match[1]));console.log("PASS: unique library portrait SVG IDs and references.");
+
+let rebuiltCases=0;
+for(const view of V.views)for(const hairStyle of M.styles)for(const outfit of M.outfits)for(const frame of M.frames){
+ const design=M.character({hairStyle,outfit,frame,animeIntensity:95,expression:"smile"});
+ const svg=V.sheet(design,[],{view});validate(svg);
+ const ids=new Set([...svg.matchAll(/\sid="([^"]+)"/g)].map(x=>x[1]));for(const match of svg.matchAll(/url\(#([^)]*)\)/g))assert.ok(ids.has(match[1]));
+ assert.ok(svg.includes('data-part="torso-base"'));
+ rebuiltCases++;
+}
+const design=M.character({name:"Design test",hairStyle:"hime"});
+assert.notEqual(V.sheet(design,[],{view:"front"}),V.sheet(M.character({...design,hairStyle:"messy"}),[],{view:"front"}));
+assert.notEqual(V.sheet(design,[],{view:"front"}),V.sheet(M.character({...design,outfit:"formal"}),[],{view:"front"}));
+assert.ok(V.sheet(design,[],{view:"front"}).includes('fill="#f3eef5"'));
+console.log("PASS: "+rebuiltCases+" rebuilt illustration combinations and paper stage.");
