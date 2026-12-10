@@ -165,3 +165,5 @@ for(const view of V.views)for(const hairStyle of ["long","wavy","side-part","him
 }
 assert.notEqual(V.sheet(M.character({hairStyle:"long"}),[],{view:"front"}),V.sheet(M.character({hairStyle:"wavy"}),[],{view:"front"}));
 console.log("PASS: fitted silhouette response and refined anime detail references.");
+
+const modelLinked=M.character({avatar3d:{id:"local-model",name:"Avatar.vrm",expressions:{happy:2,unknown:.4},colors:{"0":"#aaccee","__proto__":"bad","100":"#ffffff","1":"bad"}}});assert.equal(modelLinked.avatar3d.id,"local-model");assert.equal(modelLinked.avatar3d.expressions.happy,1);assert.equal(modelLinked.avatar3d.expressions.unknown,undefined);assert.equal(modelLinked.avatar3d.colors["0"],"#aaccee");assert.equal(modelLinked.avatar3d.colors["1"],undefined);assert.equal(M.character({avatar3d:{id:"../bad"}}).avatar3d,undefined);console.log("PASS: avatar reference migration and settings validation.");
