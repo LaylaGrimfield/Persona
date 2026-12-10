@@ -22,9 +22,11 @@ function field(parent,label,obj,key,config={},changed=()=>{persist();updatePrevi
  wrap.append(input);parent.append(wrap);return input;
 }
 function updatePreview(){const c=active();if(workspace==="layered"){renderLayered();return;}$("preview-name").textContent=c?.name||"No character selected";renderer.set(c,state.assets);const b=$("mannequin");b.disabled=!c||c.age<18;b.textContent=renderer.mannequin?"Clothed view":"Form study";b.setAttribute("aria-pressed",String(renderer.mannequin));}
+function illustrated(c){return !!c&&Number(c.age)>=18&&PersonaArt.active();}
+function thumb(host,c,namespace){if(illustrated(c))host.replaceChildren(PersonaArt.canvas(c,"portrait"));else host.innerHTML=PersonaLayers.portrait(c,state.assets,namespace);}
 function list(){const chars=$("characters"),assets=$("assets"),q=$("search").value.toLowerCase();chars.replaceChildren();assets.replaceChildren();
  for(const c of state.characters.filter(x=>[x.name,x.world,x.species,x.ethnicity].join(" ").toLowerCase().includes(q))){
- const b=btn("",()=>{state.active=c.id;assetEdit=null;persist();render();},"entry"+(state.active===c.id&&!assetEdit?" active":""));const sw=e("span",undefined,"swatch portrait");sw.innerHTML=PersonaLayers.portrait(c,state.assets,'library-'+chars.children.length);const t=e("span");t.append(e("strong",c.name||"Unnamed"),e("small",[c.world||c.species,M.linked(state,c.id).length+" links"].join(" · ")));b.append(sw,t);chars.append(b);}
+ const b=btn("",()=>{state.active=c.id;assetEdit=null;persist();render();},"entry"+(state.active===c.id&&!assetEdit?" active":""));const sw=e("span",undefined,"swatch portrait");thumb(sw,c,'library-'+chars.children.length);const t=e("span");t.append(e("strong",c.name||"Unnamed"),e("small",[c.world||c.species,M.linked(state,c.id).length+" links"].join(" · ")));b.append(sw,t);chars.append(b);}
  if(!chars.children.length)chars.append(e("p","No matching characters","empty"));
  for(const a of state.assets){const b=btn("",()=>{assetEdit=a.id;render();},"entry"+(assetEdit===a.id?" active":""));const sw=e("span",undefined,"swatch");sw.style.background=a.color;const t=e("span");t.append(e("strong",a.name||"Unnamed asset"),e("small",a.type+" · "+a.design));b.append(sw,t);assets.append(b);}
 }
@@ -34,8 +36,17 @@ function renderEditor(){const parent=$("fields"),c=active(),a=state.assets.find(
  const f=(label,key,opts)=>field(parent,label,c,key,opts,()=>{persist();updatePreview();if(["name","world","age","species","ethnicity","skin","hair","top"].includes(key))list();});
  const n=(label,key,min,max)=>f(label,key,{type:"number",min,max,step:1});
  const r=(label,key)=>f(label,key,{type:"range",min:0,max:100,step:1});
+ if(workspace==="layered"&&illustrated(c)&&["appearance","body","wardrobe"].includes(tab)){
+  const refresh=()=>{persist();renderLayered();const selected=$("characters").querySelector(".entry.active .portrait");if(selected)thumb(selected,c,"selected-thumb");};
+  const f=(label,key)=>field(parent,label,c,key,{type:"color"},refresh);
+  parent.append(e("p","Illustrated template: "+PersonaArt.title()+". The artwork has fixed geometry, pose and clothing silhouettes. Colour changes preserve the painted detail.","muted small"));
+  if(tab==="appearance"){f("Skin colour","skin");f("Hair colour","hair");f("Eye colour","eyes");parent.append(btn("Apply original illustration palette",()=>{Object.assign(c,PersonaArt.referencePalette());persist();render();}));}
+  if(tab==="body"){field(parent,"Height (profile cm)",c,"height",{type:"number",min:60,max:300,step:1},refresh);field(parent,"Weight (profile kg)",c,"weight",{type:"number",min:10,max:500,step:1},refresh);parent.append(e("p","Measurements are stored as character metadata; this art pack does not deform anatomy.","muted small"));}
+  if(tab==="wardrobe"){f("Blouse colour","top");f("Skirt colour","bottom");f("Footwear colour","shoes");}
+  return;
+ }
  if(workspace==="layered"&&["appearance","body","wardrobe"].includes(tab)){
-  const refresh=()=>{persist();renderLayered();const selected=$("characters").querySelector(".entry.active .portrait");if(selected)selected.innerHTML=PersonaLayers.portrait(c,state.assets,"selected-thumb");};
+  const refresh=()=>{persist();renderLayered();const selected=$("characters").querySelector(".entry.active .portrait");if(selected)thumb(selected,c,"selected-thumb");};
   const f=(label,key,opts)=>field(parent,label,c,key,opts,refresh);
   const range=(label,key)=>f(label,key,{type:"range",min:0,max:100,step:1});
   if(tab==="appearance"){
@@ -78,6 +89,16 @@ let layeredView="front";
 function renderLayered(){
  const c=active(),status=$("layer-status");$("layer-name").textContent=c?.name||"No character selected";
  if(!c){$("layer-full").replaceChildren();$("layer-portrait").replaceChildren();status.textContent="Create a character to begin.";return;}
+ $("layer-toggle-pack").hidden=!PersonaArt.hasPack();$("layer-toggle-pack").textContent=PersonaArt.active()?"Use starter vector pack":"Use illustrated template";
+ $("layer-svg").hidden=illustrated(c);
+ if(illustrated(c)){
+  $("layer-full").replaceChildren(PersonaArt.canvas(c,"front"));
+  $("layer-portrait").replaceChildren(PersonaArt.canvas(c,"portrait"));
+  status.textContent=PersonaArt.title()+" · Illustrated template · six colour regions · front and portrait";
+  $("layer-pack-note").textContent="Fixed illustrated artwork; shape, hairstyle, outfit replacement and decal placement are not yet supported by this pack. Character metadata and reusable assets remain saved.";
+  return;
+ }
+ $("layer-pack-note").textContent="Core Anime starter pack · local browser composition · separate art layers for front and portrait. Side and rear packs are not yet available.";
  const v=PersonaLayers.recipe(c);
  $("layer-full").innerHTML=PersonaLayers.compose(c,state.assets,{namespace:"main-layer"});
  $("layer-portrait").innerHTML=PersonaLayers.compose(c,state.assets,{view:"portrait",namespace:"portrait-layer"});
@@ -86,6 +107,7 @@ function renderLayered(){
 async function exportLayer(format,view){
  const c=active();if(!c)return;
  try{
+  if(illustrated(c)){if(format!=="png")throw Error("Illustrated artwork exports as PNG.");const canvas=PersonaArt.canvas(c,view);const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));if(!blob)throw Error("PNG export failed.");download(nameFile(c.name)+"-"+view+".png",blob);return;}
   const svg=PersonaLayers.compose(c,state.assets,{view,transparent:true,namespace:"export"});
   const name=nameFile(c.name)+"-"+view;
   if(format==="svg"){download(name+".svg",new Blob([svg],{type:"image/svg+xml"}));return;}
@@ -211,9 +233,12 @@ function init(){
  document.querySelectorAll("[data-avatar-view]").forEach(b=>b.onclick=()=>{avatarStudio?.setView(b.dataset.avatarView);document.querySelectorAll("[data-avatar-view]").forEach(x=>x.classList.toggle("active",x===b));});
  $("avatar-png").onclick=async()=>{try{if(!avatarStudio)throw Error("Open a model first.");download(nameFile(active()?.name)+"-3d.png",await avatarStudio.screenshot());}catch(e){alert(e.message);}};
  $("avatar-source").onclick=async()=>{try{if(!avatarStudio)throw Error("Open a model first.");const data=await avatarStudio.exportModel();download(data.name,data.blob);}catch(e){alert(e.message);}};
+ $("layer-import-pack").onclick=()=>$("layer-pack-file").click();
+ $("layer-pack-file").onchange=async()=>{const file=$("layer-pack-file").files[0];$("layer-pack-file").value="";if(!file)return;try{$("layer-status").textContent="Installing local illustration pack…";await PersonaArt.install(file);render();}catch(err){$("layer-status").textContent="Pack import failed: "+err.message;}};
+ $("layer-toggle-pack").onclick=()=>{PersonaArt.toggle();render();};
  $("layer-png").onclick=()=>exportLayer("png","front");
  $("layer-svg").onclick=()=>exportLayer("svg","front");
  $("layer-portrait-png").onclick=()=>exportLayer("png","portrait");
  render();switchWorkspace("layered");}
-M.load().then(s=>{state=s;init();persist();}).catch(err=>{$("status").textContent="Library unavailable: "+err.message;document.querySelectorAll("button").forEach(b=>b.disabled=true);});
+M.load().then(async s=>{state=s;try{await PersonaArt.load();}catch(err){console.warn("Illustrated pack unavailable",err);}init();persist();}).catch(err=>{$("status").textContent="Library unavailable: "+err.message;document.querySelectorAll("button").forEach(b=>b.disabled=true);});
 })();
