@@ -1,5 +1,11 @@
 # Persona development ledger
 
+## 4.2.0 — parametric Atelier rig
+
+- Added bounded, calibrated inverse image deformation for Atelier 01, using saved height, build, shoulder, waist, hip, clothed bust fit, leg length, face width, jaw width and eye size parameters. Neutral geometry preserves original pixels exactly; other positions use alpha-aware bilinear resampling. Full-body and portrait exports use the same warped image. Material recolouring is cached independently.
+- Other packs stay colour-only until individually calibrated. Existing hairstyles, garment designs, pose and decals are not interchangeable on this raster template. Visual review remains required; extreme proportions are not supported by this fixed-image rig.
+- Ten parameter-response tests, neutral identity, monotonic coordinate mapping and crop bounds passed in a JavaScript harness. Browser performance, visual quality and Pages deployment not verified.
+
 ## 4.1.1 — exact material mask decoding
 
 - Decode PNG mask samples directly rather than using browser Canvas readback. This avoids colour conversion and privacy-related pixel modifications to integer region labels. Existing Atelier 01 pack is valid and needs no regeneration. Added strict dimensions, bounded decompression and PNG row-filter checks.
