@@ -28,7 +28,51 @@ function recolor(base,mask,reference,colors){
  }
  return out;
 }
-let current=null,raw=null,mask=null,chosen=true,cache=null,cacheKey="";
+// Calibrated front-view deformation, independent of the material palette.
+// Other packs require their own landmarks. The original artwork remains the source.
+const rigDefaults={height:165,build:50,shoulders:42,waist:50,hips:55,bust:27,legLength:50,faceWidth:50,jawWidth:50,eyeSize:50};
+function supportsRig(p=current){return !!p&&p.id==="atelier-01"&&p.width===489&&p.height===1521;}
+function parameters(c={}){return Object.fromEntries(Object.entries(rigDefaults).map(([k,d])=>{const v=Number(c[k]??d);return [k,Number.isFinite(v)?Math.max(k==="height"?60:0,Math.min(k==="height"?300:100,v)):d];}));}
+const smooth=x=>{const a=Math.max(0,Math.min(1,x));return a*a*(3-2*a);};
+const bump=(x,center,radius)=>smooth(1-Math.abs(x-center)/radius);
+function rigGeometry(w,h,c={}){
+ const p=parameters(c),delta=k=>(p[k]-rigDefaults[k])/Math.max(rigDefaults[k],100-rigDefaults[k]);
+ const px=Math.ceil(w*.22),py=Math.ceil(h*.12),width=w+2*px,height=h+2*py;
+ const size=1+Math.max(-1,Math.min(1,(p.height-165)/65))*.085,leg=delta("legLength")*.045;
+ const yi=[0,.21,.36,.66,.90,1],yo=[0,.21-leg*.24,.36-leg,.66-leg*.45,.90,1];
+ const interp=(v,from,to)=>{let i=0;while(i<from.length-2&&v>from[i+1])i++;return to[i]+(v-from[i])*(to[i+1]-to[i])/(from[i+1]-from[i]);};
+ const mapY=y=>py+h*(1-size+size*interp(y/h,yi,yo)),inverseY=y=>h*interp(((y-py)/h-1+size)/size,yo,yi);
+ const rowScale=y=>{const z=y/h;return 1+delta("build")*.085*bump(z,.53,.31)+delta("shoulders")*.12*bump(z,.19,.075)+delta("bust")*.12*bump(z,.263,.065)+delta("waist")*.13*bump(z,.335,.068)+delta("hips")*.13*bump(z,.435,.115)+delta("faceWidth")*.075*bump(z,.105,.065)+delta("jawWidth")*.075*bump(z,.146,.034);};
+ return {width,height,px,py,parameters:p,rowScale,mapY,inverseY,eyeAmount:delta("eyeSize")*.35,eyes:[[211.1*w/489,154.4*h/1521],[279.2*w/489,149.9*h/1521]],eyeRx:w*.070,eyeRy:h*.020};
+}
+function deform(base,w,h,c={}){
+ if(base.length!==w*h*4)throw Error("Artwork buffer dimensions do not match.");
+ const g=rigGeometry(w,h,c),out=new Uint8ClampedArray(g.width*g.height*4),cx=(w-1)/2;
+ if(Object.keys(rigDefaults).every(k=>g.parameters[k]===rigDefaults[k])){for(let y=0;y<h;y++)out.set(base.subarray(y*w*4,(y+1)*w*4),((y+g.py)*g.width+g.px)*4);return {pixels:out,geometry:g};}
+ for(let y=0;y<g.height;y++){
+  const sy0=g.inverseY(y);if(sy0<-1||sy0>h)continue;
+  const scale=g.rowScale(sy0),left=Math.max(0,Math.floor(g.px+cx-cx*scale)-2),right=Math.min(g.width-1,Math.ceil(g.px+cx+cx*scale)+2);
+  for(let x=left;x<=right;x++){
+   let sx=cx+(x-g.px-cx)/scale,sy=sy0;
+   if(g.eyeAmount&&sy0/h>.075&&sy0/h<.13){for(const [ex,ey] of g.eyes){const dx=sx-ex,dy=sy-ey,q=(dx/g.eyeRx)**2+(dy/g.eyeRy)**2;if(q<1){const f=g.eyeAmount*(1-q)**2;sx-=dx*f;sy-=dy*f;break;}}}
+   if(sx<0||sy<0||sx>w-1||sy>h-1)continue;
+   const ix=Math.floor(sx),iy=Math.floor(sy),fx=sx-ix,fy=sy-iy,i00=(iy*w+ix)*4,i01=(iy*w+Math.min(w-1,ix+1))*4,i10=(Math.min(h-1,iy+1)*w+ix)*4,i11=(Math.min(h-1,iy+1)*w+Math.min(w-1,ix+1))*4;
+   const a=(1-fx)*(1-fy)*base[i00+3],b=fx*(1-fy)*base[i01+3],e=(1-fx)*fy*base[i10+3],f=fx*fy*base[i11+3],alpha=a+b+e+f;if(alpha<=0)continue;
+   const o=(y*g.width+x)*4;out[o+3]=alpha;
+   for(let k=0;k<3;k++)out[o+k]=(base[i00+k]*a+base[i01+k]*b+base[i10+k]*e+base[i11+k]*f)/alpha;
+  }
+ }
+ return {pixels:out,geometry:g};
+}
+function cropFor(p,g,view){
+ if(!g)return view==="portrait"?p.portrait:[0,0,p.width,p.height];
+ if(view!=="portrait")return [0,0,g.width,g.height];
+ const [x,y,w,h]=p.portrait,pad=Math.ceil(p.width*.055);
+ const left=Math.max(0,x+g.px-pad),right=Math.min(g.width,x+g.px+w+pad),top=Math.max(0,Math.floor(g.mapY(y))-pad),bottom=Math.min(g.height,Math.ceil(g.mapY(y+h))+pad);
+ return [left,top,right-left,bottom-top];
+}
+
+let current=null,raw=null,mask=null,chosen=true,cache=null,cacheKey="",tintCache=null,tintKey="",geometry=null;
 function storage(){return new Promise((resolve,reject)=>{const q=indexedDB.open("persona-art-packs",1);q.onupgradeneeded=()=>q.result.createObjectStore("packs");q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error);});}
 async function io(mode,fn){const db=await storage();try{return await new Promise((resolve,reject)=>{const tx=db.transaction("packs",mode),req=fn(tx.objectStore("packs"));tx.oncomplete=()=>resolve(req.result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||Error("Pack storage aborted."));});}finally{db.close();}}
 async function pixels(uri,w,h){const img=new Image();img.src=uri;await img.decode();if(img.naturalWidth!==w||img.naturalHeight!==h)throw Error("Image dimensions do not match manifest.");const cv=document.createElement("canvas");cv.width=w;cv.height=h;const ctx=cv.getContext("2d",{willReadFrequently:true});ctx.drawImage(img,0,0);return ctx.getImageData(0,0,w,h).data;}
@@ -74,7 +118,7 @@ async function decodeMask(uri,w,h){
  return output;
 }
 async function prepare(p){validate(p);const [source,labels]=await Promise.all([pixels(p.source,p.width,p.height),decodeMask(p.mask,p.width,p.height)]);for(let i=0;i<labels.length;i+=4){if(labels[i]>6||labels[i]!==labels[i+1]||labels[i]!==labels[i+2]||labels[i+3]!==255)throw Error("Invalid material mask.");}return {p,source,labels};}
-function apply({p,source,labels}){current=p;raw=source;mask=labels;cache=null;cacheKey="";}
+function apply({p,source,labels}){current=p;raw=source;mask=labels;cache=null;cacheKey="";tintCache=null;tintKey="";geometry=null;}
 async function load(){const saved=await io("readonly",s=>s.get("active"));if(!saved)return false;apply(await prepare(saved));chosen=true;return true;}
 async function install(file){if(!file||file.size>MAX_BYTES)throw Error("Pack exceeds the 12 MB limit.");const ready=await prepare(JSON.parse(await file.text()));await io("readwrite",s=>s.put(ready.p,"active"));apply(ready);chosen=true;return current.title;}
 function active(){return !!current&&chosen;}
@@ -82,13 +126,18 @@ function toggle(){if(!current)return false;chosen=!chosen;return chosen;}
 function hasPack(){return !!current;}
 function title(){return current?.title||"";}
 function colors(c){return Object.fromEntries(REGION_KEYS.map(k=>[k,hex(c?.[k])?c[k]:current.palette[k]]));}
-function canvas(c,view="front",reference=false){
+function canvas(c,view="front",reference=false,thumbnail=false){
  if(!current)throw Error("Install an illustration pack first.");
- const material=reference?current.palette:colors(c),key=JSON.stringify(material);
- if(!cache||cacheKey!==key){const cv=document.createElement("canvas");cv.width=current.width;cv.height=current.height;const ctx=cv.getContext("2d");const im=ctx.createImageData(cv.width,cv.height);im.data.set(recolor(raw,mask,current.palette,material));ctx.putImageData(im,0,0);cache=cv;cacheKey=key;}
- const out=document.createElement("canvas"),box=view==="portrait"?current.portrait:[0,0,current.width,current.height];
- out.width=box[2];out.height=box[3];out.getContext("2d").drawImage(cache,...box,0,0,out.width,out.height);out.setAttribute("role","img");out.setAttribute("aria-label",(c?.name||"Character")+" illustrated "+view);return out;
+ const material=reference?current.palette:colors(c),colorKey=JSON.stringify(material),rigged=supportsRig(),params=rigged?parameters(reference?{}:c):null,key=JSON.stringify([colorKey,params]);
+ if(!tintCache||colorKey!==tintKey){tintCache=recolor(raw,mask,current.palette,material);tintKey=colorKey;}
+ if(!cache||cacheKey!==key){
+  const cv=document.createElement("canvas"),result=rigged?deform(tintCache,current.width,current.height,params):null;geometry=result?.geometry||null;
+  cv.width=geometry?.width||current.width;cv.height=geometry?.height||current.height;
+  const ctx=cv.getContext("2d"),im=ctx.createImageData(cv.width,cv.height);im.data.set(result?.pixels||tintCache);ctx.putImageData(im,0,0);cache=cv;cacheKey=key;
+ }
+ const out=document.createElement("canvas"),box=cropFor(current,geometry,view),ratio=thumbnail?Math.min(1,96/Math.max(box[2],box[3])):1;
+ out.width=Math.max(1,Math.round(box[2]*ratio));out.height=Math.max(1,Math.round(box[3]*ratio));out.getContext("2d").drawImage(cache,...box,0,0,out.width,out.height);out.setAttribute("role","img");out.setAttribute("aria-label",(c?.name||"Character")+" illustrated "+view);return out;
 }
 function referencePalette(){return current?{...current.palette}:null;}
-globalThis.PersonaArt={validate,recolor,decodeMask,load,install,active,toggle,hasPack,title,canvas,referencePalette};
+globalThis.PersonaArt={validate,recolor,decodeMask,supportsRig,parameters,rigGeometry,deform,cropFor,rigDefaults,load,install,active,toggle,hasPack,title,canvas,referencePalette};
 })();
