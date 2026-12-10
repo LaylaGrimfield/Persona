@@ -22,3 +22,16 @@ for(const key of keys){assert.notDeepEqual(proportions({[key]:0}),proportions({[
 const bodyKeys=["build","shoulders","waist","hips","legLength","armLength","faceWidth","jawWidth","animeIntensity"];
 for(const key of bodyKeys){assert.notDeepEqual(geometryPlan({[key]:0}).parts,geometryPlan({[key]:100}).parts,key);}
 console.log("PASS: "+count+" parametric mesh configurations, closed surface topology, finite coordinates, indices and parameter responses.");
+
+const detailed=geometryPlan({height:165,hairStyle:"long"});
+assert.equal(detailed.parts.filter(p=>p.name.startsWith("finger ")).length,8);
+assert.equal(detailed.parts.filter(p=>p.name.startsWith("thumb ")).length,2);
+assert.equal(detailed.parts.filter(p=>p.name.startsWith("fringe strand ")).length,7);
+assert.ok(detailed.parts.some(p=>p.name==="sculpted head"));
+assert.ok(!geometryPlan({hairStyle:"bald"}).parts.some(p=>p.material==="hair"));
+for(const part of detailed.parts){
+ let volume=0;const xyz=part.positions;
+ for(let i=0;i<part.indices.length;i+=3){const a=part.indices[i]*3,b=part.indices[i+1]*3,c=part.indices[i+2]*3;volume+=xyz[a]*(xyz[b+1]*xyz[c+2]-xyz[b+2]*xyz[c+1])+xyz[a+1]*(xyz[b+2]*xyz[c]-xyz[b]*xyz[c+2])+xyz[a+2]*(xyz[b]*xyz[c+1]-xyz[b+1]*xyz[c]);}
+ assert.ok(volume>0,part.name+" outward winding");
+}
+console.log("PASS: sculpted head, separate fingers, tapered hair, bald selection and outward mesh winding.");
