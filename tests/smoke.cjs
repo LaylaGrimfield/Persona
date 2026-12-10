@@ -153,3 +153,15 @@ assert.notEqual(V.sheet(design,[],{view:"front"}),V.sheet(M.character({...design
 assert.notEqual(V.sheet(design,[],{view:"front"}),V.sheet(M.character({...design,outfit:"formal"}),[],{view:"front"}));
 assert.ok(V.sheet(design,[],{view:"front"}).includes('fill="#f3eef5"'));
 console.log("PASS: "+rebuiltCases+" rebuilt illustration combinations and paper stage.");
+
+function torsoShape(svg){return svg.match(/<path d="([^"]*)"[^>]*data-part="torso-base"/)?.[1];}
+for(const view of ["front","left","right"]){
+ const small=M.character({bust:0,band:"75",hairStyle:"short"}),large=M.character({...small,bust:100});
+ assert.notEqual(torsoShape(V.sheet(small,[],{view})),torsoShape(V.sheet(large,[],{view})));
+}
+for(const view of V.views)for(const hairStyle of ["long","wavy","side-part","hime"]){
+ const c=M.character({hairStyle}),svg=V.sheet(c,[],{view});validate(svg);
+ const ids=new Set([...svg.matchAll(/\sid="([^"]+)"/g)].map(x=>x[1]));for(const match of svg.matchAll(/url\(#([^)]*)\)/g))assert.ok(ids.has(match[1]));
+}
+assert.notEqual(V.sheet(M.character({hairStyle:"long"}),[],{view:"front"}),V.sheet(M.character({hairStyle:"wavy"}),[],{view:"front"}));
+console.log("PASS: fitted silhouette response and refined anime detail references.");
