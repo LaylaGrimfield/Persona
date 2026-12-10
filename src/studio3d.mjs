@@ -58,7 +58,7 @@ export class AvatarStudio{
  }
  async select(character){
   this.character=character;const seq=++this.serial,key=character?.avatar3d?.id;
-  if(!key){if(this.initialized)this.clear();this.fields.replaceChildren();this.status.textContent="Import a clothed anime avatar (.vrm or .glb) to begin.";return;}
+  if(!key){if(this.initialized)this.clear();this.fields.replaceChildren();this.status.textContent="Set character parameters and generate a model, or optionally import a VRM/GLB.";return;}
   if(this.loaded===key&&this.initialized){this.configure();this.show();return;}
   this.status.textContent="Loading saved avatar…";this.fields.replaceChildren();
   try{await this.init();if(seq!==this.serial)return;this.show();const data=await get(key);if(seq!==this.serial)return;if(!data)throw Error("Model binary missing in this browser. Import the original file again.");const decoded=await this.decode(data.buffer);if(seq!==this.serial){this.V.VRMUtils.deepDispose(decoded.model);return;}this.install(decoded,key);this.status.textContent=data.name+" · "+(this.vrm?"VRM avatar":"GLB model");}
