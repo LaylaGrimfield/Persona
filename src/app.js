@@ -2,7 +2,7 @@
 (function(){
 "use strict";
 const M=globalThis.PersonaModel,$=id=>document.getElementById(id),renderer=new PersonaRenderer($("vector-sheet"));
-let state,tab="appearance",assetEdit=null,saveChain=Promise.resolve(),revision=0,workspace="studio",selectedLink=null,graphFilter="all",graphScope="connected";
+let state,tab="appearance",assetEdit=null,saveChain=Promise.resolve(),revision=0,workspace="studio",selectedLink=null,graphFilter="all",graphScope="connected",avatarStudio=null,avatarPromise=null,avatarRequest=0;
 const e=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 const btn=(text,handler,cls)=>{const n=e("button",text,cls);n.type="button";n.addEventListener("click",handler);return n;};
 const active=()=>state?.characters.find(c=>c.id===state.active);
@@ -62,7 +62,15 @@ function assetEditor(parent,a){const refresh=()=>{persist();list();updatePreview
  const count=state.characters.filter(c=>c.attachments.some(x=>x.assetId===a.id)).length;parent.append(e("p","Used by "+count+" character(s). Changes apply to all linked characters.","muted small"),btn("Return to character",()=>{assetEdit=null;render();}),btn("Delete asset",()=>{if(!confirm("Delete this asset and remove all of its attachments?"))return;state.assets=state.assets.filter(x=>x.id!==a.id);for(const c of state.characters)c.attachments=c.attachments.filter(x=>x.assetId!==a.id);assetEdit=null;persist();render();},"danger"));
 }
 function characterName(id){return state.characters.find(c=>c.id===id)?.name||"Unknown";}
-function switchWorkspace(next){workspace=next;document.querySelectorAll("[data-workspace]").forEach(b=>{b.classList.toggle("active",b.dataset.workspace===next);b.setAttribute("aria-pressed",String(b.dataset.workspace===next));});$("studio-workspace").hidden=next!=="studio";$("editor-workspace").hidden=next!=="studio";$("relationship-workspace").hidden=next!=="relationships";$("app-main").classList.toggle("relationship-mode",next==="relationships");if(next==="relationships")renderRelationships();else updatePreview();}
+async function openAvatar(){
+ const seq=++avatarRequest;
+ try{
+  avatarPromise||=import("./studio3d.mjs").then(({AvatarStudio})=>avatarStudio=new AvatarStudio($("avatar-stage"),$("avatar-status"),$("avatar-fields"),persist)).catch(e=>{avatarPromise=null;throw e;});
+  const engine=await avatarPromise;if(seq!==avatarRequest||workspace!=="avatar")return;
+  engine.visible=true;await engine.select(active());if(seq===avatarRequest&&workspace==="avatar")engine.show();
+ }catch(e){if(seq===avatarRequest)$("avatar-status").textContent="3D studio unavailable: "+e.message;}
+}
+function switchWorkspace(next){workspace=next;document.querySelectorAll("[data-workspace]").forEach(b=>{b.classList.toggle("active",b.dataset.workspace===next);b.setAttribute("aria-pressed",String(b.dataset.workspace===next));});$("studio-workspace").hidden=next!=="studio";$("editor-workspace").hidden=next!=="studio";$("relationship-workspace").hidden=next!=="relationships";$("avatar-workspace").hidden=next!=="avatar";$("app-main").classList.toggle("relationship-mode",next!=="studio");if(next!=="avatar"){avatarRequest++;if(avatarStudio){avatarStudio.visible=false;avatarStudio.hide();}}if(next==="relationships")renderRelationships();else if(next==="avatar")openAvatar();else updatePreview();}
 function renderRelationships(){
  const host=$("relationship-graph"),details=$("relationship-details"),rows=$("relationship-list"),focus=active();
  host.replaceChildren();details.replaceChildren();rows.replaceChildren();
@@ -103,7 +111,7 @@ function renderRelationships(){
  details.append(btn("+ Add milestone",()=>{r.events.push({id:M.uid(),date:"",title:"New event",notes:""});change();}),btn("Refresh graph",renderRelationships),btn("Delete relationship",()=>{if(!confirm("Delete this relationship and its timeline?"))return;state.links=state.links.filter(x=>x!==r);selectedLink=null;change();},"danger"));
 }
 function newRelationship(){const c=active(),other=state.characters.find(x=>x.id!==c?.id);if(!c||!other){alert("Create at least two characters first.");return;}const r=M.addRelationship(state,{from:c.id,to:other.id});selectedLink=r.id;graphScope="all";$("graph-scope").value="all";persist();renderRelationships();}
-function render(){list();renderEditor();updatePreview();if(workspace==="relationships")renderRelationships();}
+function render(){list();renderEditor();updatePreview();if(workspace==="relationships")renderRelationships();else if(workspace==="avatar")openAvatar();}
 function init(){
  const picker=$("generation-preset");for(const p of ["Random",...Object.keys(M.presets)]){const o=e("option",p);o.value=p;picker.append(o);}
  $("generate").onclick=()=>{const c=M.generate(picker.value);state.characters.push(c);state.active=c.id;assetEdit=null;tab="appearance";persist();render();};
@@ -129,6 +137,11 @@ function init(){
  document.querySelectorAll("[data-workspace]").forEach(b=>b.onclick=()=>switchWorkspace(b.dataset.workspace));
  const typePicker=$("graph-type");for(const type of ["all",...M.relationshipTypes]){const option=e("option",type==="all"?"All relationship types":type);option.value=type;typePicker.append(option);}
  typePicker.onchange=()=>{graphFilter=typePicker.value;renderRelationships();};$("graph-scope").onchange=()=>{graphScope=$("graph-scope").value;renderRelationships();};$("new-link").onclick=newRelationship;
- render();switchWorkspace("studio");}
+ $("avatar-import").onclick=()=>$("avatar-file").click();
+ $("avatar-file").onchange=async()=>{const file=$("avatar-file").files[0];$("avatar-file").value="";if(!file)return;try{if(!avatarStudio)await openAvatar();if(!avatarStudio)throw Error("3D studio unavailable");await avatarStudio.importFile(file);}catch(e){$("avatar-status").textContent="Import failed: "+e.message;}};
+ document.querySelectorAll("[data-avatar-view]").forEach(b=>b.onclick=()=>{avatarStudio?.setView(b.dataset.avatarView);document.querySelectorAll("[data-avatar-view]").forEach(x=>x.classList.toggle("active",x===b));});
+ $("avatar-png").onclick=async()=>{try{if(!avatarStudio)throw Error("Open a model first.");download(nameFile(active()?.name)+"-3d.png",await avatarStudio.screenshot());}catch(e){alert(e.message);}};
+ $("avatar-source").onclick=async()=>{try{if(!avatarStudio)throw Error("Open a model first.");const data=await avatarStudio.exportModel();download(data.name,data.blob);}catch(e){alert(e.message);}};
+ render();switchWorkspace("avatar");}
 M.load().then(s=>{state=s;init();persist();}).catch(err=>{$("status").textContent="Library unavailable: "+err.message;document.querySelectorAll("button").forEach(b=>b.disabled=true);});
 })();
