@@ -1,5 +1,11 @@
 # Persona development ledger
 
+## 4.0.0 — layered anime studio, first milestone
+
+- Default browser-only studio uses a new trusted static asset manifest and independent layer composer. Core Anime starter includes 50 authored layer records, 12 hair choices, four eye shapes, six mouth expressions, four matched outfits and three shared body width variants. Front and cropped portrait render from the same recipe. Existing data remains intact; unsupported legacy controls are not shown in layered editor.
+- SVG preview preserves resolution-independent source artwork; PNG export uses canvas. Basic existing decals are view-aware, with sleeve occlusion. Existing relationship atlas and experimental/legacy workspaces retained.
+- 1152 front/portrait compositions and validation checks passed in JS harness. No actual browser screenshot verified. Starter vector artwork is not a finished professional illustration pack, and side/rear views and independent wardrobe modules remain to be authored. See docs/layer-pack.md.
+
 ## 3.1.0 — parameter-driven generation adapter
 
 - 3D studio now exposes saved appearance parameters and a Generate 3D character action. Model import is optional. Added a local loopback-only service that translates allowed appearance parameters into a Hamr character spec, invokes the documented headless build CLI, validates a rigged VRM result, returns it to the browser and reuses local avatar storage. No manual per-character model upload.
