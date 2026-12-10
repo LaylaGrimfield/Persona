@@ -73,7 +73,7 @@ function figure(c,assets,view,study){
  const stroke=(p,f=si,w=1.1)=>path(p,"none",f,w);
  const light=back?1:side?1:0;
  const grad=(id,color,lit,shade)=>'<linearGradient id="'+ids+id+'" x1="'+light+'" x2="'+(1-light)+'" y1="0" y2=".75"><stop offset="0" stop-color="'+lit+'"/><stop offset=".38" stop-color="'+color+'"/><stop offset="1" stop-color="'+shade+'"/></linearGradient>';
- let defs=grad("skin",skin,skinLight,skinShadow)+grad("hair",hair,hairLight,hairShade)+grad("top",top,mix(top,"#f7e9ff",.17),topShade)+grad("pants",bottom,mix(bottom,"#e8e2ff",.14),bottomShade)+grad("shoes",shoes,mix(shoes,"#eee9ff",.15),ink(shoes))+grad("iris",eyes,mix(eyes,"#e5e3ff",.48),ink(eyes));
+ let defs=grad("skin",skin,skinLight,skinShadow)+grad("hair",hair,hairLight,hairShade)+grad("top",top,mix(top,"#f7e9ff",.17),topShade)+grad("pants",bottom,mix(bottom,"#e8e2ff",.14),bottomShade)+grad("shoes",shoes,mix(shoes,"#eee9ff",.15),ink(shoes))+'<linearGradient id="'+ids+'iris" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="'+ink(eyes)+'"/><stop offset=".44" stop-color="'+eyes+'"/><stop offset="1" stop-color="'+mix(eyes,"#e7e2ff",.56)+'"/></linearGradient>';
  // A subtle inset light softens the inked silhouettes, without broad gradient bands.
  defs+='<filter id="'+ids+'skin-inset" x="-20%" y="-20%" width="140%" height="140%"><feOffset in="SourceAlpha" dx="2" dy="-2" result="shift"/><feComposite in="SourceAlpha" in2="shift" operator="out" result="edge"/><feGaussianBlur in="edge" stdDeviation="1.3" result="soft"/><feComposite in="soft" in2="SourceAlpha" operator="in" result="inner"/><feFlood flood-color="#4a304f" flood-opacity=".12" result="color"/><feComposite in="color" in2="inner" operator="in" result="shade"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shade"/></feMerge></filter>';
  const clipped=(id,shape,content)=>{defs+='<clipPath id="'+ids+id+'"><path d="'+shape+'"/></clipPath>';return '<g clip-path="'+ref(id)+'">'+content+'</g>';};
@@ -87,7 +87,7 @@ function figure(c,assets,view,study){
  const outline=(p,f)=>art(p,f,si,1.9);
  const torsoInk=si;
  // The body study is a smooth, non-explicit design base, with no intimate details.
- const torsoWidth=back?S*.80:Math.max(S*.81,F.width*.89),waist=Math.min(W,H*.93),mid=Y-66;
+ const torsoWidth=back?S*.80:Math.max(S*.81,F.width),waist=Math.min(W,H*.93),mid=Y-66;
  let torso,shirt;
  const armShapes=[],legShapes=[],shoeShapes=[];
  if(!side){
@@ -103,7 +103,7 @@ function figure(c,assets,view,study){
    shoeShapes.push("M "+(ax-q*9*B)+" "+(A-12)+" Q "+(ax+q*2*B)+" "+(A-8)+" "+(ax+q*7*B)+" "+(A-12)+" L "+(ax+q*18*B)+" "+(A+8)+" Q "+(ax+q*21*B)+" "+(A+19)+" "+(ax+q*13*B)+" "+(A+21)+" L "+(ax-q*13*B)+" "+(A+21)+" Q "+(ax-q*16*B)+" "+(A+10)+" "+(ax-q*9*B)+" "+(A-12)+" Z");
   }
  }else{
-  const rearD=D*.88,hipD=D*(.82+H/(150*B)),waistD=D*.66*(W/(46*B)),frontD=F.depth+F.projection*.55;
+  const rearD=D*.88,hipD=D*(.82+H/(150*B)),waistD=D*.66*(W/(46*B)),frontD=F.depth+F.projection;
   const contour="C "+(F.depth*.83)+" 177 "+frontD+" 196 "+frontD+" 217 C "+frontD+" 239 "+(waistD+6)+" 247 "+waistD+" "+mid+" Q "+(waistD+4)+" "+(Y-31)+" "+(hipD*.79)+" "+(Y-8);
   torso="M "+(-N)+" 119 L "+(-N)+" 147 Q "+(-rearD)+" 151 "+(-rearD)+" 179 Q "+(-rearD*.85)+" 223 "+(-waistD)+" "+mid+" Q "+(-hipD*.87)+" "+(Y-26)+" "+(-hipD)+" "+(Y+13)+" Q "+(-hipD*.64)+" "+(Y+28)+" "+(hipD*.65)+" "+(Y+28)+" Q "+hipD+" "+(Y+10)+" "+(hipD*.79)+" "+(Y-8)+" Q "+(waistD+4)+" "+(Y-31)+" "+waistD+" "+mid+" C "+(waistD+6)+" 247 "+frontD+" 239 "+frontD+" 217 C "+frontD+" 196 "+(F.depth*.83)+" 177 "+N+" 147 L "+N+" 119 Z";
   shirt="M "+(-N)+" 149 Q "+(-rearD)+" 151 "+(-rearD)+" 179 Q "+(-rearD*.85)+" 223 "+(-waistD)+" "+mid+" Q "+(-hipD*.87)+" "+(Y-26)+" "+(-hipD)+" "+(Y-8)+" Q 0 "+(Y+2)+" "+(hipD*.79)+" "+(Y-8)+" Q "+(waistD+4)+" "+(Y-31)+" "+waistD+" "+mid+" C "+(waistD+6)+" 247 "+frontD+" 239 "+frontD+" 217 C "+frontD+" 196 "+(F.depth*.83)+" 177 "+N+" 149 Q 0 170 "+(-N)+" 149 Z";
@@ -155,16 +155,18 @@ function figure(c,assets,view,study){
   const drawEye=(x,rx,ry,q,id)=>{
    const shape="M "+(x-rx)+" 83 C "+(x-rx*.63)+" "+(83-ry*1.14)+" "+(x+rx*.46)+" "+(83-ry*1.20)+" "+(x+rx)+" 82 Q "+(x+rx*.70)+" "+(83+ry*.80)+" "+x+" "+(83+ry*.84)+" Q "+(x-rx*.74)+" "+(83+ry*.64)+" "+(x-rx)+" 83 Z";
    let e=art(shape,"#fffaf5",si,1.15);
-   const irisX=x+(side?rx*.22:q*.35);
-   e+=clipped(id,shape,ellipse(irisX,83,rx*iris,ry*1.05,ref("iris"),ink(eyes),.65)+ellipse(irisX,83,rx*.19,ry*.68,"#29253b")+ellipse(irisX-rx*.16,79.7,rx*.15*shine,ry*.20*shine,"#ffffff")+ellipse(irisX+rx*.17,86.5,rx*.085*shine,ry*.11*shine,"#fff0e9"));
+   const irisX=x+(side?rx*.15:q*.25);
+   e+=clipped(id,shape,ellipse(irisX,82.5,rx*iris,ry*1.03,ref("iris"),ink(eyes),.85)+ellipse(irisX,81.7,rx*.19,ry*.63,"#29253b")+path("M "+(irisX-rx*.28)+" "+(83+ry*.37)+" Q "+irisX+" "+(83+ry*.75)+" "+(irisX+rx*.28)+" "+(83+ry*.37),"none",mix(eyes,"#e5ddff",.65),1.2,'opacity=".72"')+ellipse(irisX-rx*.16,83-ry*.37,rx*.17*shine,ry*.22*shine,"#ffffff")+ellipse(irisX+rx*.19,83+ry*.36,rx*.085*shine,ry*.10*shine,"#fff0e9"));
    e+=stroke("M "+(x-rx)+" 83 C "+(x-rx*.63)+" "+(83-ry*1.14)+" "+(x+rx*.46)+" "+(83-ry*1.20)+" "+(x+rx)+" 82",hi,lash);
-   e+=stroke("M "+(x+q*rx)+" 82 l "+(q*3.1)+" -2.7",hi,lash*.74);
+   const outer=x+q*rx;
+   e+=path("M "+outer+" 82 Q "+(outer+q*2.7)+" 80 "+(outer+q*4.4)+" 77 Q "+(outer+q*3.2)+" 83 "+(outer-q*2.0)+" 84 Z",hi,"none");
+   e+=stroke("M "+(x-rx*.64)+" "+(83-ry*1.13-2.6)+" Q "+x+" "+(83-ry*1.27-2.1)+" "+(x+rx*.65)+" "+(83-ry*.85-2.6),mix(skin,"#936382",.47),.75);
    e+=stroke("M "+(x-rx*.84)+" "+(67+expression[2])+" Q "+x+" "+(62+expression[2])+" "+(x+rx*.88)+" "+(67-expression[2]),hi,1.8);
    return e;
   };
-  if(side)head+=drawEye(22,9,eyeHeight*.86,1,"eye-profile");
+  if(side)head+=drawEye(20.5,7.8,eyeHeight*.83,1,"eye-profile");
   else for(const q of [-1,1]){const x=q*ex;head+='<g transform="rotate('+n(-q*(num(c.eyeTilt,50)-50)*.16)+' '+n(x)+' 83)">'+drawEye(x,eyeWidth,eyeHeight,q,"eye-"+(q<0?"right":"left"))+'</g>';}
-  if(!side){head+=stroke("M 0 97 Q -1 102 2 103",skinShadow,1.2);const lip=4+num(c.lipShape)*.055;if(c.expression==="surprised")head+=ellipse(0,116,3.8,4.5,mix(skin,"#8c5168",.54),si,.9);else head+=stroke("M "+(-lip)+" 115 Q 0 "+(116+expression[1])+" "+lip+" 115",mix(si,"#994f68",.35),1.35);}
+  if(!side){head+=path("M 0 95 L -2.1 101 Q 0 103 2.7 101 Z",skinShadow,"none")+stroke("M -1 102 Q 0 103 2 102",mix(si,skin,.42),.75);const lip=4+num(c.lipShape)*.055;if(c.expression==="surprised")head+=ellipse(0,116,3.8,4.5,mix(skin,"#8c5168",.54),si,.9);else head+=stroke("M "+(-lip)+" 115 Q 0 "+(116+expression[1])+" "+lip+" 115",mix(si,"#994f68",.35),1.35);}
   else head+=stroke("M 23 114 Q 28 "+(116+expression[1])+" 30 114",si,1.2);
  }
  // Hair is constructed from crown, separate back masses, fringe and locks.
@@ -182,6 +184,7 @@ function figure(c,assets,view,study){
    if(long||style==="bob"){
     const rear="M "+(-R-3)+" 49 C "+(-R-21)+" 82 "+(-R-10)+" 119 "+(-R-13)+" 147 Q "+(-R-18)+" "+(hEnd-19)+" "+(-R*.52)+" "+hEnd+" L "+(-R*.20)+" "+(hEnd-8)+" L 0 "+(hEnd+4)+" L "+(R*.29)+" "+(hEnd-9)+" L "+(R*.68)+" "+hEnd+" Q "+(R+19)+" "+(hEnd-19)+" "+(R+12)+" 147 C "+(R+10)+" 119 "+(R+21)+" 82 "+(R+3)+" 49 Z";
     hairRear+=art(rear,HF,hi,2);
+    if(style==="wavy")for(const q of [-1,1])hairRear+=art("M "+(q*(R-4))+" 72 C "+(q*(R+25))+" 105 "+(q*(R-9))+" 133 "+(q*(R+18))+" 163 C "+(q*(R+39))+" 190 "+(q*(R+5))+" "+(hEnd-13)+" "+(q*(R+14))+" "+hEnd+" Q "+(q*(R-12))+" "+(hEnd-15)+" "+(q*(R-4))+" "+(hEnd-43)+" C "+(q*(R+9))+" 172 "+(q*(R-17))+" 128 "+(q*(R-4))+" 72 Z",HF,hi,1.55);
     for(const q of [-1,1])hairRear+=stroke("M "+(q*(R+3))+" 88 C "+(q*(R-8))+" 127 "+(q*(R+13))+" "+(hEnd-42)+" "+(q*R*.65)+" "+(hEnd-9),hairShade,1.45);
    }
    if(style==="bun")hairRear+=ellipse(0,35,27+vol*8,23+vol*4,HF,hi,1.8);
@@ -190,9 +193,11 @@ function figure(c,assets,view,study){
    let crownPath;
    if(back)crownPath="M "+(-R-5)+" 78 C "+(-R-10)+" 42 "+(-R*.50)+" "+(24-crown)+" 0 "+(29-crown)+" C "+(R*.50)+" "+(24-crown)+" "+(R+10)+" 42 "+(R+5)+" 78 L "+(R*.88)+" "+(long?158:105)+" Q 0 "+(long?169:120)+" "+(-R*.88)+" "+(long?158:105)+" Z";
    else if(style==="messy")crownPath="M "+(-R-5)+" 73 L "+(-R-12)+" 42 L "+(-R*.65)+" 46 L "+(-R*.47)+" 17 L "+(-R*.13)+" 33 L "+(R*.23)+" 15 L "+(R*.35)+" 35 L "+(R*.83)+" 27 L "+(R*.76)+" 43 L "+(R+9)+" 60 L "+(R*.51)+" 56 L "+(R*.22)+" 73 L 0 54 L "+(-R*.37)+" 74 L "+(-R*.63)+" 59 Z";
+   else if(style==="side-part")crownPath="M "+(-R-5)+" 81 C "+(-R-12)+" 43 "+(-R*.42)+" 18 "+(R*.18)+" 24 Q "+(R+13)+" 26 "+(R+5)+" 74 Q "+(R*.42)+" 54 "+(R*.18)+" 42 C "+(-R*.02)+" 67 "+(-R*.46)+" 78 "+(-R*.88)+" 89 L "+(-R*.72)+" 69 Z";
    else if(style==="hime")crownPath="M "+(-R-5)+" 76 C "+(-R-9)+" 40 "+(-R*.50)+" "+(24-crown)+" 0 27 Q "+(R+8)+" 23 "+(R+5)+" 76 L "+(R*.69)+" 69 L "+(-R*.68)+" 69 Z";
    else crownPath="M "+(-R-5)+" 78 C "+(-R-10)+" 43 "+(-R*.52)+" "+(22-crown)+" 0 "+(26-crown*.5)+" C "+(R*.53)+" "+(22-crown)+" "+(R+10)+" 43 "+(R+5)+" 75 Q "+(R*.51)+" 63 "+(R*.29)+" 49 Q "+(R*.02)+" 67 "+(-R*.16)+" 73 L "+(-R*.05)+" 50 Q "+(-R*.37)+" 68 "+(-R*.74)+" 75 L "+(-R*.65)+" 60 Z";
    hairFront+=art(crownPath,HF,hi,2);
+   if(!back&&style!=="hime"&&style!=="messy")hairFront+=clipped("fringe-strands",crownPath,[-.65,-.25,.25,.58].map(k=>stroke("M "+(R*k*.52)+" "+(31-crown*.35)+" Q "+(R*k*.85)+" 45 "+(R*k)+" 68",hairShade,.9)).join(""));
    hairFront+=clipped("hair-gloss",crownPath,path("M "+(-R*.84)+" 47 Q "+(-R*.20)+" 28 "+(R*.53)+" 40 Q "+(-R*.15)+" 40 "+(-R*.65)+" 55 Z",hairLight,"none",1,'opacity=".82"')+stroke("M "+(-R*.72)+" 48 Q "+(-R*.22)+" 32 "+(R*.29)+" 40",mix(hair,"#fff4ea",.47),1.4));
    if(!back&&(long&&style!=="ponytail"&&style!=="braid"&&style!=="twin-tails"||style==="bob")){
     for(const q of [-1,1]){const end=style==="hime"?136:style==="bob"?hEnd:Math.min(hEnd,211+vol*15);const lock="M "+(q*(R-6))+" 59 Q "+(q*(R+13))+" 85 "+(q*(R+6))+" 118 Q "+(q*(R+15))+" "+(end-25)+" "+(q*(R-2))+" "+end+" L "+(q*(R-12))+" "+(end-12)+" Q "+(q*(R-7))+" 139 "+(q*(R-12))+" 109 Z";hairFront+=art(lock,HF,hi,1.65)+stroke("M "+(q*(R+1))+" 85 Q "+(q*(R-2))+" 133 "+(q*(R+2))+" "+(end-17),hairLight,1.2);}
