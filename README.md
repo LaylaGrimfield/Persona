@@ -20,3 +20,7 @@ All character metadata and relationships remain in browser IndexedDB. Export the
 Serve the repository with `python3 -m http.server 8080` or use GitHub Pages. Run `node tests/smoke.cjs`, `node tests/layers.cjs`, `node tests/avatar3d.mjs` and `python3 -m unittest discover -s tests -p test_generator.py`.
 
 See `docs/layer-pack.md` for the asset contract, layer order, scope and next milestones. The starter pack is a foundation, not finished professional-quality character art.
+
+## Parametric 3D lab (4.3)
+
+Experimental original clothed mesh generator, runs in the browser with Three.js from the pinned CDN. Shared proportion parameters drive rebuilt geometry, no external model or local backend. Select Parametric 3D lab. This is a geometry prototype, not a fully rigged or artist-quality character system. See DEVELOPMENT.md. Test with `node tests/mesh.mjs`.
