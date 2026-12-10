@@ -16,9 +16,13 @@ assert.equal(M.character({skin:"invalid"}).skin,"#bd886e");
 assert.equal(M.normalize({...s,assets:[]}).characters[0].attachments.length,0);
 assert.throws(()=>M.normalize({version:2,characters:[],assets:[]}));
 assert.throws(()=>M.normalize({...s,characters:[c,c]}));
+assert.equal(M.character().gender,"Female");
+assert.equal(M.character().frame,"feminine");
+assert.equal(M.character({id:"legacy",gender:""}).frame,"neutral");
+assert.equal(M.character({frame:"masculine",waist:500}).waist,100);
 const renderer=new sandbox.PersonaRenderer(canvas);
-for(const height of [60,170,300])for(const outfit of M.outfits)for(const yaw of [0,Math.PI/2,Math.PI]){
- renderer.set(M.character({...c,height,outfit}),s.assets);renderer.camera(yaw);
+for(const frame of M.frames)for(const height of [60,170,300])for(const outfit of M.outfits)for(const yaw of [0,Math.PI/2,Math.PI]){
+ renderer.set(M.character({...c,height,outfit,frame}),s.assets);renderer.camera(yaw);
  assert.ok(renderer.items.length>0);
  assert.ok(renderer.items.every(i=>Number.isFinite(i.z)));
 }
