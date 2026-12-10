@@ -1,5 +1,11 @@
 # Persona development ledger
 
+## 0.2.6 — soft vector lighting
+
+- Added directional gradients, SVG alpha-clipped inset shadows for skin, garments and hair, clipped neck and garment overlap shading, and a subtle floor shadow. Transparent exports omit the floor shadow. Tattoos remain flat ink, without drop shadows.
+- Existing proportions, placement controls and non-explicit Form Study geometry unchanged. Filters and clip paths use unique per-view IDs.
+- Previous smoke suite plus 256 lighting configurations, reference integrity and transparent export tests passed in a JavaScript harness. Actual browser visual quality and Pages deployment require separate verification.
+
 ## 0.2.5 — rollback and surface-anchored tattoos
 
 - Restored the corrected v0.2.3 application baseline (commit 546f9a6797a56787209b11c9002c24a45dcea97c) before extending tattoos. Removed stylized sizing UI and geometry. Values above 100 are clamped for standard rendering, with previous custom size retained in the backup record as previousCustomBust.
