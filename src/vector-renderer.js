@@ -12,15 +12,27 @@ const path=(d,fill="none",stroke="none",sw=1,extra="")=>'<path d="'+d+'" fill="'
 const ellipse=(x,y,rx,ry,fill,stroke="none",sw=1)=>'<ellipse cx="'+n(x)+'" cy="'+n(y)+'" rx="'+n(rx)+'" ry="'+n(ry)+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>';
 const group=(id,content,transform="")=>'<g id="'+id+'"'+(transform?' transform="'+transform+'"':'')+'>'+content+'</g>';
 const txt=(x,y,v,size=12,fill="#a9b8c2",anchor="middle")=>'<text x="'+x+'" y="'+y+'" font-family="system-ui,sans-serif" font-size="'+size+'" fill="'+fill+'" text-anchor="'+anchor+'">'+esc(v)+'</text>';
+// Approximate tailoring geometry, not a medical model or a garment fit guarantee.
+function garmentFit(c,baseShoulders,build){
+ const band=clamp(num(c.band,75),60,120), size=clamp(num(c.bust,27),0,100)/100;
+ const support=clamp(num(c.support,50),0,100)/100;
+ const active=Number(c.age)>=18, fullness=active?size:0;
+ const bandFactor=Math.pow(band/75,.75);
+ const projection=active?clamp((4+50*Math.pow(fullness,1.18))*bandFactor,3,68):0;
+ const width=active?Math.min(baseShoulders*1.25,baseShoulders*(.83+.28*fullness)*Math.pow(band/75,.24)):baseShoulders*.83;
+ const apexY=199+projection*(.12+.32*(1-support));
+ const lowerY=Math.min(249,apexY+14+projection*.20);
+ return {band,projection,width,apexY,lowerY,support,depth:31*build*clamp(Math.pow(band/75,.28),.92,1.15)};
+}
 function dimensions(c){
  const mass=clamp(Math.sqrt(num(c.weight,62)/62)/Math.sqrt(num(c.height,165)/165),.72,1.52),f=c.frame==="feminine"?1:c.frame==="masculine"?-1:0;
  const build=mass*(.9+num(c.build)/500), shoulders=(43+num(c.shoulders)*.32-f*3)*build, hips=(35+num(c.hips)*.40+f*4)*build, waist=(28+num(c.waist)*.36-f*3)*build;
  const leg=(num(c.legLength)-50)*.65,arm=(num(c.armLength)-50)*.55, muscle=num(c.muscleTone)/100;
- return {shoulders,hips,waist,build,leg,arm,muscle,head:34+num(c.faceWidth)*.12,jaw:.65+num(c.jawWidth)*.004,bust:c.age>=18?num(c.bust,27)*.20:0,depth:31*build,neck:13*build,hipY:337-leg,kneeY:477-leg*.48,ankleY:605,armEnd:372+arm};
+ return {fit:garmentFit(c,shoulders,build),shoulders,hips,waist,build,leg,arm,muscle,head:34+num(c.faceWidth)*.12,jaw:.65+num(c.jawWidth)*.004,bust:c.age>=18?num(c.bust,27)*.20:0,depth:31*build,neck:13*build,hipY:337-leg,kneeY:477-leg*.48,ankleY:605,armEnd:372+arm};
 }
 function figure(c,assets,view,study){
  const d=dimensions(c),back=view==="back",side=view==="left"||view==="right",sign=view==="left"?-1:1,skin=col(c.skin),hair=col(c.hair,"#39271f"),eyes=col(c.eyes,"#586c78"),top=study?skin:col(c.top,"#445d57"),pants=study?skin:col(c.bottom,"#252d39"),shoes=study?skin:col(c.shoes,"#252525"),outline=tone(skin,.60),detail=tone(skin,.76),hline=tone(hair,.66),st=tone(top,.64),sp=tone(pants,.65),longSleeve=!study&&["formal","adventure"].includes(c.outfit);
- const {shoulders:S,hips:H,waist:W,head:R,jaw:J,hipY:Y,kneeY:K,ankleY:A,armEnd:E,build:B,muscle:M,neck:N,depth:D,bust:U}=d;
+ const {shoulders:S,hips:H,waist:W,head:R,jaw:J,hipY:Y,kneeY:K,ankleY:A,armEnd:E,build:B,muscle:M,neck:N,depth:D,bust:U,fit:F}=d;
  const ids=view+"-",g=(id,body,tf)=>group(ids+id,body,tf);
  const grad=(id,color)=>'<linearGradient id="'+ids+id+'" x1="0" x2="1" y1="0" y2=".3"><stop offset="0" stop-color="'+tone(color,.84)+'"/><stop offset=".48" stop-color="'+tone(color,1.08)+'"/><stop offset="1" stop-color="'+tone(color,.76)+'"/></linearGradient>';
  const fill=id=>"url(#"+ids+id+")",defs='<defs>'+grad("skin",skin)+grad("hair",hair)+grad("top",top)+grad("pants",pants)+grad("shoes",shoes)+'</defs>';
@@ -52,8 +64,9 @@ function figure(c,assets,view,study){
   }
   body+=path("M "+(-N)+" 117 L "+(-N)+" 151 Q "+(-S*.7)+" 160 "+(-S)+" 174 Q "+(-S*.9)+" 205 "+(-W)+" 251 Q "+(-W*.93)+" 279 "+(-H)+" "+(Y-25)+" Q "+(-H*1.03)+" "+(Y+5)+" "+(-H*.83)+" "+(Y+29)+" L "+(H*.83)+" "+(Y+29)+" Q "+(H*1.03)+" "+(Y+5)+" "+H+" "+(Y-25)+" Q "+(W*.93)+" 279 "+W+" 251 Q "+(S*.9)+" 205 "+S+" 174 Q "+(S*.7)+" 160 "+N+" 151 L "+N+" 117 Z",skinF,outline,1.6);
   const neckline=back?166:184;
-  const torsoPath="M "+(-N-4)+" 151 Q "+(-S*.75)+" 157 "+(-S)+" 174 Q "+(-S*.92)+" 212 "+(-W)+" 251 Q "+(-W*.96)+" 278 "+(-H*.96)+" "+(Y-22)+" Q 0 "+(Y-12)+" "+(H*.96)+" "+(Y-22)+" Q "+(W*.96)+" 278 "+W+" 251 Q "+(S*.92)+" 212 "+S+" 174 Q "+(S*.75)+" 157 "+(N+4)+" 151 Q 0 "+neckline+" "+(-N-4)+" 151 Z";
-  if(!study){clothing+=path("M "+(-H*.92)+" "+(Y-26)+" Q 0 "+(Y-17)+" "+(H*.92)+" "+(Y-26)+" Q "+(H*1.03)+" "+(Y+8)+" "+(H*.80)+" "+(Y+30)+" L "+(-H*.80)+" "+(Y+30)+" Q "+(-H*1.03)+" "+(Y+8)+" "+(-H*.92)+" "+(Y-26)+" Z",pantsF,sp,1.5);clothing+=path(torsoPath,topF,st,1.6);if(!back&&U>0)clothing+=line("M "+(-S*.70)+" 205 Q 0 "+(211+U*.42)+" "+(S*.70)+" 205",tone(top,.83),1.1);clothing+=line("M "+(-H*.90)+" "+(Y-25)+" Q 0 "+(Y-15)+" "+(H*.90)+" "+(Y-25),st,2);clothing+=line("M "+(-W*.8)+" 257 Q "+(-W*.9)+" 274 "+(-H*.77)+" "+(Y-28),st);clothing+=line("M "+(W*.8)+" 257 Q "+(W*.9)+" 274 "+(H*.77)+" "+(Y-28),st);if(c.outfit==="formal")clothing+=path("M -13 153 L 0 181 L 13 153 L 4 200 L 0 194 L -4 200 Z","#dce2e4",st,1.1)+line("M 0 195 L 0 "+(Y-22),st);if(c.outfit==="adventure")clothing+=path("M "+(-H*.9)+" "+(Y-28)+" Q 0 "+(Y-20)+" "+(H*.9)+" "+(Y-28)+" L "+(H*.9)+" "+(Y-16)+" Q 0 "+(Y-8)+" "+(-H*.9)+" "+(Y-16)+" Z","#6e513a","#493724",1.3);if(c.outfit==="athletic")clothing+=line("M "+(-S*.72)+" 180 L "+(-W*.8)+" 248","#a4b9b3",2)+line("M "+(S*.72)+" 180 L "+(W*.8)+" 248","#a4b9b3",2);}
+  const fittedWidth=back?S*.84:F.width, fitY=back?204:F.apexY, lowerY=back?233:F.lowerY;
+  const torsoPath="M "+(-N-4)+" 151 Q "+(-S*.75)+" 157 "+(-S)+" 174 C "+(-S*.90)+" 183 "+(-fittedWidth)+" "+(fitY-8)+" "+(-fittedWidth)+" "+fitY+" Q "+(-fittedWidth)+" "+lowerY+" "+(-W)+" 251 Q "+(-W*.96)+" 278 "+(-H*.96)+" "+(Y-22)+" Q 0 "+(Y-12)+" "+(H*.96)+" "+(Y-22)+" Q "+(W*.96)+" 278 "+W+" 251 Q "+fittedWidth+" "+lowerY+" "+fittedWidth+" "+fitY+" C "+fittedWidth+" "+(fitY-8)+" "+(S*.90)+" 183 "+S+" 174 Q "+(S*.75)+" 157 "+(N+4)+" 151 Q 0 "+neckline+" "+(-N-4)+" 151 Z";
+  if(!study){clothing+=path("M "+(-H*.92)+" "+(Y-26)+" Q 0 "+(Y-17)+" "+(H*.92)+" "+(Y-26)+" Q "+(H*1.03)+" "+(Y+8)+" "+(H*.80)+" "+(Y+30)+" L "+(-H*.80)+" "+(Y+30)+" Q "+(-H*1.03)+" "+(Y+8)+" "+(-H*.92)+" "+(Y-26)+" Z",pantsF,sp,1.5);clothing+=path(torsoPath,topF,st,1.6);if(!back&&F.projection>0){const seamY=F.lowerY+2;clothing+=line("M "+(-fittedWidth*.91)+" "+(seamY-7)+" Q 0 "+(seamY+5)+" "+(fittedWidth*.91)+" "+(seamY-7),tone(top,.83),1.1);}clothing+=line("M "+(-H*.90)+" "+(Y-25)+" Q 0 "+(Y-15)+" "+(H*.90)+" "+(Y-25),st,2);clothing+=line("M "+(-W*.8)+" 257 Q "+(-W*.9)+" 274 "+(-H*.77)+" "+(Y-28),st);clothing+=line("M "+(W*.8)+" 257 Q "+(W*.9)+" 274 "+(H*.77)+" "+(Y-28),st);if(c.outfit==="formal")clothing+=path("M -13 153 L 0 181 L 13 153 L 4 200 L 0 194 L -4 200 Z","#dce2e4",st,1.1)+line("M 0 195 L 0 "+(Y-22),st);if(c.outfit==="adventure")clothing+=path("M "+(-H*.9)+" "+(Y-28)+" Q 0 "+(Y-20)+" "+(H*.9)+" "+(Y-28)+" L "+(H*.9)+" "+(Y-16)+" Q 0 "+(Y-8)+" "+(-H*.9)+" "+(Y-16)+" Z","#6e513a","#493724",1.3);if(c.outfit==="athletic")clothing+=line("M "+(-S*.72)+" 180 L "+(-W*.8)+" 248","#a4b9b3",2)+line("M "+(S*.72)+" 180 L "+(W*.8)+" 248","#a4b9b3",2);}
   else {body+=line("M -4 158 Q -21 166 "+(-S*.65)+" 169")+line("M 4 158 Q 21 166 "+(S*.65)+" 169");if(back){body+=line("M 0 156 Q -3 223 0 275",detail,1.1)+line("M "+(-S*.69)+" 183 Q "+(-S*.35)+" 205 -11 219")+line("M "+(S*.69)+" 183 Q "+(S*.35)+" 205 11 219");}else{body+=ellipse(0,279,2.1,3.3,detail)+line("M "+(-W*.66)+" 246 Q "+(-W*.58)+" 270 "+(-W*.72)+" 289",detail,.9)+line("M "+(W*.66)+" 246 Q "+(W*.58)+" 270 "+(W*.72)+" 289",detail,.9);}}
   const headPath="M "+(-R)+" 70 Q "+(-R*.98)+" 39 0 36 Q "+R+" 39 "+R+" 70 L "+(R*.93)+" 100 Q "+(R*J)+" 123 0 137 Q "+(-R*J)+" 123 "+(-R*.93)+" 100 Z";
   face+=path(headPath,skinF,outline,1.6);
@@ -65,11 +78,11 @@ function figure(c,assets,view,study){
   }
   if(!bald){frontHair+=path(back?"M "+(-R-4)+" 77 Q "+(-R-6)+" 33 0 29 Q "+(R+6)+" 33 "+(R+4)+" 77 L "+(R*.8)+" "+(long?155:104)+" Q 0 "+(long?176:119)+" "+(-R*.8)+" "+(long?155:104)+" Z":"M "+(-R-4)+" 78 Q "+(-R-7)+" 32 0 29 Q "+(R+7)+" 32 "+(R+4)+" 78 Q "+(R*.62)+" 68 "+(R*.36)+" 51 Q "+(-R*.24)+" 70 "+(-R*.83)+" 76 Z",hairF,hline,1.6);for(let i=-2;i<=2;i++)frontHair+=line("M "+(i*9)+" 37 Q "+(i*15)+" 50 "+(i*16)+" "+(back?103:61),tone(hair,1.36),1.05);if(!back&&long&&style!=="ponytail"&&style!=="braid")for(const q of [-1,1])frontHair+=path("M "+(q*(R-4))+" 70 Q "+(q*(R+15))+" 102 "+(q*(R+5))+" 150 Q "+(q*(R+9))+" 191 "+(q*(R-4))+" 210 Q "+(q*(R-14))+" 174 "+(q*(R-10))+" 134 Z",hairF,hline,1.2);}
  }else{
-  const P=D+U*.64,hipD=D*1.1*(H/(62*B)),waistD=D*.72*(W/(46*B)),armX=-D*.12,legX=-4,calf=12*B+M*4;
+  const P=D+U*.64, fittedP=F.depth+F.projection,hipD=D*1.1*(H/(62*B)),waistD=D*.72*(W/(46*B)),armX=-D*.12,legX=-4,calf=12*B+M*4;
   body+=path("M -"+(hipD*.67)+" "+(Y-8)+" Q "+hipD+" "+(Y-11)+" "+(hipD*.8)+" "+(Y+42)+" Q "+(legX+14*B)+" "+(K-25)+" "+(legX+12*B)+" "+K+" Q "+(legX+calf*.9)+" "+(K+32)+" "+(legX+8*B)+" "+(A-7)+" L "+(legX+31*B)+" "+(A+11)+" Q "+(legX+33*B)+" "+(A+20)+" "+(legX-14*B)+" "+(A+19)+" Q "+(legX-16*B)+" "+(A+13)+" "+(legX-10*B)+" "+(A-4)+" Q "+(legX-calf)+" "+(K+40)+" "+(legX-12*B)+" "+K+" Q "+(-hipD*.95)+" "+(Y+50)+" "+(-hipD*.67)+" "+(Y-8)+" Z",pantsF,study?outline:sp,1.6);
   body+=line("M "+(legX+8)+" "+(K-7)+" Q "+(legX+13)+" "+K+" "+(legX+7)+" "+(K+10),study?detail:sp);
   body+=path("M -"+N+" 118 L -"+N+" 151 Q -"+D+" 157 -"+D+" 184 Q -"+(D*.82)+" 234 -"+waistD+" 253 Q -"+(hipD*1.10)+" "+(Y-22)+" -"+hipD+" "+(Y+25)+" L "+(hipD*.8)+" "+(Y+25)+" Q "+hipD+" "+(Y-6)+" "+waistD+" 260 Q "+(D*.82)+" 230 "+P+" 215 Q "+(P+3)+" 191 "+(D*.65)+" 166 L "+N+" 151 L "+N+" 118 Z",skinF,outline,1.6);
-  if(!study){clothing+=path("M -"+(hipD*.9)+" "+(Y-24)+" Q 0 "+(Y-15)+" "+(hipD*.85)+" "+(Y-24)+" L "+(hipD*.8)+" "+(Y+29)+" L -"+hipD+" "+(Y+29)+" Z",pantsF,sp,1.5);clothing+=path("M -"+N+" 151 Q -"+D+" 157 -"+D+" 184 Q -"+(D*.82)+" 234 -"+waistD+" 253 Q -"+(hipD*1.1)+" "+(Y-22)+" -"+hipD+" "+(Y-18)+" Q 0 "+(Y-10)+" "+(hipD*.82)+" "+(Y-18)+" Q "+waistD+" 269 "+waistD+" 260 Q "+(D*.82)+" 230 "+P+" 215 Q "+(P+3)+" 191 "+(D*.65)+" 166 L "+N+" 151 Q 0 171 -"+N+" 151 Z",topF,st,1.6);clothing+=line("M -"+(D*.72)+" 247 Q -"+(D*.7)+" 270 -"+(hipD*.78)+" "+(Y-23),st,1.4);clothing+=path("M "+(legX-11*B)+" "+(A-5)+" L "+(legX+9*B)+" "+(A-5)+" L "+(legX+34*B)+" "+(A+11)+" Q "+(legX+39*B)+" "+(A+21)+" "+(legX-16*B)+" "+(A+21)+" Z",fill("shoes"),tone(shoes,.6),1.5);}
+  if(!study){clothing+=path("M -"+(hipD*.9)+" "+(Y-24)+" Q 0 "+(Y-15)+" "+(hipD*.85)+" "+(Y-24)+" L "+(hipD*.8)+" "+(Y+29)+" L -"+hipD+" "+(Y+29)+" Z",pantsF,sp,1.5);clothing+=path("M -"+N+" 151 Q -"+D+" 157 -"+D+" 184 Q -"+(D*.82)+" 234 -"+waistD+" 253 Q -"+(hipD*1.1)+" "+(Y-22)+" -"+hipD+" "+(Y-18)+" Q 0 "+(Y-10)+" "+(hipD*.82)+" "+(Y-18)+" Q "+waistD+" 269 "+waistD+" 260 C "+(F.depth*.83)+" "+(F.lowerY+4)+" "+fittedP+" "+(F.lowerY+2)+" "+fittedP+" "+F.apexY+" C "+fittedP+" "+(F.apexY-12)+" "+(F.depth*.85+F.projection*.33)+" 181 "+(F.depth*.65)+" 166 L "+N+" 151 Q 0 171 -"+N+" 151 Z",topF,st,1.6);clothing+=line("M -"+(D*.72)+" 247 Q -"+(D*.7)+" 270 -"+(hipD*.78)+" "+(Y-23),st,1.4);clothing+=path("M "+(legX-11*B)+" "+(A-5)+" L "+(legX+9*B)+" "+(A-5)+" L "+(legX+34*B)+" "+(A+11)+" Q "+(legX+39*B)+" "+(A+21)+" "+(legX-16*B)+" "+(A+21)+" Z",fill("shoes"),tone(shoes,.6),1.5);}
   const arm=path("M "+(armX-14*B)+" 170 Q "+(armX+10*B)+" 157 "+(armX+15*B)+" 183 Q "+(armX+18*B)+" 222 "+(armX+8*B)+" "+(E-81)+" L "+(armX+7*B)+" "+(E-23)+" Q "+(armX+12*B)+" "+(E+15)+" "+(armX-2*B)+" "+(E+18)+" Q "+(armX-12*B)+" "+(E+9)+" "+(armX-8*B)+" "+(E-17)+" L "+(armX-12*B)+" "+(E-80)+" Q "+(armX-21*B)+" 215 "+(armX-14*B)+" 170 Z",skinF,outline,1.5)+line("M "+(armX-8)+" "+(E-86)+" q 8 6 16 0");
   body+=arm;clothing+=g("near-arm",arm);
   if(!study)clothing+=path("M "+(armX-14*B)+" 170 Q "+(armX+10*B)+" 157 "+(armX+15*B)+" 183 Q "+(armX+18*B)+" 222 "+(armX+8*B)+" "+(longSleeve?E-23:220)+" L "+(armX-12*B)+" "+(longSleeve?E-22:220)+" Q "+(armX-21*B)+" 200 "+(armX-14*B)+" 170 Z",topF,st,1.5);
@@ -119,6 +132,6 @@ class Renderer{
  draw(){this.host.innerHTML=this.exportSVG();this.applyZoom();}
  exportSVG(transparent=false){return sheet(this.character,this.assets,{view:this.view,study:this.mannequin,guides:this.guides,transparent});}
 }
-globalThis.PersonaVector={sheet,dimensions,views};
+globalThis.PersonaVector={sheet,dimensions,garmentFit,views};
 globalThis.PersonaRenderer=Renderer;
 })();
