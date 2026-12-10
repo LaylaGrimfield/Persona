@@ -21,7 +21,7 @@ function field(parent,label,obj,key,config={},changed=()=>{persist();updatePrevi
  if(config.type==="number")input.addEventListener("change",()=>input.value=obj[key]);
  wrap.append(input);parent.append(wrap);return input;
 }
-function updatePreview(){const c=active();$("preview-name").textContent=c?.name||"No character selected";renderer.set(c,state.assets);const b=$("mannequin");b.disabled=!c||c.age<18;b.textContent=renderer.mannequin?"Clothed view":"Form study";b.setAttribute("aria-pressed",String(renderer.mannequin));}
+function updatePreview(){const c=active();$("preview-name").textContent=c?.name||"No character selected";renderer.set(c,state.assets);const b=$("mannequin");b.disabled=!c||c.age<18||(c.proportionMode==="stylized"&&c.bust>100);b.title=b.disabled&&c?.age>=18?"Extended styling is available in clothed mode.":"";b.textContent=renderer.mannequin?"Clothed view":"Form study";b.setAttribute("aria-pressed",String(renderer.mannequin));}
 function list(){const chars=$("characters"),assets=$("assets"),q=$("search").value.toLowerCase();chars.replaceChildren();assets.replaceChildren();
  for(const c of state.characters.filter(x=>[x.name,x.world,x.species,x.ethnicity].join(" ").toLowerCase().includes(q))){
  const b=btn("",()=>{state.active=c.id;assetEdit=null;persist();render();},"entry"+(state.active===c.id&&!assetEdit?" active":""));const sw=e("span",undefined,"swatch");sw.style.background="linear-gradient(145deg,"+c.hair+" 30%,"+c.skin+" 30% 64%,"+c.top+" 64%)";const t=e("span");t.append(e("strong",c.name||"Unnamed"),e("small",[c.age+" yrs",c.world||c.species].join(" · ")));b.append(sw,t);chars.append(b);}
