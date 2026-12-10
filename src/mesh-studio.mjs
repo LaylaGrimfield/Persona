@@ -36,7 +36,7 @@ export function geometryPlan(c={}){
  const p=proportions(c),{h,hip,shoulder,knee,headH,headW,shoulderW,hipW,waistW,build}=p;
  const neckY=h-headH-.025*h,waistY=hip+(shoulder-hip)*.36,hem=hip-.035*h;
  const rx=hipW/2,sz=h*.052*build,parts=[];
- const add=(name,material,rings,segments=40,modify=null)=>parts.push({name,material,...loft(rings,segments,5,modify)});
+ const add=(name,material,rings,segments=40,modify=null)=>parts.push({name,material,rings,...loft(rings,segments,5,modify)});
  // The torso is an opaque tailored garment, not exposed anatomical geometry.
  add("tailored top","top",[ring(hem,rx*.97,sz*.95),ring(hip+.02*h,rx*.93,sz*.92),ring(waistY,waistW/2,sz*.84),ring(waistY+(shoulder-waistY)*.48,shoulderW*.42,sz),ring(shoulder-.018*h,shoulderW*.51,sz*.76),ring(shoulder+.008*h,shoulderW*.38,sz*.57),ring(neckY,.045*h,.043*h)]);
  add("trouser yoke","bottom",[ring(hem-.075*h,rx*.91,sz*.88),ring(hem-.035*h,rx*1.01,sz),ring(hem+.018*h,rx*.99,sz*.96)]);
@@ -81,6 +81,65 @@ export function geometryPlan(c={}){
  return {p,parts,face:{bottom,hw,hd,headH,faceZ}};
 
 }
+// Merge the main clothed figure into one indexed, watertight surface.
+// Keep facial detail, hair and fingers at their original higher local resolution.
+export const corePart=p=>/^(tailored top|trouser yoke|waistband|trouser [-1]+|sleeve [-1]+|arm [-1]+|palm [-1]+|neck)$/.test(p.name);
+export function unifiedShell(plan,resolution=160){
+ const parts=plan.parts.filter(corePart),step=plan.p.h/Math.max(80,Math.min(200,Math.round(resolution))),blend=step*.65;
+ const materials=["top","bottom","skin"];
+ let min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];
+ for(const p of parts)for(let i=0;i<p.positions.length;i+=3)for(let k=0;k<3;k++){min[k]=Math.min(min[k],p.positions[i+k]);max[k]=Math.max(max[k],p.positions[i+k]);}
+ const origin=min.map(v=>v-3.137*step),dims=max.map((v,k)=>Math.ceil((v-origin[k])/step)+4);
+ const [nx,ny,nz]=dims,n=nx*ny*nz;
+ if(n>2000000)throw Error("Mesh grid exceeds budget");
+ const f=new Float32Array(n).fill(step*4),raw=new Float32Array(n).fill(Infinity),labels=new Uint8Array(n),stride=nx*nz;
+ const index=(x,y,z)=>y*stride+z*nx+x;
+ const coord=id=>{const y=Math.floor(id/stride),z=Math.floor((id-y*stride)/nx),x=id%nx;return [origin[0]+x*step,origin[1]+y*step,origin[2]+z*step];};
+ for(const part of parts){
+  const rr=part.rings,lo=rr[0][0],hi=rr.at(-1)[0],mi=materials.indexOf(part.material);
+  const y0=Math.max(0,Math.floor((lo-origin[1]-3*step)/step)),y1=Math.min(ny-1,Math.ceil((hi-origin[1]+3*step)/step));
+  for(let y=y0;y<=y1;y++){
+   const Y=origin[1]+y*step,cy=Math.max(lo,Math.min(hi,Y)),[,rx,rz,cx,cz]=profile(rr,cy);
+   const cap=Math.max(lo-Y,Y-hi),radius=Math.min(rx,rz);
+   const x0=Math.max(0,Math.floor((cx-rx-3*step-origin[0])/step)),x1=Math.min(nx-1,Math.ceil((cx+rx+3*step-origin[0])/step));
+   const z0=Math.max(0,Math.floor((cz-rz-3*step-origin[2])/step)),z1=Math.min(nz-1,Math.ceil((cz+rz+3*step-origin[2])/step));
+   for(let z=z0;z<=z1;z++)for(let x=x0;x<=x1;x++){
+    const radial=(Math.hypot((origin[0]+x*step-cx)/rx,(origin[2]+z*step-cz)/rz)-1)*radius;
+    const value=Math.hypot(Math.max(0,radial),Math.max(0,cap))+Math.min(0,Math.max(radial,cap)),id=index(x,y,z);
+    if(value<raw[id]){raw[id]=value;labels[id]=mi;}
+    const old=f[id],q=Math.max(0,blend-Math.abs(old-value))/blend;
+    f[id]=Math.min(old,value)-q*q*blend*.25;
+   }
+  }
+ }
+ const positions=[],indices=[],triangleMaterials=[],vertices=new Map();
+ // Avoid vertices lying exactly on the isosurface and degenerating tetrahedra.
+ for(let i=0;i<n;i++)if(Math.abs(f[i])<step*1e-6)f[i]=step*1e-6;
+ const edge=(a,b)=>{if(a>b)[a,b]=[b,a];const key=a*n+b;if(vertices.has(key))return vertices.get(key);const p=coord(a),q=coord(b),t=f[a]/(f[a]-f[b]),id=positions.length/3;positions.push(...p.map((v,k)=>v+(q[k]-v)*t));vertices.set(key,id);return id;};
+ const emit=(a,b,c,inside,outside,mat)=>{
+  const ax=positions[a*3],ay=positions[a*3+1],az=positions[a*3+2],ux=positions[b*3]-ax,uy=positions[b*3+1]-ay,uz=positions[b*3+2]-az,vx=positions[c*3]-ax,vy=positions[c*3+1]-ay,vz=positions[c*3+2]-az;
+  const i=coord(inside),o=coord(outside);
+  if((uy*vz-uz*vy)*(o[0]-i[0])+(uz*vx-ux*vz)*(o[1]-i[1])+(ux*vy-uy*vx)*(o[2]-i[2])<0)[b,c]=[c,b];
+  indices.push(a,b,c);triangleMaterials.push(mat);
+ };
+ const tets=[[0,1,3,7],[0,3,2,7],[0,2,6,7],[0,6,4,7],[0,4,5,7],[0,5,1,7]];
+ for(let y=0;y<ny-1;y++)for(let z=0;z<nz-1;z++)for(let x=0;x<nx-1;x++){
+  const i=index(x,y,z),ids=[i,i+1,i+nx,i+nx+1,i+stride,i+stride+1,i+stride+nx,i+stride+nx+1];
+  let signs=0;for(const id of ids)if(f[id]<0)signs++;if(signs===0||signs===8)continue;
+  for(const tet of tets){
+   const ins=[],out=[];for(const j of tet){const id=ids[j];(f[id]<0?ins:out).push(id);}if(!ins.length||!out.length)continue;
+   const mat=labels[ins.reduce((best,id)=>raw[id]<raw[best]?id:best,ins[0])];
+   if(ins.length===1){const a=ins[0];emit(edge(a,out[0]),edge(a,out[1]),edge(a,out[2]),a,out[0],mat);}
+   else if(ins.length===3){const a=out[0];emit(edge(a,ins[0]),edge(a,ins[1]),edge(a,ins[2]),ins[0],a,mat);}
+   else{const [a,b]=ins,[c,d]=out,ac=edge(a,c),ad=edge(a,d),bc=edge(b,c),bd=edge(b,d);emit(ac,ad,bd,a,c,mat);emit(ac,bd,bc,a,c,mat);}
+  }
+ }
+ // Group triangles by material while keeping shared vertex indices for smooth normals.
+ const groups=[],ordered=[];
+ for(let m=0;m<materials.length;m++){const start=ordered.length;for(let i=0;i<triangleMaterials.length;i++)if(triangleMaterials[i]===m)ordered.push(indices[i*3],indices[i*3+1],indices[i*3+2]);groups.push({start,count:ordered.length-start,materialIndex:m});}
+ return {positions,indices:ordered,groups,materials,step};
+}
+
 export class MeshStudio{
  constructor(host,status){this.host=host;this.status=status;this.visible=false;this.seq=0;}
  async init(){
@@ -100,14 +159,15 @@ export class MeshStudio{
  hide(){this.visible=false;if(this.frame)cancelAnimationFrame(this.frame);this.frame=null;}
  loop(){if(!this.visible||!this.ready){this.frame=null;return;}this.orbit.update();this.renderer.render(this.scene,this.camera);this.frame=requestAnimationFrame(()=>this.loop());}
  clear(){if(this.model){this.scene.remove(this.model);this.model.traverse(o=>{if(o.isMesh){o.geometry.dispose();}});for(const mat of this.materials||[])mat.dispose();}this.model=null;}
- async select(c){const seq=++this.seq;try{await this.init();if(seq!==this.seq||!this.visible)return;if(!c||Number(c.age)<18){this.clear();this.status.textContent="Select an adult character to preview this prototype.";return;}const first=this.characterId!==c.id;this.characterId=c.id;this.build(c);if(first)this.view("front");this.show();this.status.textContent="Generated locally · "+Math.round(this.height*100)+" cm · sculpted mesh prototype";}catch(e){this.status.textContent="3D unavailable: "+e.message;}}
+ async select(c){const seq=++this.seq;try{await this.init();if(seq!==this.seq||!this.visible)return;if(!c||Number(c.age)<18){this.clear();this.status.textContent="Select an adult character to preview this prototype.";return;}const first=this.characterId!==c.id;this.characterId=c.id;this.build(c);if(first)this.view("front");this.show();this.status.textContent="Generated locally · "+Math.round(this.height*100)+" cm · continuous clothed mesh prototype";}catch(e){this.status.textContent="3D unavailable: "+e.message;}}
  build(c){
   this.clear();const T=this.T,plan=geometryPlan(c),p=plan.p,{bottom,hw,hd,headH,faceZ}=plan.face;this.height=p.h;this.span=p.h*.59;this.resize();
   const mat=(color)=>new T.MeshStandardMaterial({color:/^#[0-9a-f]{6}$/i.test(color||"")?color:"#8c799d",roughness:.8});
   const m={skin:mat(c.skin),hair:mat(c.hair),eyes:mat(c.eyes),top:mat(c.top),bottom:mat(c.bottom),shoes:mat(c.shoes),white:mat("#fff5ef"),ink:mat("#241d2d"),lip:mat("#a06570")};this.materials=Object.values(m);
   const model=new T.Group();this.model=model;this.scene.add(model);
   const mesh=(g,material)=>{const a=new T.Mesh(g,m[material]);model.add(a);return a;};
-  for(const part of plan.parts){const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(part.positions,3));g.setIndex(part.indices);g.computeVertexNormals();mesh(g,part.material).name=part.name;}
+  const shell=unifiedShell(plan),shellGeometry=new T.BufferGeometry();shellGeometry.setAttribute("position",new T.Float32BufferAttribute(shell.positions,3));shellGeometry.setIndex(shell.indices);for(const group of shell.groups)shellGeometry.addGroup(group.start,group.count,group.materialIndex);shellGeometry.computeVertexNormals();const core=new T.Mesh(shellGeometry,shell.materials.map(k=>m[k]));core.name="continuous clothed shell";model.add(core);
+  for(const part of plan.parts.filter(p=>!corePart(p))){const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(part.positions,3));g.setIndex(part.indices);g.computeVertexNormals();mesh(g,part.material).name=part.name;}
   const ell=(name,material,x,y,z,rx,ry,rz)=>{const o=mesh(new T.SphereGeometry(1,32,20),material);o.name=name;o.position.set(x,y,z);o.scale.set(rx,ry,rz);return o;};
   // Face features follow the sculpted head surface instead of protruding as spheres.
   const patch=(name,material,x,y,rx,ry,offset,almond=false)=>{
