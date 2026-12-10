@@ -24,7 +24,7 @@ function field(parent,label,obj,key,config={},changed=()=>{persist();updatePrevi
 function updatePreview(){const c=active();$("preview-name").textContent=c?.name||"No character selected";renderer.set(c,state.assets);const b=$("mannequin");b.disabled=!c||c.age<18;b.textContent=renderer.mannequin?"Clothed view":"Form study";b.setAttribute("aria-pressed",String(renderer.mannequin));}
 function list(){const chars=$("characters"),assets=$("assets"),q=$("search").value.toLowerCase();chars.replaceChildren();assets.replaceChildren();
  for(const c of state.characters.filter(x=>[x.name,x.world,x.species,x.ethnicity].join(" ").toLowerCase().includes(q))){
- const b=btn("",()=>{state.active=c.id;assetEdit=null;persist();render();},"entry"+(state.active===c.id&&!assetEdit?" active":""));const sw=e("span",undefined,"swatch portrait");sw.innerHTML=PersonaVector.portrait(c,state.assets);const t=e("span");t.append(e("strong",c.name||"Unnamed"),e("small",[c.world||c.species,M.linked(state,c.id).length+" links"].join(" · ")));b.append(sw,t);chars.append(b);}
+ const b=btn("",()=>{state.active=c.id;assetEdit=null;persist();render();},"entry"+(state.active===c.id&&!assetEdit?" active":""));const sw=e("span",undefined,"swatch portrait");sw.innerHTML=PersonaVector.portrait(c,state.assets,'library-'+chars.children.length);const t=e("span");t.append(e("strong",c.name||"Unnamed"),e("small",[c.world||c.species,M.linked(state,c.id).length+" links"].join(" · ")));b.append(sw,t);chars.append(b);}
  if(!chars.children.length)chars.append(e("p","No matching characters","empty"));
  for(const a of state.assets){const b=btn("",()=>{assetEdit=a.id;render();},"entry"+(assetEdit===a.id?" active":""));const sw=e("span",undefined,"swatch");sw.style.background=a.color;const t=e("span");t.append(e("strong",a.name||"Unnamed asset"),e("small",a.type+" · "+a.design));b.append(sw,t);assets.append(b);}
 }
@@ -68,7 +68,7 @@ function renderRelationships(){
  host.replaceChildren();details.replaceChildren();rows.replaceChildren();
  $("link-count").textContent=state.links.length+" relationships · "+state.characters.length+" characters";
  const subset=state.links.filter(r=>(graphFilter==="all"||r.type===graphFilter)&&(graphScope==="all"||!focus||r.from===focus.id||r.to===focus.id));
- const names=new Set(subset.flatMap(r=>[r.from,r.to]));if(focus)names.add(focus.id);
+ const names=new Set(graphScope==='all'&&graphFilter==='all'?state.characters.map(c=>c.id):subset.flatMap(r=>[r.from,r.to]));if(focus)names.add(focus.id);
  const graphCharacters=state.characters.filter(c=>names.has(c.id)).slice(0,80);
  const point=new Map(),W=900,H=Math.max(460,Math.ceil(graphCharacters.length/12)*340);
  const center=focus&&graphCharacters.find(x=>x.id===focus.id);
@@ -91,7 +91,7 @@ function renderRelationships(){
  // Rebuild only on committed changes; keep typing and sliders focused.
  const save=()=>persist();
  const options=state.characters.map(c=>({value:c.id,label:c.name||"Unnamed"}));
- for(const [label,key] of [["From","from"],["To","to"]]){const before=r[key];field(details,label,r,key,{options},()=>{if(r.from===r.to){r[key]=key==="from"?r.to===before?options.find(o=>o.value!==r.to)?.value||before:before:r.from===before?options.find(o=>o.value!==r.from)?.value||before:before;}change();});}
+ for(const [label,key] of [["From","from"],["To","to"]]){const before=r[key];field(details,label,r,key,{options},()=>{if(r.from===r.to){r[key]=before;}change();});}
  field(details,"Relationship type",r,"type",{options:M.relationshipTypes},change);
  field(details,"Their role",r,"label",{},save);field(details,"Reciprocal role",r,"reverseLabel",{},save);
  field(details,"Status",r,"status",{options:M.relationshipStatuses},change);
