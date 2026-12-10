@@ -1,5 +1,12 @@
 # Persona development ledger
 
+## 0.2.4 — extended stylized sizing
+
+- Standard mode retains AA–K and the original 0–100 scale. Stylized clothed mode offers AA–Z design labels, a 0–250 slider and numeric input up to 10000.
+- Custom numeric values survive saved-character normalization and backup import. Switching to standard mode clamps the active value to 100. Values above Z are labeled Custom.
+- Extended silhouette uses logarithmic scaling and adaptive panel width, not literal physical measurements. Form Study is unavailable for extended sizes above 100. Existing standard characters remain compatible.
+- Existing smoke suite and 650 extended sizing combinations passed in a JavaScript test harness; actual browser appearance and Pages deployment remain unverified.
+
 ## 0.2.3 — single base silhouette and clothing overlay
 
 - Removed the separate legacy torso silhouette used by Form Study. The same non-explicit base geometry now drives all views, and garment paths follow the same torso contour landmarks. Clothing toggling no longer substitutes a different body shape.
