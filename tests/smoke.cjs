@@ -79,3 +79,18 @@ wearer.outfit="formal";assert.ok(!hasTattoo(wearer,"right"));assert.ok(hasTattoo
 const saved=M.normalize({version:1,characters:[wearer],assets:[tattoo],active:wearer.id});assert.equal(saved.characters[0].attachments[0].surfaceAngle,90);
 assert.equal(M.character({bust:500}).bust,100);assert.equal(M.character({bust:500}).previousCustomBust,500);
 console.log("PASS: body-relative tattoo orientation, handedness, foreshortening, sleeve occlusion and rollback data preservation.");
+
+let lightingCases=0;
+for(const view of V.views)for(const outfit of M.outfits)for(const style of M.styles)for(const study of [false,true]){
+ const size=M.character({outfit,hairStyle:style}),svg=V.sheet(size,[],{view,study});
+ validate(svg);
+ const ids=new Set([...svg.matchAll(/\sid="([^"]+)"/g)].map(x=>x[1]));
+ for(const match of svg.matchAll(/url\(#([^)]*)\)/g))assert.ok(ids.has(match[1]));
+ assert.ok(svg.includes('id="'+view+'-skin-inset"'));
+ assert.ok(svg.includes('id="'+view+'-neck-shadow-clip"'));
+ assert.equal(svg.includes('id="'+view+'-garment-shadow-clip"'),!study);
+ assert.ok(svg.includes('id="'+view+'-floor-shadow"'));
+ assert.ok(!V.sheet(size,[],{view,study,transparent:true}).includes('id="'+view+'-floor-shadow"'));
+ lightingCases++;
+}
+console.log("PASS: "+lightingCases+" lighting configurations, SVG filter and clipping references, transparency.");
