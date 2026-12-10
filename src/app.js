@@ -173,7 +173,7 @@ async function refreshMesh(){
 function meshParameters(){
  const parent=$("mesh-fields"),c=active();parent.replaceChildren();
  if(!c||Number(c.age)<18){parent.append(e("p","Select an adult character.","muted"));return;}
- const change=()=>{persist();if(meshFrame)cancelAnimationFrame(meshFrame);meshFrame=requestAnimationFrame(()=>{meshFrame=null;refreshMesh();});};
+ const change=()=>{persist();if(meshFrame)clearTimeout(meshFrame);meshFrame=setTimeout(()=>{meshFrame=null;refreshMesh();},90);};
  const range=(label,key)=>field(parent,label,c,key,{type:"range",min:0,max:100,step:1},change);
  const color=(label,key)=>field(parent,label,c,key,{type:"color"},change);
  parent.append(e("h3","Proportions"));
@@ -183,7 +183,7 @@ function meshParameters(){
  for(const [label,key] of [["Anime stylization","animeIntensity"],["Face width","faceWidth"],["Jaw width","jawWidth"],["Eye size","eyeSize"],["Hair volume","hairVolume"]])range(label,key);
  field(parent,"Hair silhouette",c,"hairStyle",{options:M.styles},change);
  for(const [label,key] of [["Skin","skin"],["Hair","hair"],["Eyes","eyes"],["Top","top"],["Trousers","bottom"],["Shoes","shoes"]])color(label,key);
- parent.append(e("p","Original procedural geometry. Hair choices currently share a small number of silhouette families; the prototype uses a single clothed outfit.","muted small"));
+ parent.append(e("p","Continuous clothed shell with shared topology. Hair, head and fingers remain separate detail meshes. Proportion edits rebuild the surface locally.","muted small"));
 }
 function switchWorkspace(next){workspace=next;document.querySelectorAll("[data-workspace]").forEach(b=>{b.classList.toggle("active",b.dataset.workspace===next);b.setAttribute("aria-pressed",String(b.dataset.workspace===next));});$("mesh-workspace").hidden=next!=="mesh";if(next!=="mesh"){meshRequest++;if(meshEngine){meshEngine.seq++;meshEngine.hide();}}$("layer-workspace").hidden=next!=="layered";$("studio-workspace").hidden=next!=="studio";$("editor-workspace").hidden=!["studio","layered"].includes(next);$("relationship-workspace").hidden=next!=="relationships";$("avatar-workspace").hidden=next!=="avatar";$("app-main").classList.toggle("relationship-mode",!["studio","layered"].includes(next));if(next!=="avatar"){avatarRequest++;if(avatarStudio){avatarStudio.visible=false;avatarStudio.hide();}}if(next==="mesh"){meshParameters();refreshMesh();}else if(next==="relationships")renderRelationships();else if(next==="avatar")openAvatar();else{renderEditor();updatePreview();}}
 function renderRelationships(){
