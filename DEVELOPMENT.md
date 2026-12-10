@@ -1,5 +1,11 @@
 # Persona development ledger
 
+## 3.1.0 — parameter-driven generation adapter
+
+- 3D studio now exposes saved appearance parameters and a Generate 3D character action. Model import is optional. Added a local loopback-only service that translates allowed appearance parameters into a Hamr character spec, invokes the documented headless build CLI, validates a rigged VRM result, returns it to the browser and reuses local avatar storage. No manual per-character model upload.
+- Existing library, relationships, and legacy artwork are preserved. Generation needs separately configured Hamr/Blender/base assets and a local app origin. Static Pages cannot generate models alone. Current mapping is partial, and actual engine output quality, clothing fit and live browser rendering are unverified. No claim of complete self-contained character generator.
+- Added Python mapping/validation tests to the Pages workflow; actual external model build remains a separate integration test.
+
 ## 3.0.0 — 3D avatar foundation
 
 - Added separate default 3D workspace with lazy Three.js/three-vrm loading, self-contained VRM/GLB imports, native avatar materials, orbit, orthographic camera presets, portrait view, facial expression controls, material color editing, PNG and original model exports.
