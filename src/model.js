@@ -52,6 +52,12 @@ function character(raw={}){
  c.hairStyle=choice(raw.hairStyle,styles,defaults.hairStyle);c.outfit=choice(raw.outfit,outfits,defaults.outfit);
  c.custom=Array.isArray(raw.custom)?raw.custom.slice(0,200).filter(x=>x&&typeof x==="object").map(x=>({key:str(x.key,"",200),value:str(x.value)})):[];
  c.attachments=Array.isArray(raw.attachments)?raw.attachments.slice(0,100).filter(x=>x&&typeof x==="object").map(x=>({id:id(x.id),assetId:str(x.assetId,"",100),slot:choice(x.slot,slots,"left-forearm"),scale:clamp(x.scale,.3,2,1),rotation:clamp(x.rotation,-180,180,0),surfaceAngle:clamp(x.surfaceAngle,-180,180,defaultSurfaceAngle(typeof x.slot==="string"?x.slot:"left-forearm")),verticalOffset:clamp(x.verticalOffset,-30,30,0),opacity:clamp(x.opacity,0,1,1)})):[];
+ if(raw.avatar3d&&typeof raw.avatar3d==="object"&&typeof raw.avatar3d.id==="string"&&/^[a-zA-Z0-9_-]{1,100}$/.test(raw.avatar3d.id)){
+  const input=raw.avatar3d,expressions={},colors={};
+  for(const name of ["happy","angry","sad","relaxed","surprised","blink","aa","ih","ou","ee","oh"])if(input.expressions?.[name]!==undefined)expressions[name]=clamp(input.expressions[name],0,1,0);
+  for(const [key,value] of Object.entries(input.colors||{}))if(/^(0|[1-9][0-9]?)$/.test(key)&&/^#[0-9a-f]{6}$/i.test(value))colors[key]=value;
+  c.avatar3d={id:input.id,name:str(input.name,"Avatar",200),expressions,colors};
+ }
  return c;
 }
 function asset(raw={}){
