@@ -64,27 +64,18 @@ for(const band of M.bands)for(const cup of M.cups)for(const support of [0,50,100
 }
 console.log("PASS: "+sharedCases+" shared-body comparisons across clothing modes.");
 
-// Extended design values are retained, standard mode stays backward-compatible.
-for(const cup of M.extendedCups)assert.equal(M.bustToCup(M.cupToBust(cup)),cup);
-for(const value of [251,500,1000,10000]){
- const size=M.character({age:25,proportionMode:"stylized",bust:value});
- assert.equal(size.bust,value);
- assert.equal(M.normalize({version:1,characters:[size],assets:[],active:size.id}).characters[0].bust,value);
- assert.equal(M.bustToCup(value),"Custom");
- for(const view of V.views)validate(V.sheet(size,[],{view}));
- renderer.set(size,[]);assert.equal(renderer.setMannequin(true),false);
- assert.ok(!V.sheet(size,[],{study:true}).includes("Form study"));
+const tattoo=M.asset({name:"Test tattoo",type:"tattoo",design:"star"});
+const wearer=M.character({attachments:[{id:"surface-test",assetId:tattoo.id,slot:"left-forearm",surfaceAngle:45,verticalOffset:0,rotation:25,scale:1,opacity:1}]});
+const hasTattoo=(character,view,study=false)=>V.sheet(character,[tattoo],{view,study}).includes('data-surface-tattoo="true"');
+assert.ok(hasTattoo(wearer,"front"));assert.ok(hasTattoo(wearer,"left"));assert.ok(!hasTattoo(wearer,"right"));assert.ok(!hasTattoo(wearer,"back"));
+const projected=V.tattooProjection(wearer,wearer.attachments[0],"front");assert.ok(Math.abs(projected.facing-Math.SQRT1_2)<.00001);
+assert.ok(V.sheet(wearer,[tattoo],{view:"left"}).includes('scale(-0.71 1) rotate(25)'));
+for(const [angle,visible] of [[0,"front"],[90,"left"],[180,"back"],[-180,"back"]]){
+ wearer.attachments[0].surfaceAngle=angle;
+ for(const view of V.views)assert.equal(hasTattoo(wearer,view),view===visible);
 }
-assert.equal(M.character({age:17,proportionMode:"stylized",bust:1000}).bust,100);
-assert.equal(M.character({bust:1000}).bust,100);
-let lastExtended=-1,extendedChecks=0;
-for(const band of M.bands)for(const support of [0,25,50,75,100]){
- lastExtended=-1;
- for(const bust of [0,50,100,150,250,251,500,1000,2500,10000]){
-  const size=M.character({band,support,bust,proportionMode:"stylized"}),fit=V.dimensions(size).fit;
-  assert.ok(fit.projection>=lastExtended);lastExtended=fit.projection;
-  assert.ok(fit.apexY<fit.lowerY&&fit.lowerY<fit.returnY);
-  for(const view of V.views)validate(V.sheet(size,[],{view}));extendedChecks++;
- }
-}
-console.log("PASS: "+extendedChecks+" extended sizing combinations and custom value persistence.");
+wearer.attachments[0].slot="right-forearm";wearer.attachments[0].surfaceAngle=90;assert.ok(hasTattoo(wearer,"right"));assert.ok(!hasTattoo(wearer,"left"));
+wearer.outfit="formal";assert.ok(!hasTattoo(wearer,"right"));assert.ok(hasTattoo(wearer,"right",true));
+const saved=M.normalize({version:1,characters:[wearer],assets:[tattoo],active:wearer.id});assert.equal(saved.characters[0].attachments[0].surfaceAngle,90);
+assert.equal(M.character({bust:500}).bust,100);assert.equal(M.character({bust:500}).previousCustomBust,500);
+console.log("PASS: body-relative tattoo orientation, handedness, foreshortening, sleeve occlusion and rollback data preservation.");
