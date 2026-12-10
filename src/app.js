@@ -62,7 +62,44 @@ function assetEditor(parent,a){const refresh=()=>{persist();list();updatePreview
  const count=state.characters.filter(c=>c.attachments.some(x=>x.assetId===a.id)).length;parent.append(e("p","Used by "+count+" character(s). Changes apply to all linked characters.","muted small"),btn("Return to character",()=>{assetEdit=null;render();}),btn("Delete asset",()=>{if(!confirm("Delete this asset and remove all of its attachments?"))return;state.assets=state.assets.filter(x=>x.id!==a.id);for(const c of state.characters)c.attachments=c.attachments.filter(x=>x.assetId!==a.id);assetEdit=null;persist();render();},"danger"));
 }
 function characterName(id){return state.characters.find(c=>c.id===id)?.name||"Unknown";}
+let generationBusy=false;
+const generationKeys=["height","build","shoulders","legLength","skin","hairStyle","hair","hairVolume","eyeStyle","eyeSize","eyes","jawWidth","noseSize","lipShape","outfit","top","bottom"];
+const localGenerator=()=>["127.0.0.1","localhost"].includes(location.hostname)&&location.port==="8765";
+function avatarParameters(){
+ const parent=$("avatar-parameters"),c=active();parent.replaceChildren();
+ $("avatar-generate").disabled=!c||generationBusy||!localGenerator();
+ $("generation-status").textContent=localGenerator()?"Change parameters, then generate a fresh rigged avatar.":"The generator needs the local Persona service. GitHub Pages cannot run Blender.";
+ if(!c){parent.append(e("p","Create a character first.","muted"));return;}
+ const changed=()=>{persist();$("generation-status").textContent="Parameters saved. Generate to update the 3D model.";};
+ const f=(label,key,opts)=>field(parent,label,c,key,opts,changed);
+ const range=(label,key)=>f(label,key,{type:"range",min:0,max:100,step:1});
+ parent.append(e("h3","Character parameters"));
+ f("Height (cm)","height",{type:"number",min:100,max:250,step:1});range("Build","build");range("Shoulder width","shoulders");range("Leg length","legLength");
+ f("Skin colour","skin",{type:"color"});f("Hair style","hairStyle",{options:M.styles.filter(x=>x!=="bald")});f("Hair colour","hair",{type:"color"});range("Hair volume","hairVolume");
+ f("Eye shape","eyeStyle",{options:M.eyeStyles});range("Eye size","eyeSize");f("Eye colour","eyes",{type:"color"});range("Jaw shape","jawWidth");range("Nose size","noseSize");range("Lip shape","lipShape");
+ f("Outfit","outfit",{options:M.outfits});f("Top colour","top",{type:"color"});f("Bottom colour","bottom",{type:"color"});
+ parent.append(e("p","The current provider approximates unsupported hairstyles and uses fitted tops and trousers. Other legacy sliders are not mapped yet.","muted small"));
+}
+async function generateAvatar(){
+ if(generationBusy||!localGenerator())return;
+ const character=active();if(!character)return;
+ generationBusy=true;$("avatar-generate").disabled=true;
+ $("generation-status").textContent="Generating model from saved parameters…";
+ try{
+  const parameters=Object.fromEntries(generationKeys.map(k=>[k,character[k]]));
+  const result=await fetch("/api/avatar/generate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(parameters)});
+  if(!result.ok){let detail;try{detail=(await result.json()).error;}catch{}throw Error(detail||"Generation service returned "+result.status);}
+  const blob=await result.blob();
+  if(active()!==character||workspace!=="avatar"){throw Error("Character or workspace changed. Generate again on the selected character.");}
+  if(!avatarStudio)await openAvatar();
+  if(!avatarStudio||active()!==character||workspace!=="avatar")throw Error("Character changed.");
+  await avatarStudio.importFile(new File([blob],"persona-generated.vrm",{type:"model/gltf-binary"}));
+  if(active()===character&&workspace==="avatar")$("generation-status").textContent="Generated avatar saved locally.";
+ }catch(err){$("generation-status").textContent="Generation failed: "+err.message;}
+ finally{generationBusy=false;$("avatar-generate").disabled=!active()||!localGenerator();}
+}
 async function openAvatar(){
+ avatarParameters();
  const seq=++avatarRequest;
  try{
   avatarPromise||=import("./studio3d.mjs").then(({AvatarStudio})=>avatarStudio=new AvatarStudio($("avatar-stage"),$("avatar-status"),$("avatar-fields"),persist)).catch(e=>{avatarPromise=null;throw e;});
@@ -137,6 +174,7 @@ function init(){
  document.querySelectorAll("[data-workspace]").forEach(b=>b.onclick=()=>switchWorkspace(b.dataset.workspace));
  const typePicker=$("graph-type");for(const type of ["all",...M.relationshipTypes]){const option=e("option",type==="all"?"All relationship types":type);option.value=type;typePicker.append(option);}
  typePicker.onchange=()=>{graphFilter=typePicker.value;renderRelationships();};$("graph-scope").onchange=()=>{graphScope=$("graph-scope").value;renderRelationships();};$("new-link").onclick=newRelationship;
+ $("avatar-generate").onclick=generateAvatar;
  $("avatar-import").onclick=()=>$("avatar-file").click();
  $("avatar-file").onchange=async()=>{const file=$("avatar-file").files[0];$("avatar-file").value="";if(!file)return;try{if(!avatarStudio)await openAvatar();if(!avatarStudio)throw Error("3D studio unavailable");await avatarStudio.importFile(file);}catch(e){$("avatar-status").textContent="Import failed: "+e.message;}};
  document.querySelectorAll("[data-avatar-view]").forEach(b=>b.onclick=()=>{avatarStudio?.setView(b.dataset.avatarView);document.querySelectorAll("[data-avatar-view]").forEach(x=>x.classList.toggle("active",x===b));});
