@@ -39,7 +39,7 @@ export class AvatarStudio{
   return this.initPromise;
  }
  resize(){if(!this.initialized)return;const w=this.host.clientWidth,h=this.host.clientHeight;if(!w||!h)return;this.renderer.setSize(w,h,false);const aspect=w/h,span=this.span||1.1;this.camera.left=-span*aspect;this.camera.right=span*aspect;this.camera.top=span;this.camera.bottom=-span;this.camera.updateProjectionMatrix();}
- show(){this.running=true;this.resize();if(!this.frame)this.loop();}
+ show(){if(!this.visible||!this.initialized)return;this.running=true;this.resize();if(!this.frame)this.loop();}
  hide(){this.running=false;if(this.frame)cancelAnimationFrame(this.frame);this.frame=null;}
  loop(){if(!this.running||!this.initialized)return;const now=performance.now(),dt=Math.min(.05,(now-(this.last||now))/1000);this.last=now;this.vrm?.update(dt);this.orbit.update();this.renderer.render(this.scene,this.camera);this.frame=requestAnimationFrame(()=>this.loop());}
  clear(){if(this.model){this.scene.remove(this.model);this.V.VRMUtils.deepDispose(this.model);}this.model=null;this.vrm=null;this.loaded=null;this.controlsList=[];}
@@ -51,7 +51,7 @@ export class AvatarStudio{
   const vrm=gltf.userData.vrm||null;if(vrm)this.V.VRMUtils.rotateVRM0(vrm);
   return {model:vrm?.scene||gltf.scene,vrm};
  }
- install(decoded,key){this.clear();this.model=decoded.model;this.vrm=decoded.vrm;this.loaded=key;this.scene.add(this.model);this.model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+ install(decoded,key){this.clear();this.model=decoded.model;this.vrm=decoded.vrm;this.originalColors=new Map();this.loaded=key;this.scene.add(this.model);this.model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
   this.model.updateMatrixWorld(true);const box=new this.T.Box3().setFromObject(this.model),size=box.getSize(new this.T.Vector3()),center=box.getCenter(new this.T.Vector3());
   if(!Number.isFinite(size.y)||size.y<=.001){this.clear();throw Error("No usable character geometry in file.");}
   this.model.position.sub(new this.T.Vector3(center.x,box.min.y,center.z));this.floor.position.y=-.002;this.height=size.y;this.span=Math.max(size.y*.58,size.x*.60);this.camera.zoom=1;this.resize();this.setView("front");this.configure();
@@ -59,7 +59,7 @@ export class AvatarStudio{
  async select(character){
   this.character=character;const seq=++this.serial,key=character?.avatar3d?.id;
   if(!key){if(this.initialized)this.clear();this.fields.replaceChildren();this.status.textContent="Import a clothed anime avatar (.vrm or .glb) to begin.";return;}
-  if(this.loaded===key&&this.initialized){this.configure();return;}
+  if(this.loaded===key&&this.initialized){this.configure();this.show();return;}
   this.status.textContent="Loading saved avatar…";this.fields.replaceChildren();
   try{await this.init();if(seq!==this.serial)return;this.show();const data=await get(key);if(seq!==this.serial)return;if(!data)throw Error("Model binary missing in this browser. Import the original file again.");const decoded=await this.decode(data.buffer);if(seq!==this.serial){this.V.VRMUtils.deepDispose(decoded.model);return;}this.install(decoded,key);this.status.textContent=data.name+" · "+(this.vrm?"VRM avatar":"GLB model");}
   catch(e){if(seq===this.serial){if(this.initialized)this.clear();this.status.textContent="Model unavailable: "+msg(e);}}
@@ -69,7 +69,7 @@ export class AvatarStudio{
   if(!/\.(vrm|glb)$/i.test(file.name)||file.size>MAX)throw Error("Choose a .vrm or .glb under 80 MB.");
   const seq=++this.serial;this.status.textContent="Opening local model…";const buffer=await file.arrayBuffer();inspectGLB(buffer);await this.init();
   const decoded=await this.decode(buffer);if(seq!==this.serial||this.character!==character){this.V.VRMUtils.deepDispose(decoded.model);return;}
-  const key=crypto.randomUUID();try{await put(key,{name:file.name,buffer});}catch(e){this.V.VRMUtils.deepDispose(decoded.model);throw e;}
+  const key=globalThis.crypto.randomUUID();try{await put(key,{name:file.name,buffer});}catch(e){this.V.VRMUtils.deepDispose(decoded.model);throw e;}
   if(seq!==this.serial||this.character!==character){this.V.VRMUtils.deepDispose(decoded.model);return;}
   character.avatar3d={id:key,name:file.name,expressions:{},colors:{}};this.install(decoded,key);this.status.textContent=file.name+" · "+(this.vrm?"VRM avatar":"GLB model");this.onSave();this.show();
  }
@@ -84,7 +84,7 @@ export class AvatarStudio{
   if(!count)this.fields.append(make("p","No supported VRM expressions in this model."));
   this.fields.append(make("h3","Material colours"));
   const materials=[],seen=new Set();this.model.traverse(o=>{if(o.isMesh)for(const mat of Array.isArray(o.material)?o.material:[o.material])if(mat?.color&&!seen.has(mat)){seen.add(mat);materials.push(mat);}});
-  materials.slice(0,100).forEach((mat,i)=>{const key=String(i),label=make("label",mat.name||"Material "+(i+1));label.className="field";if(cfg.colors[key])mat.color.set(cfg.colors[key]);const input=make("input");input.type="color";input.value="#"+mat.color.getHexString();input.oninput=()=>{mat.color.set(input.value);cfg.colors[key]=input.value;this.onSave();};label.append(input);this.fields.append(label);});
+  materials.slice(0,100).forEach((mat,i)=>{const key=String(i),label=make("label",mat.name||"Material "+(i+1));label.className="field";if(!this.originalColors.has(mat))this.originalColors.set(mat,mat.color.clone());if(cfg.colors[key])mat.color.set(cfg.colors[key]);else mat.color.copy(this.originalColors.get(mat));const input=make("input");input.type="color";input.value="#"+mat.color.getHexString();input.oninput=()=>{mat.color.set(input.value);cfg.colors[key]=input.value;this.onSave();};label.append(input);this.fields.append(label);});
   this.fields.append(make("p","Controls depend on the imported avatar. Original hair, outfits, textures and mesh are retained."));
  }
  async exportModel(){const key=this.character?.avatar3d?.id;if(!key)throw Error("No model selected.");const data=await get(key);if(!data)throw Error("Model file not found.");return {name:data.name,blob:new Blob([data.buffer],{type:"model/gltf-binary"})};}
