@@ -1,5 +1,11 @@
 # Persona development ledger
 
+## 2.1.0 — anime illustration engine
+
+- Replaced the entire figure drawing function with an anime-focused composition of shared proportion landmarks, inked Bézier silhouettes, separate face/eye and hair modules, material palettes, redesigned limbs and outfit-specific tailoring. Retained the existing measurement/model and surface-projection contracts, SVG sheet/export controller and portrait crop API.
+- Four views, 12 hair choices, four wardrobe presets, all expression and eye controls, reusable tattoos and jewelry, and the relationship atlas remain supported. Form Study is a smooth non-explicit design base.
+- Added a light illustration-paper stage with dark workspace chrome. Previous regression suite and 576 additional illustration combinations passed in a JavaScript harness. This is still procedural 2D vector artwork, not a fully rigged 3D or generative drawing engine. Browser visual quality and live deployment remain unverified.
+
 ## 2.0.0 — anime-first character studio and story atlas
 
 - Redesigned navigation, palette and workspace layout. Illustration editing is the default, with separate body and identity tabs; library portraits are cropped from the existing native SVG renderer.
