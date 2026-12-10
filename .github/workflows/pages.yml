@@ -24,7 +24,7 @@ jobs:
         run: |
           mkdir -p dist/src
           cp index.html style.css dist/
-          cp src/*.js dist/src/
+          cp src/model.js src/vector-renderer.js src/app.js dist/src/
           touch dist/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
