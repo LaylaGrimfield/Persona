@@ -1,0 +1,34 @@
+# Persona development ledger
+
+## 0.1.0 — initial working foundation
+
+Implemented:
+- Static responsive workspace with character creation, duplication, deletion and search.
+- Versioned character data with identity, physique, facial controls, hair, eye and skin colours, wardrobe presets, lore and arbitrary custom fields.
+- Shared tattoo/piercing definitions; per-character placements, scales, rotations and opacity. Uploaded raster tattoo designs are stored locally.
+- Procedural clothed 3D geometry with software projection and depth ordering, orbit, zoom, front/side/back/portrait presets and PNG export.
+- IndexedDB library persistence; JSON backup and validated replacement import.
+- GitHub Actions Pages packaging allowlist (only index, stylesheet and JS sources), smoke-test gate and deployment job.
+
+Validation:
+- JavaScript syntax checked against fetched committed source.
+- Schema round-trip, input bounds, invalid colour rejection, orphan cleanup and unsupported schema rejection passed.
+- Renderer exercised with a mocked canvas for 36 height/outfit/camera combinations; finite depth values and export API verified. This is not a real browser visual test.
+- Repeatable Node smoke tests included in tests/smoke.cjs.
+- Pages deployment is not confirmed. Repository settings must allow GitHub Actions Pages deployment.
+
+## Deploy
+
+In GitHub repository Settings → Pages, select GitHub Actions as the publishing source if supported by your plan. Run Persona Pages from Actions or push to main. The application is also a static site: serve index.html, style.css and src/ from any private web server. Do not publish personal backup files or asset data. Pages may be public even when the repo is private.
+
+## Known limitations and next milestones
+
+- Procedural stylized clothed figures are a preview, not production-quality anatomically detailed meshes. No GLB import, skeletal animation, custom garment meshes or true UV decal projection yet.
+- Age and ethnicity are metadata; skin tone is independently adjustable. More detailed physical and facial customization is planned without inferring appearance from ethnicity.
+- Attachments use predefined anchor points; no arbitrary surface picking, UV warping or occlusion-aware decal blending yet.
+- Wardrobe presets use simplified geometry and colours, not individual layered garments.
+- Local database is browser/origin-specific. Cross-device sync, offline service worker, encrypted backups and SillyTavern integration are not implemented.
+- Browser-based interaction, IndexedDB migration and visual regression tests still need to run.
+- Next: migrate to production mesh-based clothed rendering with a licensed morphable character asset and robust garment fitting; improve asset library and attachment editing; add appearance versions and wardrobe collections.
+
+The application has no external runtime dependencies or telemetry. Keep the renderer and character/asset data independent.
