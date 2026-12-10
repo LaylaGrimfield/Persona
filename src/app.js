@@ -23,7 +23,7 @@ function field(parent,label,obj,key,config={},changed=()=>{persist();updatePrevi
 }
 function updatePreview(){const c=active();if(workspace==="layered"){renderLayered();return;}$("preview-name").textContent=c?.name||"No character selected";renderer.set(c,state.assets);const b=$("mannequin");b.disabled=!c||c.age<18;b.textContent=renderer.mannequin?"Clothed view":"Form study";b.setAttribute("aria-pressed",String(renderer.mannequin));}
 function illustrated(c){return !!c&&Number(c.age)>=18&&PersonaArt.active();}
-function thumb(host,c,namespace){if(illustrated(c))host.replaceChildren(PersonaArt.canvas(c,"portrait"));else host.innerHTML=PersonaLayers.portrait(c,state.assets,namespace);}
+function thumb(host,c,namespace){if(illustrated(c))host.replaceChildren(PersonaArt.canvas(c,"portrait",false,true));else host.innerHTML=PersonaLayers.portrait(c,state.assets,namespace);}
 function list(){const chars=$("characters"),assets=$("assets"),q=$("search").value.toLowerCase();chars.replaceChildren();assets.replaceChildren();
  for(const c of state.characters.filter(x=>[x.name,x.world,x.species,x.ethnicity].join(" ").toLowerCase().includes(q))){
  const b=btn("",()=>{state.active=c.id;assetEdit=null;persist();render();},"entry"+(state.active===c.id&&!assetEdit?" active":""));const sw=e("span",undefined,"swatch portrait");thumb(sw,c,'library-'+chars.children.length);const t=e("span");t.append(e("strong",c.name||"Unnamed"),e("small",[c.world||c.species,M.linked(state,c.id).length+" links"].join(" · ")));b.append(sw,t);chars.append(b);}
@@ -39,9 +39,10 @@ function renderEditor(){const parent=$("fields"),c=active(),a=state.assets.find(
  if(workspace==="layered"&&illustrated(c)&&["appearance","body","wardrobe"].includes(tab)){
   const refresh=()=>{persist();renderLayered();const selected=$("characters").querySelector(".entry.active .portrait");if(selected)thumb(selected,c,"selected-thumb");};
   const f=(label,key)=>field(parent,label,c,key,{type:"color"},refresh);
-  parent.append(e("p","Illustrated template: "+PersonaArt.title()+". The artwork has fixed geometry, pose and clothing silhouettes. Colour changes preserve the painted detail.","muted small"));
-  if(tab==="appearance"){f("Skin colour","skin");f("Hair colour","hair");f("Eye colour","eyes");parent.append(btn("Apply original illustration palette",()=>{Object.assign(c,PersonaArt.referencePalette());persist();render();}));}
-  if(tab==="body"){field(parent,"Height (profile cm)",c,"height",{type:"number",min:60,max:300,step:1},refresh);field(parent,"Weight (profile kg)",c,"weight",{type:"number",min:10,max:500,step:1},refresh);parent.append(e("p","Measurements are stored as character metadata; this art pack does not deform anatomy.","muted small"));}
+  const rig=PersonaArt.supportsRig();const range=(label,key)=>field(parent,label,c,key,{type:"range",min:0,max:100,step:1},refresh);
+  parent.append(e("p","Illustrated template: "+PersonaArt.title()+". "+(rig?"Shape and colour changes preserve the source artwork.":"This pack supports colour changes only."),"muted small"));
+  if(tab==="appearance"){f("Skin colour","skin");f("Hair colour","hair");f("Eye colour","eyes");if(rig){range("Face width","faceWidth");range("Jaw width","jawWidth");range("Eye size","eyeSize");}parent.append(btn("Apply original illustration palette",()=>{Object.assign(c,PersonaArt.referencePalette());persist();render();}));}
+  if(tab==="body"){field(parent,rig?"Height (cm · visual scale)":"Height (profile cm)",c,"height",{type:"number",min:60,max:300,step:1},refresh);field(parent,"Weight (profile kg)",c,"weight",{type:"number",min:10,max:500,step:1},refresh);if(rig){range("Build","build");range("Shoulder width","shoulders");range("Bust size (clothing fit)","bust");range("Waist width","waist");range("Hip width","hips");range("Leg length","legLength");parent.append(btn("Reset illustration shape",()=>{Object.assign(c,PersonaArt.rigDefaults);persist();render();}));}parent.append(e("p",rig?"Bounded 2D deformation keeps clothing and body aligned. Height and bust are illustrative fit controls, not physical measurements.":"Measurements are stored as character metadata; this art pack does not deform anatomy.","muted small"));}
   if(tab==="wardrobe"){f("Blouse colour","top");f("Skirt colour","bottom");f("Footwear colour","shoes");}
   return;
  }
@@ -94,8 +95,8 @@ function renderLayered(){
  if(illustrated(c)){
   $("layer-full").replaceChildren(PersonaArt.canvas(c,"front"));
   $("layer-portrait").replaceChildren(PersonaArt.canvas(c,"portrait"));
-  status.textContent=PersonaArt.title()+" · Illustrated template · six colour regions · front and portrait";
-  $("layer-pack-note").textContent="Fixed illustrated artwork; shape, hairstyle, outfit replacement and decal placement are not yet supported by this pack. Character metadata and reusable assets remain saved.";
+  status.textContent=PersonaArt.title()+" · "+(PersonaArt.supportsRig()?"Parametric illustration":"Illustrated template")+" · six colour regions · front and portrait";
+  $("layer-pack-note").textContent=PersonaArt.supportsRig()?"Live proportion controls use the same artwork for full body, portrait and export. Hairstyle, outfit swapping, pose and decal placement still require new art layers.":"Fixed illustrated artwork; shape, hairstyle, outfit replacement and decal placement are not yet supported by this pack. Character metadata and reusable assets remain saved.";
   return;
  }
  $("layer-pack-note").textContent="Core Anime starter pack · local browser composition · separate art layers for front and portrait. Side and rear packs are not yet available.";
