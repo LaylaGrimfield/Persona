@@ -1,5 +1,10 @@
 # Persona development ledger
 
+## 4.3.2 — continuous clothed shell
+
+- Added bounded implicit surface union and indexed marching tetrahedra for the main clothed figure. Torso, sleeves, arms, palms, trousers and neck share one connected surface with material groups and shared normals. Head, fingers, hair and shoes retain separate detail meshes. Parameter updates are debounced.
+- Six shell configurations verified connected closed topology, valid indices, positive signed volume and material groups in a JavaScript harness, alongside 99 previous configurations. This is a unified exterior shell, not a fully rigged anatomical body or independently fitted clothing system. Grid remeshing can soften sharp seams. Browser performance, appearance and Pages deployment unverified.
+
 ## 4.3.1 — mesh sculpting pass
 
 - Replaced per-ring easing with shape-preserving cubic interpolation. Added continuous head relief for the nose bridge, cheeks and shallow eye sockets, surface-following eye artwork, eyelids and mouth curves. Added tapered hair meshes, palm/finger/thumb geometry and a trouser yoke, and revised sleeve and arm transitions.
