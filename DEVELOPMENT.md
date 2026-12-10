@@ -1,5 +1,11 @@
 # Persona development ledger
 
+## 4.4.0 — chest fit and secondary motion
+
+- Added saved bust parameter to the 3D lab. A bounded local front-depth deformation of the opaque upper garment changes actual 3D vertices without width scaling or changes to triangle topology. It is an approximate clothed silhouette, not a separate anatomical mesh or simulated garment.
+- Added user-triggered movement preview and damped spring secondary motion for hair locks. No continual animation at rest; secondary hair motion can be switched off. No skeletal or tissue simulation.
+- Existing geometry checks plus localized depth, topology, spring rest and damping tests passed in JavaScript harness. Browser rendering and deployment remain unverified.
+
 ## 4.3.3 — screenshot defects and versioning
 
 - Versioned application and mesh module URLs and added an explicit mesh engine version to the preview status. Previous deployment #165 confirmed successful, but reported screenshot resembles the older sphere-eye prototype.
