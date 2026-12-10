@@ -1,6 +1,12 @@
 # Persona development ledger
 
-## 0.2.7 — cel-shaded vector artwork
+## 0.2.8 — anime-inspired illustration
+
+- Restored the v0.2.6 soft-light renderer and removed v0.2.7 hard color bands. Introduced a warmer highlight palette, muted cool shadows, reduced inset shadow intensity and fine ink contours.
+- Refined front face outline, larger shaped eyes, layered irises and catchlights, profile eyes, simplified nose and mouth, and tapered hair highlights. Preserved body geometry, sizing, wardrobe, tattoo projection and data model.
+- Previous smoke suite plus 96 anime-style view, hair and eye-size combinations passed in a JavaScript harness. Browser appearance and Pages deployment not yet verified.
+
+## 0.2.7 (reverted) — cel-shaded vector artwork
 
 - Replaced smooth gradients and blurred inset lighting with hard-stop color bands for skin, hair, clothing, footwear and irises. Added clipped facial shadow planes and crisp neck/fabric overlap shading. Floor shadow is now a flat contact shape, omitted in transparent exports.
 - All four views use the same material palette with view-relative light direction. Geometry, tattoos, character data and clothing overlays remain unchanged. No blur filters remain in the renderer.
