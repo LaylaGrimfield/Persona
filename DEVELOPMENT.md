@@ -1,5 +1,13 @@
 # Persona development ledger
 
+## 0.1.1 — female-first character design
+
+New characters default to an adult woman (25 years, she/her) with a feminine frame. All identity and appearance values remain editable. Existing profiles preserve their existing identity and receive a neutral frame if none was specified.
+
+Implemented independent frame, waist width, jaw width and lip shape controls; additional ponytail, braid and wavy hair presets; continuous clothed torso geometry. The development priority is a high-quality morphable female character mesh with diverse proportions and face shapes, followed by additional body frames. No automatic appearance assumptions based on ethnicity.
+
+The renderer remains a procedural prototype. Visual verification and production-quality meshes remain outstanding.
+
 ## 0.1.0 — initial working foundation
 
 Implemented:
