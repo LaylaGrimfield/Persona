@@ -1,5 +1,12 @@
 # Persona development ledger
 
+## 3.0.0 — 3D avatar foundation
+
+- Added separate default 3D workspace with lazy Three.js/three-vrm loading, self-contained VRM/GLB imports, native avatar materials, orbit, orthographic camera presets, portrait view, facial expression controls, material color editing, PNG and original model exports.
+- Binary models remain local in a separate IndexedDB database. Per-character references and expression/color settings are normalized in existing JSON library; the original binary must be backed up separately. Imports reject external resource URLs and unsupported required compression.
+- Legacy SVG studio, existing character records and relationship atlas retained. No bundled model, full mesh editor, clothing swapping, UV tattoo transfer, model morph authoring or multi-view 3D sheet yet. Model quality depends on imported artwork.
+- Existing regressions and GLB validator checks passed in JS harness with ASCII text codec shim; actual WebGL/browser import and deployment still require verification. Pages workflow packages new module and runs avatar validator tests.
+
 ## 2.1.1 — silhouette response and anime detail refinement
 
 - Fixed attenuation of existing standard-range clothing fit landmarks. The same fitted contour drives body base and garment overlay; the stored size range is unchanged.
