@@ -3,12 +3,12 @@
    Ratios are design starting points, not a population-fitted anatomical model. */
 const clamp=(v,a,b,d)=>Number.isFinite(Number(v))?Math.max(a,Math.min(b,Number(v))):d;
 const unit=(c,k,d=50)=>clamp(c[k],0,100,d)/100;
-export const MESH_VERSION="4.3.3";
+export const MESH_VERSION="4.4.0";
 export const reference=Object.freeze({stature:1610,shoulderHeight:1310,hipHeight:810,kneeHeight:500,shoulderBreadth:355,hipBreadth:370,headBreadth:145,headLength:180,handLength:175,footLength:235});
 export function proportions(c={}){
  const h=clamp(c.height,140,210,165)/100,build=.85+.3*unit(c,"build"),leg=unit(c,"legLength")-.5,anime=unit(c,"animeIntensity",75);
  const hip=h*(reference.hipHeight/reference.stature+.055+leg*.07),shoulder=h*(reference.shoulderHeight/reference.stature-.02);
- return {h,hip,shoulder,knee:hip*.52,headH:h*(.135+.023*anime),headW:h*(reference.headBreadth/reference.stature)*(.96+.22*anime)*(.83+.34*unit(c,"faceWidth")),shoulderW:h*(reference.shoulderBreadth/reference.stature)*(.85+.30*unit(c,"shoulders",42))*build,hipW:h*(reference.hipBreadth/reference.stature)*(.83+.34*unit(c,"hips",55))*build,waistW:h*.166*(.8+.4*unit(c,"waist"))*build,build,arm: .30+.12*unit(c,"armLength"),eye:.80+.40*unit(c,"eyeSize"),jaw:.80+.35*unit(c,"jawWidth"),volume:.85+.30*unit(c,"hairVolume",55)};
+ return {h,hip,shoulder,knee:hip*.52,headH:h*(.135+.023*anime),headW:h*(reference.headBreadth/reference.stature)*(.96+.22*anime)*(.83+.34*unit(c,"faceWidth")),shoulderW:h*(reference.shoulderBreadth/reference.stature)*(.85+.30*unit(c,"shoulders",42))*build,hipW:h*(reference.hipBreadth/reference.stature)*(.83+.34*unit(c,"hips",55))*build,waistW:h*.166*(.8+.4*unit(c,"waist"))*build,build,chestFit:unit(c,"bust",27),arm: .30+.12*unit(c,"armLength"),eye:.80+.40*unit(c,"eyeSize"),jaw:.80+.35*unit(c,"jawWidth"),volume:.85+.30*unit(c,"hairVolume",55)};
 }
 // Closed elliptical loft. Rings: [height, x radius, z radius, x center, z center].
 // Smoothly interpolate widths and centers; keep mesh winding outward.
@@ -111,6 +111,24 @@ export function shellMaterial(plan,x,y,z){
  return y<hem?1:0;
 }
 
+// An opaque fitted garment's upper-torso volume, not a rescaled image.
+// Compact smooth weights leave the neckline, sleeves and waist untouched.
+export function chestFitOffset(p,x,y,z){
+ const h=p.h,center=p.shoulder-.087*h,rx=p.shoulderW*.42;
+ const u=Math.abs(x)/rx,v=Math.abs(y-center)/(.078*h);
+ if(u>=1||v>=1||z<=0)return 0;
+ const wx=(1-u*u)**2,wy=(1-v*v)**2,front=Math.min(1,z/(.052*h));
+ const depth=(p.chestFit-.27)*.053*h;
+ return depth*wx*wy*front*front;
+}
+// Stable fixed-substep spring for ordinary pose and secondary hair motion.
+export function advanceSpring(state,target,dt,stiffness=65,damping=12){
+ let x=state.x,v=state.v;const elapsed=clamp(dt,0,.1,0),n=Math.max(1,Math.ceil(elapsed*120)),step=elapsed/n;
+ for(let i=0;i<n;i++){v+=(stiffness*(target-x)-damping*v)*step;x+=v*step;}
+ if(Math.abs(x-target)<1e-5&&Math.abs(v)<1e-5){x=target;v=0;}
+ return {x,v};
+}
+
 export function unifiedShell(plan,resolution=160){
  const parts=plan.parts.filter(corePart),step=plan.p.h/Math.max(80,Math.min(200,Math.round(resolution))),blend=step*.65;
  const materials=["top","bottom","skin"];
@@ -164,11 +182,12 @@ export function unifiedShell(plan,resolution=160){
  // Group triangles by material while keeping shared vertex indices for smooth normals.
  const groups=[],ordered=[];
  for(let m=0;m<materials.length;m++){const start=ordered.length;for(let i=0;i<triangleMaterials.length;i++)if(triangleMaterials[i]===m)ordered.push(indices[i*3],indices[i*3+1],indices[i*3+2]);groups.push({start,count:ordered.length-start,materialIndex:m});}
+ for(let i=0;i<positions.length;i+=3)positions[i+2]+=chestFitOffset(plan.p,positions[i],positions[i+1],positions[i+2]);
  return {positions,indices:ordered,groups,materials,step};
 }
 
 export class MeshStudio{
- constructor(host,status){this.host=host;this.status=status;this.visible=false;this.seq=0;}
+ constructor(host,status){this.host=host;this.status=status;this.visible=false;this.seq=0;this.motionEnabled=true;this.motion={x:0,v:0};this.hairMotion={x:0,v:0};this.hairLocks=[];this.lastFrame=0;}
  async init(){
   if(this.ready)return;
   if(this.pending)return this.pending;
@@ -183,9 +202,20 @@ export class MeshStudio{
  }
  resize(){if(!this.ready)return;const w=this.host.clientWidth,h=this.host.clientHeight;if(!w||!h)return;this.renderer.setSize(w,h,false);const span=this.span||1;this.camera.left=-span*w/h;this.camera.right=span*w/h;this.camera.top=span;this.camera.bottom=-span;this.camera.updateProjectionMatrix();}
  show(){this.visible=true;if(!this.frame&&this.ready)this.loop();}
- hide(){this.visible=false;if(this.frame)cancelAnimationFrame(this.frame);this.frame=null;}
- loop(){if(!this.visible||!this.ready){this.frame=null;return;}this.orbit.update();this.renderer.render(this.scene,this.camera);this.frame=requestAnimationFrame(()=>this.loop());}
- clear(){if(this.model){this.scene.remove(this.model);this.model.traverse(o=>{if(o.isMesh){o.geometry.dispose();}});for(const mat of this.materials||[])mat.dispose();}this.model=null;}
+ hide(){this.visible=false;if(this.frame)cancelAnimationFrame(this.frame);this.frame=null;this.lastFrame=0;this.resetMotion();}
+ resetMotion(){this.motion={x:0,v:0};this.hairMotion={x:0,v:0};if(this.model)this.model.rotation.z=0;for(const lock of this.hairLocks)lock.rotation.z=0;}
+ setMotionEnabled(value){this.motionEnabled=!!value;if(!value)this.resetMotion();}
+ previewMotion(){if(!this.model)return;this.motion={x:0,v:.56};this.hairMotion={x:0,v:0};}
+ loop(now=performance.now()){if(!this.visible||!this.ready){this.frame=null;return;}
+ const dt=this.lastFrame?Math.min(.1,(now-this.lastFrame)/1000):0;this.lastFrame=now;
+ if(this.model){
+  this.motion=advanceSpring(this.motion,0,dt,54,10);
+  this.hairMotion=this.motionEnabled?advanceSpring(this.hairMotion,-this.motion.v*.07,dt,42,9):{x:0,v:0};
+  this.model.rotation.z=this.motion.x;
+  for(const lock of this.hairLocks)lock.rotation.z=Math.max(-.065,Math.min(.065,this.hairMotion.x));
+ }
+ this.orbit.update();this.renderer.render(this.scene,this.camera);this.frame=requestAnimationFrame(t=>this.loop(t));}
+ clear(){this.resetMotion();this.hairLocks=[];if(this.model){this.scene.remove(this.model);this.model.traverse(o=>{if(o.isMesh){o.geometry.dispose();}});for(const mat of this.materials||[])mat.dispose();}this.model=null;}
  async select(c){const seq=++this.seq;try{await this.init();if(seq!==this.seq||!this.visible)return;if(!c||Number(c.age)<18){this.clear();this.status.textContent="Select an adult character to preview this prototype.";return;}const first=this.characterId!==c.id;this.characterId=c.id;this.build(c);if(first)this.view("front");this.show();this.status.textContent="Mesh engine "+MESH_VERSION+" · Generated locally · "+Math.round(this.height*100)+" cm · continuous clothed mesh";}catch(e){this.status.textContent="3D unavailable: "+e.message;}}
  build(c){
   this.clear();const T=this.T,plan=geometryPlan(c),p=plan.p,{bottom,hw,hd,headH,faceZ}=plan.face;this.height=p.h;this.span=p.h*.59;this.resize();
@@ -194,7 +224,7 @@ export class MeshStudio{
   const model=new T.Group();this.model=model;this.scene.add(model);
   const mesh=(g,material)=>{const a=new T.Mesh(g,m[material]);model.add(a);return a;};
   const shell=unifiedShell(plan),shellGeometry=new T.BufferGeometry();shellGeometry.setAttribute("position",new T.Float32BufferAttribute(shell.positions,3));shellGeometry.setIndex(shell.indices);for(const group of shell.groups)shellGeometry.addGroup(group.start,group.count,group.materialIndex);shellGeometry.computeVertexNormals();const core=new T.Mesh(shellGeometry,shell.materials.map(k=>m[k]));core.name="continuous clothed shell";model.add(core);
-  for(const part of plan.parts.filter(p=>!corePart(p))){const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(part.positions,3));g.setIndex(part.indices);g.computeVertexNormals();mesh(g,part.material).name=part.name;}
+  for(const part of plan.parts.filter(p=>!corePart(p))){const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(part.positions,3));g.setIndex(part.indices);g.computeVertexNormals();const object=mesh(g,part.material);object.name=part.name;if(/^(rear lock|temple lock) /.test(part.name)){const anchor=part.rings.at(-1);g.translate(-anchor[3],-anchor[0],-anchor[4]);object.position.set(anchor[3],anchor[0],anchor[4]);this.hairLocks.push(object);}}
   const ell=(name,material,x,y,z,rx,ry,rz)=>{const o=mesh(new T.SphereGeometry(1,32,20),material);o.name=name;o.position.set(x,y,z);o.scale.set(rx,ry,rz);return o;};
   // Face features follow the sculpted head surface instead of protruding as spheres.
   const patch=(name,material,x,y,rx,ry,offset,almond=false)=>{
