@@ -1,5 +1,11 @@
 # Persona development ledger
 
+## 4.1.0 — illustrated raster templates
+
+- Added local raster pack installation, dimension and material-mask validation, browser persistence, six independently recolourable regions, front and portrait preview, PNG export and library thumbnail integration. Adult illustrated template remains separate from legacy and starter vector artwork.
+- Atelier 01 art pack is supplied separately because the repository connector does not accept local binary uploads. One-time pack installation, not per-character import. Fixed geometry, outfit and hair; not yet a full interchangeable sprite collection. Decals remain saved but do not render on this template.
+- Pack schema and colour isolation tests passed in JavaScript harness; actual browser installation and deployment remain unverified.
+
 ## 4.0.0 — layered anime studio, first milestone
 
 - Default browser-only studio uses a new trusted static asset manifest and independent layer composer. Core Anime starter includes 50 authored layer records, 12 hair choices, four eye shapes, six mouth expressions, four matched outfits and three shared body width variants. Front and cropped portrait render from the same recipe. Existing data remains intact; unsupported legacy controls are not shown in layered editor.
