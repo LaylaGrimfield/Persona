@@ -1,0 +1,128 @@
+{
+  "method": "Repaired source shoulder cutouts, piecewise calibrated sleeve mapping, hidden neckline patches matched to skin, breastFit",
+  "variants": [
+    {
+      "slot": "upper",
+      "when": {
+        "frame": "average",
+        "cup": "b",
+        "topStyle": "blouse-skirt",
+        "topColor": "teal"
+      },
+      "file": "upper-blouse-teal.webp",
+      "sha": "3f9f1b4fe53dd81564d84d0beb84c5f1a06d5a74",
+      "x": 179,
+      "y": 255,
+      "width": 409,
+      "height": 490,
+      "breastFit": {
+        "center": 0.32653061224489793,
+        "spread": 0.1469387755102041,
+        "extent": 0.3545232273838631,
+        "vertical": 0.0326530612244898,
+        "amounts": {
+          "a": -0.3,
+          "b": -0.18,
+          "c": -0.06,
+          "d": 0.12
+        }
+      }
+    },
+    {
+      "slot": "upper",
+      "when": {
+        "frame": "average",
+        "cup": "b",
+        "topStyle": "blouse-skirt",
+        "topColor": "navy"
+      },
+      "file": "upper-blouse-navy.webp",
+      "sha": "009414cfd9da7ed7dc7fb4f183f568440cb7c24a",
+      "x": 179,
+      "y": 255,
+      "width": 409,
+      "height": 490,
+      "breastFit": {
+        "center": 0.32653061224489793,
+        "spread": 0.1469387755102041,
+        "extent": 0.3545232273838631,
+        "vertical": 0.0326530612244898,
+        "amounts": {
+          "a": -0.3,
+          "b": -0.18,
+          "c": -0.06,
+          "d": 0.12
+        }
+      }
+    },
+    {
+      "slot": "upper",
+      "when": {
+        "frame": "average",
+        "cup": "b",
+        "topStyle": "blouse-skirt",
+        "topColor": "rose"
+      },
+      "file": "upper-blouse-rose.webp",
+      "sha": "ec4ddc83d130f3e81484d275299e13d182234708",
+      "x": 179,
+      "y": 255,
+      "width": 409,
+      "height": 490,
+      "breastFit": {
+        "center": 0.32653061224489793,
+        "spread": 0.1469387755102041,
+        "extent": 0.3545232273838631,
+        "vertical": 0.0326530612244898,
+        "amounts": {
+          "a": -0.3,
+          "b": -0.18,
+          "c": -0.06,
+          "d": 0.12
+        }
+      }
+    },
+    {
+      "slot": "base",
+      "when": {
+        "frame": "average",
+        "skinTone": "warm-tan"
+      },
+      "file": "base-neck-legs-warm-tan.webp",
+      "sha": "1c100d2f30825e5cb102bed83249e4d8063fefd3",
+      "x": 177,
+      "y": 40,
+      "width": 414,
+      "height": 1415,
+      "replace": true
+    },
+    {
+      "slot": "base",
+      "when": {
+        "frame": "average",
+        "skinTone": "original"
+      },
+      "file": "base-neck-legs-original.webp",
+      "sha": "a2cc6c384db6bdbb4e515b23238db522d36022cf",
+      "x": 177,
+      "y": 40,
+      "width": 414,
+      "height": 1415,
+      "replace": true
+    },
+    {
+      "slot": "base",
+      "when": {
+        "frame": "average",
+        "skinTone": "deep"
+      },
+      "file": "base-neck-legs-deep.webp",
+      "sha": "57dd466d0e7aef6526dacc647a5999e7344643f8",
+      "x": 177,
+      "y": 40,
+      "width": 414,
+      "height": 1415,
+      "replace": true
+    }
+  ]
+}

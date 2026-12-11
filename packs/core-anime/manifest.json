@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "persona-modular-pack",
   "id": "core-anime",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "title": "Core Anime (artwork in progress)",
   "license": "Original artwork; see artwork/PROVENANCE.md.",
   "draft": true,
@@ -197,6 +197,10 @@
         {
           "id": "formal",
           "label": "Formal"
+        },
+        {
+          "id": "blouse-skirt",
+          "label": "Blouse"
         }
       ]
     },
@@ -420,7 +424,7 @@
       },
       "views": {
         "front": {
-          "src": "packs/core-anime/assets/crossfit/base-with-legs-warm-tan.webp",
+          "src": "packs/core-anime/assets/crossfit/base-neck-legs-warm-tan.webp",
           "x": 177,
           "y": 40,
           "width": 414,
@@ -672,7 +676,7 @@
       },
       "views": {
         "front": {
-          "src": "packs/core-anime/assets/crossfit/base-with-legs-original.webp",
+          "src": "packs/core-anime/assets/crossfit/base-neck-legs-original.webp",
           "x": 177,
           "y": 40,
           "width": 414,
@@ -689,7 +693,7 @@
       },
       "views": {
         "front": {
-          "src": "packs/core-anime/assets/crossfit/base-with-legs-deep.webp",
+          "src": "packs/core-anime/assets/crossfit/base-neck-legs-deep.webp",
           "x": 177,
           "y": 40,
           "width": 414,
@@ -1088,6 +1092,99 @@
           "y": 1373,
           "width": 234,
           "height": 122
+        }
+      }
+    },
+    {
+      "id": "average-upper-blouse-teal",
+      "slot": "upper",
+      "when": {
+        "frame": "average",
+        "cup": "b",
+        "topStyle": "blouse-skirt",
+        "topColor": "teal"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/crossfit/upper-blouse-teal.webp",
+          "x": 179,
+          "y": 255,
+          "width": 409,
+          "height": 490,
+          "breastFit": {
+            "center": 0.32653061224489793,
+            "spread": 0.1469387755102041,
+            "extent": 0.3545232273838631,
+            "vertical": 0.0326530612244898,
+            "amounts": {
+              "a": -0.3,
+              "b": -0.18,
+              "c": -0.06,
+              "d": 0.12
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "average-upper-blouse-navy",
+      "slot": "upper",
+      "when": {
+        "frame": "average",
+        "cup": "b",
+        "topStyle": "blouse-skirt",
+        "topColor": "navy"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/crossfit/upper-blouse-navy.webp",
+          "x": 179,
+          "y": 255,
+          "width": 409,
+          "height": 490,
+          "breastFit": {
+            "center": 0.32653061224489793,
+            "spread": 0.1469387755102041,
+            "extent": 0.3545232273838631,
+            "vertical": 0.0326530612244898,
+            "amounts": {
+              "a": -0.3,
+              "b": -0.18,
+              "c": -0.06,
+              "d": 0.12
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "average-upper-blouse-rose",
+      "slot": "upper",
+      "when": {
+        "frame": "average",
+        "cup": "b",
+        "topStyle": "blouse-skirt",
+        "topColor": "rose"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/crossfit/upper-blouse-rose.webp",
+          "x": 179,
+          "y": 255,
+          "width": 409,
+          "height": 490,
+          "breastFit": {
+            "center": 0.32653061224489793,
+            "spread": 0.1469387755102041,
+            "extent": 0.3545232273838631,
+            "vertical": 0.0326530612244898,
+            "amounts": {
+              "a": -0.3,
+              "b": -0.18,
+              "c": -0.06,
+              "d": 0.12
+            }
+          }
         }
       }
     }

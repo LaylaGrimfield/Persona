@@ -1,5 +1,10 @@
 # Persona development ledger
 
+## 5.3.4 — Registered cross-fit blouse
+
+- Reconstructed the source hair-cutout shoulder fabric, independently fitted long sleeves to average-frame arm anchors using monotonic piecewise mapping, added a skin-matched neckline patch behind the garment, and retained actual blouse texture and native garment seams. All three top colours and calibrated breastFit values included. Visually inspected four combinations. Existing T-shirt composites in all three skin tones had zero visible changed pixels above the 12-unit threshold and no new silhouette pixels. Three additional upper registrations and three base replacements. 39/130 canonical registrations, 91 outstanding; 10,368 average-frame design combinations before independent breast sizes. No claim that all legacy-frame, facial or hair geometry fits are solved.
+
+
 ## 5.3.3 — Average-frame cross-wardrobe migration
 
 - Registered the existing Atelier long wavy hairstyle to the average rig in four actual colours, with separate foreground/back hair. Registered skirt and dress shoes in all published colours, using a common transform for original lower legs and dress shoes and recolouring the legs to the current skin. Three updated skin bases include lower-leg coverage; tested that the original pants-and-boots composite has no visible delta >12 RGB/alpha units or new silhouette pixels. Inspected five actual mixed composites. 13 new coverage entries; 3 base replacements. Universal report 36/130 (94 remaining); 5,184 registered average-frame combinations without breast variants. Existing source images retained. Blouse prototype still has source hair/neckline cutouts and sleeve geometry mismatch; not published. Distinct unsupported hair combinations, legacy frame and facial cross-fits remain debt; #9 stays open.

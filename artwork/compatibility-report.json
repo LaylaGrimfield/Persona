@@ -76,7 +76,7 @@
     "front"
   ],
   "expected": 130,
-  "registered": 36,
+  "registered": 39,
   "missing": [
     {
       "species": "human",
@@ -848,39 +848,6 @@
         "hairColor": "golden-brown",
         "hairLength": "short",
         "hairStyle": "wavy"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "upper",
-      "when": {
-        "cup": "b",
-        "frame": "average",
-        "topColor": "navy",
-        "topStyle": "blouse-skirt"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "upper",
-      "when": {
-        "cup": "b",
-        "frame": "average",
-        "topColor": "rose",
-        "topStyle": "blouse-skirt"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "upper",
-      "when": {
-        "cup": "b",
-        "frame": "average",
-        "topColor": "teal",
-        "topStyle": "blouse-skirt"
       }
     },
     {

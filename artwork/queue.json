@@ -10,9 +10,9 @@
     },
     {
       "pack": "core-anime",
-      "expected": 342,
-      "available": 36,
-      "missing": 306
+      "expected": 378,
+      "available": 39,
+      "missing": 339
     }
   ],
   "missing": [
@@ -1511,6 +1511,39 @@
       "slot": "upper",
       "when": {
         "frame": "slim",
+        "cup": "a",
+        "topStyle": "blouse-skirt",
+        "topColor": "teal"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "upper",
+      "when": {
+        "frame": "slim",
+        "cup": "a",
+        "topStyle": "blouse-skirt",
+        "topColor": "navy"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "upper",
+      "when": {
+        "frame": "slim",
+        "cup": "a",
+        "topStyle": "blouse-skirt",
+        "topColor": "rose"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "upper",
+      "when": {
+        "frame": "slim",
         "cup": "b",
         "topStyle": "casual",
         "topColor": "teal"
@@ -1577,6 +1610,39 @@
       "slot": "upper",
       "when": {
         "frame": "slim",
+        "cup": "b",
+        "topStyle": "blouse-skirt",
+        "topColor": "teal"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "upper",
+      "when": {
+        "frame": "slim",
+        "cup": "b",
+        "topStyle": "blouse-skirt",
+        "topColor": "navy"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "upper",
+      "when": {
+        "frame": "slim",
+        "cup": "b",
+        "topStyle": "blouse-skirt",
+        "topColor": "rose"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "upper",
+      "when": {
+        "frame": "slim",
         "cup": "c",
         "topStyle": "casual",
         "topColor": "teal"
@@ -1643,6 +1709,39 @@
       "slot": "upper",
       "when": {
         "frame": "slim",
+        "cup": "c",
+        "topStyle": "blouse-skirt",
+        "topColor": "teal"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "upper",
+      "when": {
+        "frame": "slim",
+        "cup": "c",
+        "topStyle": "blouse-skirt",
+        "topColor": "navy"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "upper",
+      "when": {
+        "frame": "slim",
+        "cup": "c",
+        "topStyle": "blouse-skirt",
+        "topColor": "rose"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "upper",
+      "when": {
+        "frame": "slim",
         "cup": "d",
         "topStyle": "casual",
         "topColor": "teal"
@@ -1700,6 +1799,39 @@
         "frame": "slim",
         "cup": "d",
         "topStyle": "formal",
+        "topColor": "rose"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "upper",
+      "when": {
+        "frame": "slim",
+        "cup": "d",
+        "topStyle": "blouse-skirt",
+        "topColor": "teal"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "upper",
+      "when": {
+        "frame": "slim",
+        "cup": "d",
+        "topStyle": "blouse-skirt",
+        "topColor": "navy"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "upper",
+      "when": {
+        "frame": "slim",
+        "cup": "d",
+        "topStyle": "blouse-skirt",
         "topColor": "rose"
       }
     },
@@ -1775,6 +1907,39 @@
       "slot": "upper",
       "when": {
         "frame": "average",
+        "cup": "a",
+        "topStyle": "blouse-skirt",
+        "topColor": "teal"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "upper",
+      "when": {
+        "frame": "average",
+        "cup": "a",
+        "topStyle": "blouse-skirt",
+        "topColor": "navy"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "upper",
+      "when": {
+        "frame": "average",
+        "cup": "a",
+        "topStyle": "blouse-skirt",
+        "topColor": "rose"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "upper",
+      "when": {
+        "frame": "average",
         "cup": "b",
         "topStyle": "formal",
         "topColor": "teal"
@@ -1874,6 +2039,39 @@
       "slot": "upper",
       "when": {
         "frame": "average",
+        "cup": "c",
+        "topStyle": "blouse-skirt",
+        "topColor": "teal"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "upper",
+      "when": {
+        "frame": "average",
+        "cup": "c",
+        "topStyle": "blouse-skirt",
+        "topColor": "navy"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "upper",
+      "when": {
+        "frame": "average",
+        "cup": "c",
+        "topStyle": "blouse-skirt",
+        "topColor": "rose"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "upper",
+      "when": {
+        "frame": "average",
         "cup": "d",
         "topStyle": "casual",
         "topColor": "teal"
@@ -1931,6 +2129,39 @@
         "frame": "average",
         "cup": "d",
         "topStyle": "formal",
+        "topColor": "rose"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "upper",
+      "when": {
+        "frame": "average",
+        "cup": "d",
+        "topStyle": "blouse-skirt",
+        "topColor": "teal"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "upper",
+      "when": {
+        "frame": "average",
+        "cup": "d",
+        "topStyle": "blouse-skirt",
+        "topColor": "navy"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "upper",
+      "when": {
+        "frame": "average",
+        "cup": "d",
+        "topStyle": "blouse-skirt",
         "topColor": "rose"
       }
     },
@@ -2006,6 +2237,39 @@
       "slot": "upper",
       "when": {
         "frame": "full-figure",
+        "cup": "a",
+        "topStyle": "blouse-skirt",
+        "topColor": "teal"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "upper",
+      "when": {
+        "frame": "full-figure",
+        "cup": "a",
+        "topStyle": "blouse-skirt",
+        "topColor": "navy"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "upper",
+      "when": {
+        "frame": "full-figure",
+        "cup": "a",
+        "topStyle": "blouse-skirt",
+        "topColor": "rose"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "upper",
+      "when": {
+        "frame": "full-figure",
         "cup": "b",
         "topStyle": "casual",
         "topColor": "teal"
@@ -2072,6 +2336,39 @@
       "slot": "upper",
       "when": {
         "frame": "full-figure",
+        "cup": "b",
+        "topStyle": "blouse-skirt",
+        "topColor": "teal"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "upper",
+      "when": {
+        "frame": "full-figure",
+        "cup": "b",
+        "topStyle": "blouse-skirt",
+        "topColor": "navy"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "upper",
+      "when": {
+        "frame": "full-figure",
+        "cup": "b",
+        "topStyle": "blouse-skirt",
+        "topColor": "rose"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "upper",
+      "when": {
+        "frame": "full-figure",
         "cup": "c",
         "topStyle": "casual",
         "topColor": "teal"
@@ -2138,6 +2435,39 @@
       "slot": "upper",
       "when": {
         "frame": "full-figure",
+        "cup": "c",
+        "topStyle": "blouse-skirt",
+        "topColor": "teal"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "upper",
+      "when": {
+        "frame": "full-figure",
+        "cup": "c",
+        "topStyle": "blouse-skirt",
+        "topColor": "navy"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "upper",
+      "when": {
+        "frame": "full-figure",
+        "cup": "c",
+        "topStyle": "blouse-skirt",
+        "topColor": "rose"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "upper",
+      "when": {
+        "frame": "full-figure",
         "cup": "d",
         "topStyle": "casual",
         "topColor": "teal"
@@ -2195,6 +2525,39 @@
         "frame": "full-figure",
         "cup": "d",
         "topStyle": "formal",
+        "topColor": "rose"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "upper",
+      "when": {
+        "frame": "full-figure",
+        "cup": "d",
+        "topStyle": "blouse-skirt",
+        "topColor": "teal"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "upper",
+      "when": {
+        "frame": "full-figure",
+        "cup": "d",
+        "topStyle": "blouse-skirt",
+        "topColor": "navy"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "upper",
+      "when": {
+        "frame": "full-figure",
+        "cup": "d",
+        "topStyle": "blouse-skirt",
         "topColor": "rose"
       }
     },

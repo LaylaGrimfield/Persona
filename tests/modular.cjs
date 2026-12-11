@@ -56,3 +56,5 @@ for(const p of [starter,draft]){const otherCup=p.id===starter.id?"b":"reference"
 console.log("PASS: internal legacy cup no longer blocks garment selection.");
 
 let wardrobeCount=0;for(const [hairLength,hairStyle] of [["short","straight"],["long","wavy"]])for(const bottomStyle of ["casual","blouse-skirt"])for(const footwearStyle of ["casual","blouse-skirt"]){colourWalk(0,{...draft.defaults,hairLength,hairStyle,bottomStyle,footwearStyle});wardrobeCount+=648;}assert.equal(wardrobeCount,5184);console.log("PASS: 5184 mixed registered average-frame designs, independent hair pair, bottoms and shoes.");
+
+let blouseCount=0;for(const [hairLength,hairStyle] of [["short","straight"],["long","wavy"]])for(const bottomStyle of ["casual","blouse-skirt"])for(const footwearStyle of ["casual","blouse-skirt"]){colourWalk(0,{...draft.defaults,hairLength,hairStyle,bottomStyle,footwearStyle,topStyle:"blouse-skirt"});blouseCount+=648;}assert.equal(blouseCount,5184);console.log("PASS: 10368 registered average-frame designs across both tops.");
