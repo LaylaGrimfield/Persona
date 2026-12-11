@@ -1,5 +1,9 @@
 # Persona development ledger
 
+## Core Anime source production — 2026-12-11
+
+- Published all 11 generated PNG sources in artwork/staging/core-anime/2026-12-11-batch-01/; no private artwork gallery. Original RGBA decode passed locally, but registration and visual composition remain pending. Production count remains 0/249 until accepted artwork is verified. Updated artwork contract and provenance to require GitHub binary commits for all future scheduled production.
+
 ## 5.0.1 — deployment compatibility and accessible fields
 
 - Pinned Pages workflow to Ubuntu 24.04 after Ubuntu 26.04 prevented Playwright 1.51.1 from installing. Run #177 confirmed Chromium installation and initial raster preview, but timed out locating the hair selector.
