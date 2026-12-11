@@ -21,7 +21,14 @@ jobs:
       - run: node tests/modular.cjs && node scripts/audit.cjs && node scripts/compatibility.cjs
       - run: python3 -m pip install Pillow==11.3.0 && python3 tests/raster.py
       - run: npm install --ignore-scripts --no-audit --no-fund --package-lock=false
-      - run: npx playwright install --with-deps chromium
+      - name: Install Chromium and its Ubuntu dependencies
+        run: |
+          # The hosted runner's unrelated Microsoft APT feed can return 403.
+          # Disable only dedicated Microsoft feed files in this ephemeral runner.
+          for f in /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources; do
+            if [ -f "$f" ]; then sudo mv "$f" "$f.disabled"; fi
+          done
+          npx playwright install --with-deps chromium
       - run: node tests/browser.mjs
       - uses: actions/configure-pages@v5
       - name: Package only public application code
