@@ -78,7 +78,7 @@ function audit(p,max=100000){
  }
  return {pack:p.id,expected:total,available:total-missing.length,missing};
 }
-const BREAST_SIZES=[{id:"original",label:"Original artwork"},{id:"a",label:"A – Small"},{id:"b",label:"B – Medium"},{id:"c",label:"C – Full"},{id:"d",label:"D – Large"}];
+const BREAST_SIZES=[{id:"original",label:"Original artwork"},...["aa","a","b","c","d","e","f","g","h","i","j","k"].map(id=>({id,label:id.toUpperCase()}))];
 // Size changes select an authored chest insert, never resample pixels.
 function chestOptions(packs,part,view="front",saved="original"){
  const options=new Map(BREAST_SIZES.map(o=>[o.id,o.label]));

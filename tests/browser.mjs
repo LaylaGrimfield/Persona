@@ -19,7 +19,7 @@ try{
  async function verifySizes(){
   await breast.selectOption("original");await page.waitForFunction(()=>document.querySelector("#layer-png")?.disabled===false);
   const original=await page.locator("#layer-full canvas").evaluate(c=>c.toDataURL());
-  for(const size of ["a","b","c","d"]){
+  for(const size of ["aa","a","b","c","e","f","g","h","i","j","k","d"]){
    const pending=(await breast.locator('option[value='+size+']').textContent()).includes("fit pending");
    await breast.selectOption(size);await page.waitForFunction(()=>document.querySelector("#layer-png")?.disabled===false);
    const preview=await page.locator("#layer-full canvas").evaluate(c=>c.toDataURL());

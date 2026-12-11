@@ -1,5 +1,9 @@
 # Persona development ledger
 
+## 5.3.8 — Mandatory AA–K wardrobe size matrix
+
+- Owner requires all twelve EU-style cup labels AA,A,B,C,D,E,F,G,H,I,J,K for every outfit and all applicable registrations. Selector and regression checks expanded, original remains archival, custom IDs remain supported. Artwork production contract requires distinct authored inserts and unchanged fixed arm geometry; unproduced variants remain pending, not fabricated. Issue #10 tracks migration; no claim of completed artwork or deployed tests.
+
 ## 5.3.7 — Native chest layer migration infrastructure
 
 - Removed the runtime upper-garment warp and its manifest calibration fields; native-size chest insert selection and fixed upper artwork are supported, including custom saved size IDs. Pending sizes are clearly labeled and display the unchanged original until authored replacements exist. Added schema checks, synthetic layer-plan regression tests, raster split checks and browser pending behavior tests. Existing production images are not yet split; no additional authored size assets or deployment acceptance claimed. Full art migration must track all upper variants and pass visual checks. Updated artwork worker contract; do not resume fitting modifiers.
