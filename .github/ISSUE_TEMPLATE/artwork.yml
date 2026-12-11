@@ -1,43 +1,15 @@
-name: Artwork request
-description: Request a new reusable design or missing compatible variants.
-title: "[Artwork] "
+name: Persona feature request
+description: Request anything you want added or changed in Persona.
+title: ""
 body:
+  - type: textarea
+    id: request
+    attributes:
+      label: What would you like Persona to do or add?
+      description: Describe it in your own words. Include reference images or links if helpful. All compatible variants are included by default. Do not include private character data.
+      placeholder: I want a new gothic outfit with a high collar, lace details and three colour options.
+    validations:
+      required: true
   - type: markdown
     attributes:
-      value: "Public request only. Do not include private character profiles or relationships. New visual designs receive concept previews for approval before expansion."
-  - type: dropdown
-    id: category
-    attributes:
-      label: Asset category
-      options:
-        - Species
-        - Body frame or fit
-        - Outfit
-        - Hairstyle
-        - Eye shape
-        - Iris design
-        - Expression
-        - Accessory or tattoo
-        - Colour variant
-        - New asset category
-        - Other
-    validations:
-      required: true
-  - type: textarea
-    id: design
-    attributes:
-      label: Requested design
-      description: Describe the style, shape, colour, reference images and desired variations.
-    validations:
-      required: true
-  - type: textarea
-    id: compatibility
-    attributes:
-      label: Compatibility scope
-      description: By default, all applicable published species, frames, garment fits, poses and views. Explain exclusions if needed.
-      placeholder: All compatible body frames and fits
-  - type: textarea
-    id: references
-    attributes:
-      label: References and additional notes
-      description: Optional public reference links or images that you have permission to share.
+      value: "For new visual designs, review the concepts posted here and reply Approve all, Approve 1 and 2, or describe changes. Everything else is handled automatically."
