@@ -1,0 +1,362 @@
+{
+  "schemaVersion": 1,
+  "id": "atelier-approved-v1",
+  "status": "OWNER_APPROVED_MANDATORY",
+  "approvedOn": "2026-12-12",
+  "reference": {
+    "path": "artwork/templates/atelier/v1/APPROVED-MANDATORY-atelier-standard-v1.png",
+    "gitBlobSha": "825e2cd2d4b041200257d9d85470152764eedf4a",
+    "driveFileId": "1VoOe6RQsEWNtWzNZK9Xx8XvIK1aryQLh",
+    "role": "Approved visual design reference; not measured production rasters."
+  },
+  "rigId": "atelier-rig-01",
+  "canvas": {
+    "width": 489,
+    "height": 1521,
+    "portraitFront": [
+      93,
+      0,
+      300,
+      355
+    ]
+  },
+  "views": [
+    "front",
+    "side",
+    "back"
+  ],
+  "sideOrientation": "left-facing profile",
+  "cupSizes": [
+    "aa",
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "h",
+    "i",
+    "j",
+    "k"
+  ],
+  "calibration": "artwork/atelier-cup-calibration.json",
+  "requiredSlots": [
+    "rear-hair",
+    "base",
+    "lower",
+    "footwear",
+    "upper-fixed",
+    "chest-insert",
+    "eyes",
+    "iris",
+    "mouth",
+    "front-hair"
+  ],
+  "base": "Neutral adult fitting mannequin with opaque non-explicit coverage of intimate regions. No hair or garment geometry baked into base.",
+  "material": {
+    "encoding": "RGBA achromatic maps",
+    "alpha": "coverage",
+    "shade": "R=G=B",
+    "materialRegions": "independent named neutral maps",
+    "palette": "external JSON ramps",
+    "geometryModifiers": false
+  },
+  "requiredMatrix": {
+    "bodyChest": [
+      {
+        "view": "front",
+        "cup": "aa"
+      },
+      {
+        "view": "front",
+        "cup": "a"
+      },
+      {
+        "view": "front",
+        "cup": "b"
+      },
+      {
+        "view": "front",
+        "cup": "c"
+      },
+      {
+        "view": "front",
+        "cup": "d"
+      },
+      {
+        "view": "front",
+        "cup": "e"
+      },
+      {
+        "view": "front",
+        "cup": "f"
+      },
+      {
+        "view": "front",
+        "cup": "g"
+      },
+      {
+        "view": "front",
+        "cup": "h"
+      },
+      {
+        "view": "front",
+        "cup": "i"
+      },
+      {
+        "view": "front",
+        "cup": "j"
+      },
+      {
+        "view": "front",
+        "cup": "k"
+      },
+      {
+        "view": "side",
+        "cup": "aa"
+      },
+      {
+        "view": "side",
+        "cup": "a"
+      },
+      {
+        "view": "side",
+        "cup": "b"
+      },
+      {
+        "view": "side",
+        "cup": "c"
+      },
+      {
+        "view": "side",
+        "cup": "d"
+      },
+      {
+        "view": "side",
+        "cup": "e"
+      },
+      {
+        "view": "side",
+        "cup": "f"
+      },
+      {
+        "view": "side",
+        "cup": "g"
+      },
+      {
+        "view": "side",
+        "cup": "h"
+      },
+      {
+        "view": "side",
+        "cup": "i"
+      },
+      {
+        "view": "side",
+        "cup": "j"
+      },
+      {
+        "view": "side",
+        "cup": "k"
+      },
+      {
+        "view": "back",
+        "cup": "aa"
+      },
+      {
+        "view": "back",
+        "cup": "a"
+      },
+      {
+        "view": "back",
+        "cup": "b"
+      },
+      {
+        "view": "back",
+        "cup": "c"
+      },
+      {
+        "view": "back",
+        "cup": "d"
+      },
+      {
+        "view": "back",
+        "cup": "e"
+      },
+      {
+        "view": "back",
+        "cup": "f"
+      },
+      {
+        "view": "back",
+        "cup": "g"
+      },
+      {
+        "view": "back",
+        "cup": "h"
+      },
+      {
+        "view": "back",
+        "cup": "i"
+      },
+      {
+        "view": "back",
+        "cup": "j"
+      },
+      {
+        "view": "back",
+        "cup": "k"
+      }
+    ],
+    "upperChest": [
+      {
+        "view": "front",
+        "cup": "aa"
+      },
+      {
+        "view": "front",
+        "cup": "a"
+      },
+      {
+        "view": "front",
+        "cup": "b"
+      },
+      {
+        "view": "front",
+        "cup": "c"
+      },
+      {
+        "view": "front",
+        "cup": "d"
+      },
+      {
+        "view": "front",
+        "cup": "e"
+      },
+      {
+        "view": "front",
+        "cup": "f"
+      },
+      {
+        "view": "front",
+        "cup": "g"
+      },
+      {
+        "view": "front",
+        "cup": "h"
+      },
+      {
+        "view": "front",
+        "cup": "i"
+      },
+      {
+        "view": "front",
+        "cup": "j"
+      },
+      {
+        "view": "front",
+        "cup": "k"
+      },
+      {
+        "view": "side",
+        "cup": "aa"
+      },
+      {
+        "view": "side",
+        "cup": "a"
+      },
+      {
+        "view": "side",
+        "cup": "b"
+      },
+      {
+        "view": "side",
+        "cup": "c"
+      },
+      {
+        "view": "side",
+        "cup": "d"
+      },
+      {
+        "view": "side",
+        "cup": "e"
+      },
+      {
+        "view": "side",
+        "cup": "f"
+      },
+      {
+        "view": "side",
+        "cup": "g"
+      },
+      {
+        "view": "side",
+        "cup": "h"
+      },
+      {
+        "view": "side",
+        "cup": "i"
+      },
+      {
+        "view": "side",
+        "cup": "j"
+      },
+      {
+        "view": "side",
+        "cup": "k"
+      },
+      {
+        "view": "back",
+        "cup": "aa"
+      },
+      {
+        "view": "back",
+        "cup": "a"
+      },
+      {
+        "view": "back",
+        "cup": "b"
+      },
+      {
+        "view": "back",
+        "cup": "c"
+      },
+      {
+        "view": "back",
+        "cup": "d"
+      },
+      {
+        "view": "back",
+        "cup": "e"
+      },
+      {
+        "view": "back",
+        "cup": "f"
+      },
+      {
+        "view": "back",
+        "cup": "g"
+      },
+      {
+        "view": "back",
+        "cup": "h"
+      },
+      {
+        "view": "back",
+        "cup": "i"
+      },
+      {
+        "view": "back",
+        "cup": "j"
+      },
+      {
+        "view": "back",
+        "cup": "k"
+      }
+    ],
+    "note": "All three views per design; 36 cells per chest-dependent design. Back may share truly invariant geometry with documented equivalence. Original is archival."
+  },
+  "registrationFile": "artwork/templates/atelier/v1/registrations.json",
+  "legacyExceptions": "artwork/templates/atelier/v1/legacy-assets.json"
+}

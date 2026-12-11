@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "6be19052a715b3a804f15f6373522cd11c439e06",
+  "assets": {
+    "packs/atelier-starter/assets/base-deep.webp": "28c044a8a81ee2a35bd8fcf3d053fa1337aa5042",
+    "packs/atelier-starter/assets/base-original.webp": "032ed232143f463c1296ef42960c7d36fabff7e3",
+    "packs/atelier-starter/assets/base-warm-tan.webp": "eb81f33299e4f32af0ced1ec5c9cae8db8ca08a6",
+    "packs/atelier-starter/assets/eyes-blue.webp": "5d86071eef03f03063eaf5b38f8dc0739eb24d06",
+    "packs/atelier-starter/assets/eyes-brown.webp": "36103e9a747d6a1249955f07e513b931130c062d",
+    "packs/atelier-starter/assets/eyes-green.webp": "5cdca7be4dec1e0c987002c186dd92f6623e5f5c",
+    "packs/atelier-starter/assets/footwear-black.webp": "31800aa5a7684a034800af480712c38359c91083",
+    "packs/atelier-starter/assets/footwear-brown.webp": "b133d23e73770398f04a00e432c4ad957cb1d9d8",
+    "packs/atelier-starter/assets/hair-auburn.webp": "0806929463ae656c2fe25e5344e4347e0de712a3",
+    "packs/atelier-starter/assets/hair-black.webp": "cb48562d94fd6ba86998cd92d76454cd1625d126",
+    "packs/atelier-starter/assets/hair-brunette.webp": "1bf3eb78a670da767093627a3ebbb86d3c5a9cfc",
+    "packs/atelier-starter/assets/hair-golden-brown.webp": "b487daf2a98d888ff5264c8f5c79f5c28c03b348",
+    "packs/atelier-starter/assets/lower-charcoal.webp": "db840bc16a3e0213f55be9bafb7152854532127c",
+    "packs/atelier-starter/assets/lower-ivory.webp": "a732d2d16288d684f0d4510ee879bf7e0a8c565d",
+    "packs/atelier-starter/assets/lower-sage.webp": "00c8a768c1a09471f4b7d4d59a3225d539636aef",
+    "packs/atelier-starter/assets/upper-navy.webp": "0bdc26300483f9a7da3ba2f65630a233b412455a",
+    "packs/atelier-starter/assets/upper-rose.webp": "6ab78eb8998853d3d1ea6d85255d17e1676e7d87",
+    "packs/atelier-starter/assets/upper-teal.webp": "15b2e801c51aa8ce80861a136fb6473e95f235f8"
+  }
+}

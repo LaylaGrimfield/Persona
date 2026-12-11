@@ -1,5 +1,9 @@
 # Persona development ledger
 
+## Atelier — approved mandatory standard v1
+
+- Exact owner-approved visual sheet pinned in artwork/templates/atelier/v1 and Drive; machine contract, registrations and immutable legacy exceptions added. All future assets require front/side/back, AA–K matrix, independent hair and achromatic masks. CI checks new raster files. Existing artwork remains legacy; no claimed complete three-view production.
+
 ## Atelier — EU cup calibration
 
 - Owner rejected the concept sheet's compressed AA–K range. Added explicit 2 cm circumference-difference targets with a provisional fixed 75 cm underbust, original uncalibrated, and same-scale fully clothed front/side fitting evidence requirements. I–K extend the European progression. No new size artwork or measurement verification claimed.

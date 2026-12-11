@@ -1,5 +1,8 @@
 # Persona artwork contract: Atelier first
 
+**OWNER-APPROVED MANDATORY DESIGN STANDARD:** [Atelier v1](templates/atelier/v1/README.md), [exact visual sheet](templates/atelier/v1/APPROVED-MANDATORY-atelier-standard-v1.png), [machine contract](templates/atelier/v1/standard.json). This supersedes older visual references. Every new design must supply front, side and back; chest-dependent designs require all 36 AA–K/view cells. The neutral non-explicit fitting base has opaque coverage of intimate regions and no hair baked in. Hair is independently authored front/rear/occlusion geometry for arbitrary hairstyles, separate from base and all wardrobe/cup choices. All production colours are palette-driven alpha/shading/material masks. The sheet is approved visually, not measured production artwork. Missing views and base previews are pending, never fabricated.
+
+
 Owner decision: Atelier is the only active preset. Freeze all new bodies, species, outfits, hairstyles, eye shapes and accessories until the owner explicitly authorizes expansion after foundation acceptance. Core Anime and earlier concepts are archived, not production targets. Use atelier-rig-01, original native 489 × 1521 front canvas and portrait [93,0,300,355]. Do not use the retired 768 × 1536 templates. Preserve the existing Atelier look, pose, proportions, colours and exact placement.
 
 ## Required layer architecture

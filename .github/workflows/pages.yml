@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: '22'
       - run: node tests/modular.cjs && node scripts/audit.cjs && node scripts/compatibility.cjs
-      - run: python3 -m pip install Pillow==11.3.0 && python3 tests/raster.py
+      - run: python3 -m pip install Pillow==11.3.0 && python3 tests/raster.py && python3 scripts/validate-atelier.py
       - run: npm install --ignore-scripts --no-audit --no-fund --package-lock=false
       - name: Install Chromium and its Ubuntu dependencies
         run: |
