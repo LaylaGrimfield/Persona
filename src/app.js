@@ -15,6 +15,7 @@ function field(parent,label,obj,key,config={},changed=()=>{persist();updatePrevi
  if(config.options){input=e("select");for(const v of config.options){const val=typeof v==="string"?v:v.value,txt=typeof v==="string"?v:v.label;const opt=e("option",txt);opt.value=val;input.append(opt);}}
  else if(config.type==="textarea")input=e("textarea");
  else{input=e("input");input.type=config.type||"text";if(config.min!==undefined)input.min=config.min;if(config.max!==undefined)input.max=config.max;if(config.step!==undefined)input.step=config.step;}
+ input.setAttribute("aria-label",label);input.dataset.field=key;
  input.value=obj[key]??"";if(config.type==="range"){title.append(out);out.textContent=input.value;}
  if(config.type==="text"||!config.type)input.maxLength=200; 
  input.addEventListener("input",()=>{const numeric=["range","number"].includes(config.type);if(numeric&&!Number.isFinite(input.valueAsNumber))return;let v=numeric?input.valueAsNumber:input.value;if(numeric){if(config.min!==undefined)v=Math.max(config.min,v);if(config.max!==undefined)v=Math.min(config.max,v);}obj[key]=v;out.textContent=v;changed();});
