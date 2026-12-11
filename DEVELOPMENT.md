@@ -1,5 +1,11 @@
 # Persona development ledger
 
+## Universal interoperability migration (5.3.0)
+
+- Owner requires all logical parts to work on all bodies, species and fits. Split outfit into independent top, bottom and footwear selectors, migrate old saved outfit IDs, and preserve unrelated choices during ordinary edits. Missing cross-fit combinations are displayed as pending rather than changing the design or inventing raster files. Existing fully registered presets remain explicit recovery shortcuts.
+- Established a persistent Drive reference kit based on the registered Core Anime rig, with coordinate/slot guides and transparent canvas. Artwork migration remains open: re-register existing Atelier artwork, complete all cross-body variants, and enforce coverage before publishing new options. No physical asset compatibility claimed merely from UI changes.
+
+
 ## Core Anime first production assembly (#1)
 
 - Registered the eight approved default source PNGs into native 768 × 1536 positions; isolated alpha bounds, independently positioned head/neck and arms, resampled mismatched artwork to the approved reference pose, then alpha-composited all slots in manifest order. Visually inspected the actual 384 × 768 composite: hair and face align, garment seams overlap and full figure renders. No generated substitutes or reused geometry claimed as alternate shapes. Exact original source images remain in staging.

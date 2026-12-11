@@ -41,6 +41,8 @@ function character(raw={}){
  const d=raw.modular,valid=v=>typeof v==="string"&&/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$/.test(v);
  c.modular={packId:valid(d?.packId)?d.packId:"",view:["front","left","right","back"].includes(d?.view)?d.view:"front",choices:Object.create(null)};
  for(const [k,v] of Object.entries(d?.choices||{}).slice(0,50))if(valid(k)&&valid(v))c.modular.choices[k]=v;
+ const oldOutfit=c.modular.choices.outfit;
+ if(oldOutfit){for(const k of ["topStyle","bottomStyle","footwearStyle"])if(!Object.hasOwn(c.modular.choices,k))c.modular.choices[k]=oldOutfit;delete c.modular.choices.outfit;}
  return c;
 }
 function asset(raw={}){

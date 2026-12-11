@@ -41,8 +41,14 @@ function applyDesign(c,plan,species,key){
  if(changes.length&&!confirm("This option needs a compatible assembly. Also change:\n"+changes.map(([k,v])=>k+": "+v+" → "+(plan.choices[k]||"not applicable")).join("\n")))return false;
  c.species=species;d.packId=plan.pack.id;d.choices=plan.choices;d.view=plan.view;persist();render();return true;
 }
+function applyChoice(c,key,value){
+ const d=design(c);
+ if(key==="species")c.species=value;else d.choices=P.independentChoice(d.choices,key,value);
+ const result=currentDesign(c);if(result.pack)d.packId=result.pack.id;
+ persist();render();return true;
+}
 function publishedField(parent,label,value,options,changed){
- const obj={value};const opts=options.map(o=>({value:o.id,label:o.label}));
+ const obj={value};const opts=options.map(o=>({value:o.id,label:o.label+(o.ready===false?" (fit pending)":"")}));
  if(!opts.some(o=>o.value===value))opts.unshift({value,label:"Saved / unavailable: "+(value||"not applicable")});
  const input=field(parent,label,obj,"value",{options:opts},()=>{if(!changed(obj.value))input.value=value;});
  input.dataset.field=label;return input;
@@ -72,11 +78,11 @@ function renderEditor(){
   for(const attr of c.custom){const box=e("div",undefined,"asset-box");field(box,"Field name",attr,"key",{},()=>persist());field(box,"Value",attr,"value",{type:"textarea"},()=>persist());box.append(btn("Remove field",()=>{c.custom=c.custom.filter(x=>x!==attr);persist();renderEditor();},"danger"));parent.append(box);}
   parent.append(btn("+ Custom field",()=>{c.custom.push({key:"",value:""});persist();renderEditor();}));return;
  }
- const species=P.normalizeValue(c.species),dims=P.availableDimensions(species,d.choices,P.list(),d.view,d.packId);
- parent.append(e("p","Only published, renderable options are selectable. Request new artwork on GitHub.","muted small"));
- publishedField(parent,"Species",species,P.availableSpecies(),v=>applyDesign(c,P.bestComplete(v,d.choices),v,"species"));
- for(const dim of dims)publishedField(parent,dim.label,d.choices[dim.id]||"",dim.options,v=>applyDesign(c,dim.options.find(o=>o.id===v)?.plan,species,dim.id));
- parent.append(btn("Use compatible defaults",()=>{const plan=P.bestComplete(species);if(!plan){alert("No complete artwork is available for this species.");return;}applyDesign(c,plan,species,"");}));
+ const species=P.normalizeValue(c.species),dims=P.independentDimensions(species,d.choices,P.list(),d.view,d.packId);
+ parent.append(e("p","Choose each component independently. Fit pending means artwork needs registration for this combination; no unrelated selection will change.","muted small"));
+ publishedField(parent,"Species",species,P.availableSpecies(),v=>applyChoice(c,"species",v));
+ for(const dim of dims)publishedField(parent,dim.label,d.choices[dim.id]||"",dim.options,v=>applyChoice(c,dim.id,v));
+ for(const p of P.list().filter(p=>P.normalizeValue(p.species||"human")===species&&P.completeDesign(p)))parent.append(btn("Load "+p.title+" preset",()=>applyDesign(c,P.completeDesign(p,{},p.defaults),species,"")));
  parent.append(btn("Randomize available parts",()=>{const candidates=P.list().filter(p=>P.normalizeValue(p.species||"human")===species&&P.completeDesign(p));if(!candidates.length){alert("No complete artwork is available for this species.");return;}const p=candidates[Math.floor(Math.random()*candidates.length)],preferred=Object.fromEntries(p.dimensions.map(x=>[x.id,x.options[Math.floor(Math.random()*x.options.length)].id]));applyDesign(c,P.completeDesign(p,{},preferred),species,"");},"primary"));
  parent.append(btn("Request new artwork on GitHub",openArtworkRequests));
  if(c.attachments?.length)parent.append(e("p",c.attachments.length+" legacy reusable assets are retained in the library backup. Pack anchors and attachment rendering are not yet authored.","muted small"));
@@ -96,7 +102,7 @@ async function updatePreview(){
  const viewOptions=p?.views||[...new Set(P.list().flatMap(p=>p.views))];
  for(const view of viewOptions){const b=btn(view[0].toUpperCase()+view.slice(1),()=>{d.view=view;persist();updatePreview();},view===d.view?"active":"");views.append(b);}
  try{const counts=P.list().map(coverage);$("coverage").textContent="Shared artwork catalog · "+counts.reduce((n,a)=>n+a.available,0)+" / "+counts.reduce((n,a)=>n+a.expected,0)+" authored layer variants";}catch(err){$("coverage").textContent="Shared artwork catalog";}
- if(result.issues.length){status.textContent="Artwork pending: "+result.issues.length+" unresolved selection(s).";const box=e("div",undefined,"missing-list");box.append(e("h3","Missing artwork"));for(const issue of result.issues)box.append(e("p",issue));box.append(e("p","This saved design is not currently available. Choose a published option or request new artwork on GitHub.","muted small"));box.append(btn("Request new artwork",openArtworkRequests,"primary"));full.append(box);return;}
+ if(result.issues.length){status.textContent="Artwork pending: "+result.issues.length+" unresolved selection(s).";const box=e("div",undefined,"missing-list");box.append(e("h3","Missing artwork"));for(const issue of result.issues)box.append(e("p",issue));box.append(e("p","Your selections are preserved. Missing cross-fit artwork is a production gap, not an incompatible character choice. Load a complete preset only if you explicitly want to replace the entire appearance.","muted small"));box.append(btn("Request new artwork",openArtworkRequests,"primary"));full.append(box);return;}
  status.textContent="Composing "+result.parts.length+" authored raster layers…";
  try{
   const canvas=await P.compose(p,d.choices,d.view),closeup=d.view==="front"?await P.compose(p,d.choices,"front",true):null;

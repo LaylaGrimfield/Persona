@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "persona-modular-pack",
   "id": "core-anime",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "title": "Core Anime (artwork in progress)",
   "license": "Original artwork; see artwork/PROVENANCE.md.",
   "draft": true,
@@ -179,8 +179,36 @@
       ]
     },
     {
-      "id": "outfit",
-      "label": "Outfit",
+      "id": "topStyle",
+      "label": "Top style",
+      "options": [
+        {
+          "id": "casual",
+          "label": "Casual"
+        },
+        {
+          "id": "formal",
+          "label": "Formal"
+        }
+      ]
+    },
+    {
+      "id": "bottomStyle",
+      "label": "Bottom style",
+      "options": [
+        {
+          "id": "casual",
+          "label": "Casual"
+        },
+        {
+          "id": "formal",
+          "label": "Formal"
+        }
+      ]
+    },
+    {
+      "id": "footwearStyle",
+      "label": "Footwear style",
       "options": [
         {
           "id": "casual",
@@ -245,10 +273,12 @@
     "eyeColor": "blue",
     "eyeStyle": "soft",
     "expression": "neutral",
-    "outfit": "casual",
     "topColor": "teal",
     "bottomColor": "charcoal",
-    "shoeColor": "brown"
+    "shoeColor": "brown",
+    "topStyle": "casual",
+    "bottomStyle": "casual",
+    "footwearStyle": "casual"
   },
   "slots": [
     {
@@ -276,7 +306,7 @@
       "label": "Opaque trousers",
       "requires": [
         "frame",
-        "outfit",
+        "bottomStyle",
         "bottomColor"
       ],
       "required": true
@@ -286,7 +316,7 @@
       "label": "Footwear",
       "requires": [
         "frame",
-        "outfit",
+        "footwearStyle",
         "shoeColor"
       ],
       "required": true
@@ -297,7 +327,7 @@
       "requires": [
         "frame",
         "cup",
-        "outfit",
+        "topStyle",
         "topColor"
       ],
       "required": true
@@ -375,7 +405,7 @@
       "slot": "lower",
       "when": {
         "frame": "average",
-        "outfit": "casual",
+        "bottomStyle": "casual",
         "bottomColor": "charcoal"
       },
       "views": {
@@ -393,7 +423,7 @@
       "slot": "footwear",
       "when": {
         "frame": "average",
-        "outfit": "casual",
+        "footwearStyle": "casual",
         "shoeColor": "brown"
       },
       "views": {
@@ -412,7 +442,7 @@
       "when": {
         "frame": "average",
         "cup": "b",
-        "outfit": "casual",
+        "topStyle": "casual",
         "topColor": "teal"
       },
       "views": {

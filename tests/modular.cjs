@@ -35,3 +35,9 @@ assert.equal(P.bestComplete("dragon",{}, {},[starter,draft]),null);
 for(const d of published)for(const o of d.options)assert.equal(P.resolve(o.plan.pack,o.plan.choices).issues.length,0);
 const preferred=P.bestComplete("human",starter.defaults,{hairColor:"brunette"},[starter,draft]);assert.equal(preferred.choices.hairColor,"brunette");
 console.log("PASS: published-only compatible options, no unrenderable draft designs.");
+
+const split=M.character({modular:{packId:starter.id,choices:{outfit:"blouse-skirt",topStyle:"casual"}}});assert.equal(split.modular.choices.topStyle,"casual");assert.equal(split.modular.choices.bottomStyle,"blouse-skirt");assert.equal(split.modular.choices.footwearStyle,"blouse-skirt");assert.ok(!Object.hasOwn(split.modular.choices,"outfit"));
+for(const p of [starter,draft]){assert.ok(!p.dimensions.some(d=>d.id==="outfit"));for(const [slot,key] of [["upper","topStyle"],["lower","bottomStyle"],["footwear","footwearStyle"]])assert.ok(p.slots.find(s=>s.id===slot).requires.includes(key));}
+const independent=P.independentChoice(starter.defaults,"frame","average");assert.equal(independent.frame,"average");for(const [key,value] of Object.entries(starter.defaults))if(key!=="frame")assert.equal(independent[key],value);
+const independentOptions=P.independentDimensions("human",starter.defaults,[starter,draft]);assert.equal(independentOptions.find(d=>d.id==="frame").options.find(o=>o.id==="average").ready,false);assert.equal(independentOptions.find(d=>d.id==="topStyle").options.find(o=>o.id==="casual").ready,false);assert.ok(independentOptions.find(d=>d.id==="hairColor").options.find(o=>o.id==="brunette").ready);
+console.log("PASS: wardrobe slots independent; legacy outfit migration; no cascading selector changes.");

@@ -875,7 +875,7 @@
       "slot": "lower",
       "when": {
         "frame": "slim",
-        "outfit": "casual",
+        "bottomStyle": "casual",
         "bottomColor": "charcoal"
       }
     },
@@ -885,7 +885,7 @@
       "slot": "lower",
       "when": {
         "frame": "slim",
-        "outfit": "casual",
+        "bottomStyle": "casual",
         "bottomColor": "navy"
       }
     },
@@ -895,7 +895,7 @@
       "slot": "lower",
       "when": {
         "frame": "slim",
-        "outfit": "formal",
+        "bottomStyle": "formal",
         "bottomColor": "charcoal"
       }
     },
@@ -905,7 +905,7 @@
       "slot": "lower",
       "when": {
         "frame": "slim",
-        "outfit": "formal",
+        "bottomStyle": "formal",
         "bottomColor": "navy"
       }
     },
@@ -915,7 +915,7 @@
       "slot": "lower",
       "when": {
         "frame": "average",
-        "outfit": "casual",
+        "bottomStyle": "casual",
         "bottomColor": "navy"
       }
     },
@@ -925,7 +925,7 @@
       "slot": "lower",
       "when": {
         "frame": "average",
-        "outfit": "formal",
+        "bottomStyle": "formal",
         "bottomColor": "charcoal"
       }
     },
@@ -935,7 +935,7 @@
       "slot": "lower",
       "when": {
         "frame": "average",
-        "outfit": "formal",
+        "bottomStyle": "formal",
         "bottomColor": "navy"
       }
     },
@@ -945,7 +945,7 @@
       "slot": "lower",
       "when": {
         "frame": "full-figure",
-        "outfit": "casual",
+        "bottomStyle": "casual",
         "bottomColor": "charcoal"
       }
     },
@@ -955,7 +955,7 @@
       "slot": "lower",
       "when": {
         "frame": "full-figure",
-        "outfit": "casual",
+        "bottomStyle": "casual",
         "bottomColor": "navy"
       }
     },
@@ -965,7 +965,7 @@
       "slot": "lower",
       "when": {
         "frame": "full-figure",
-        "outfit": "formal",
+        "bottomStyle": "formal",
         "bottomColor": "charcoal"
       }
     },
@@ -975,7 +975,7 @@
       "slot": "lower",
       "when": {
         "frame": "full-figure",
-        "outfit": "formal",
+        "bottomStyle": "formal",
         "bottomColor": "navy"
       }
     },
@@ -985,7 +985,7 @@
       "slot": "footwear",
       "when": {
         "frame": "slim",
-        "outfit": "casual",
+        "footwearStyle": "casual",
         "shoeColor": "brown"
       }
     },
@@ -995,7 +995,7 @@
       "slot": "footwear",
       "when": {
         "frame": "slim",
-        "outfit": "casual",
+        "footwearStyle": "casual",
         "shoeColor": "black"
       }
     },
@@ -1005,7 +1005,7 @@
       "slot": "footwear",
       "when": {
         "frame": "slim",
-        "outfit": "formal",
+        "footwearStyle": "formal",
         "shoeColor": "brown"
       }
     },
@@ -1015,7 +1015,7 @@
       "slot": "footwear",
       "when": {
         "frame": "slim",
-        "outfit": "formal",
+        "footwearStyle": "formal",
         "shoeColor": "black"
       }
     },
@@ -1025,7 +1025,7 @@
       "slot": "footwear",
       "when": {
         "frame": "average",
-        "outfit": "casual",
+        "footwearStyle": "casual",
         "shoeColor": "black"
       }
     },
@@ -1035,7 +1035,7 @@
       "slot": "footwear",
       "when": {
         "frame": "average",
-        "outfit": "formal",
+        "footwearStyle": "formal",
         "shoeColor": "brown"
       }
     },
@@ -1045,7 +1045,7 @@
       "slot": "footwear",
       "when": {
         "frame": "average",
-        "outfit": "formal",
+        "footwearStyle": "formal",
         "shoeColor": "black"
       }
     },
@@ -1055,7 +1055,7 @@
       "slot": "footwear",
       "when": {
         "frame": "full-figure",
-        "outfit": "casual",
+        "footwearStyle": "casual",
         "shoeColor": "brown"
       }
     },
@@ -1065,7 +1065,7 @@
       "slot": "footwear",
       "when": {
         "frame": "full-figure",
-        "outfit": "casual",
+        "footwearStyle": "casual",
         "shoeColor": "black"
       }
     },
@@ -1075,7 +1075,7 @@
       "slot": "footwear",
       "when": {
         "frame": "full-figure",
-        "outfit": "formal",
+        "footwearStyle": "formal",
         "shoeColor": "brown"
       }
     },
@@ -1085,7 +1085,7 @@
       "slot": "footwear",
       "when": {
         "frame": "full-figure",
-        "outfit": "formal",
+        "footwearStyle": "formal",
         "shoeColor": "black"
       }
     },
@@ -1096,7 +1096,7 @@
       "when": {
         "frame": "slim",
         "cup": "a",
-        "outfit": "casual",
+        "topStyle": "casual",
         "topColor": "teal"
       }
     },
@@ -1107,7 +1107,7 @@
       "when": {
         "frame": "slim",
         "cup": "a",
-        "outfit": "casual",
+        "topStyle": "casual",
         "topColor": "navy"
       }
     },
@@ -1118,7 +1118,7 @@
       "when": {
         "frame": "slim",
         "cup": "a",
-        "outfit": "formal",
+        "topStyle": "formal",
         "topColor": "teal"
       }
     },
@@ -1129,7 +1129,7 @@
       "when": {
         "frame": "slim",
         "cup": "a",
-        "outfit": "formal",
+        "topStyle": "formal",
         "topColor": "navy"
       }
     },
@@ -1140,7 +1140,7 @@
       "when": {
         "frame": "slim",
         "cup": "b",
-        "outfit": "casual",
+        "topStyle": "casual",
         "topColor": "teal"
       }
     },
@@ -1151,7 +1151,7 @@
       "when": {
         "frame": "slim",
         "cup": "b",
-        "outfit": "casual",
+        "topStyle": "casual",
         "topColor": "navy"
       }
     },
@@ -1162,7 +1162,7 @@
       "when": {
         "frame": "slim",
         "cup": "b",
-        "outfit": "formal",
+        "topStyle": "formal",
         "topColor": "teal"
       }
     },
@@ -1173,7 +1173,7 @@
       "when": {
         "frame": "slim",
         "cup": "b",
-        "outfit": "formal",
+        "topStyle": "formal",
         "topColor": "navy"
       }
     },
@@ -1184,7 +1184,7 @@
       "when": {
         "frame": "slim",
         "cup": "c",
-        "outfit": "casual",
+        "topStyle": "casual",
         "topColor": "teal"
       }
     },
@@ -1195,7 +1195,7 @@
       "when": {
         "frame": "slim",
         "cup": "c",
-        "outfit": "casual",
+        "topStyle": "casual",
         "topColor": "navy"
       }
     },
@@ -1206,7 +1206,7 @@
       "when": {
         "frame": "slim",
         "cup": "c",
-        "outfit": "formal",
+        "topStyle": "formal",
         "topColor": "teal"
       }
     },
@@ -1217,7 +1217,7 @@
       "when": {
         "frame": "slim",
         "cup": "c",
-        "outfit": "formal",
+        "topStyle": "formal",
         "topColor": "navy"
       }
     },
@@ -1228,7 +1228,7 @@
       "when": {
         "frame": "slim",
         "cup": "d",
-        "outfit": "casual",
+        "topStyle": "casual",
         "topColor": "teal"
       }
     },
@@ -1239,7 +1239,7 @@
       "when": {
         "frame": "slim",
         "cup": "d",
-        "outfit": "casual",
+        "topStyle": "casual",
         "topColor": "navy"
       }
     },
@@ -1250,7 +1250,7 @@
       "when": {
         "frame": "slim",
         "cup": "d",
-        "outfit": "formal",
+        "topStyle": "formal",
         "topColor": "teal"
       }
     },
@@ -1261,7 +1261,7 @@
       "when": {
         "frame": "slim",
         "cup": "d",
-        "outfit": "formal",
+        "topStyle": "formal",
         "topColor": "navy"
       }
     },
@@ -1272,7 +1272,7 @@
       "when": {
         "frame": "average",
         "cup": "a",
-        "outfit": "casual",
+        "topStyle": "casual",
         "topColor": "teal"
       }
     },
@@ -1283,7 +1283,7 @@
       "when": {
         "frame": "average",
         "cup": "a",
-        "outfit": "casual",
+        "topStyle": "casual",
         "topColor": "navy"
       }
     },
@@ -1294,7 +1294,7 @@
       "when": {
         "frame": "average",
         "cup": "a",
-        "outfit": "formal",
+        "topStyle": "formal",
         "topColor": "teal"
       }
     },
@@ -1305,7 +1305,7 @@
       "when": {
         "frame": "average",
         "cup": "a",
-        "outfit": "formal",
+        "topStyle": "formal",
         "topColor": "navy"
       }
     },
@@ -1316,7 +1316,7 @@
       "when": {
         "frame": "average",
         "cup": "b",
-        "outfit": "casual",
+        "topStyle": "casual",
         "topColor": "navy"
       }
     },
@@ -1327,7 +1327,7 @@
       "when": {
         "frame": "average",
         "cup": "b",
-        "outfit": "formal",
+        "topStyle": "formal",
         "topColor": "teal"
       }
     },
@@ -1338,7 +1338,7 @@
       "when": {
         "frame": "average",
         "cup": "b",
-        "outfit": "formal",
+        "topStyle": "formal",
         "topColor": "navy"
       }
     },
@@ -1349,7 +1349,7 @@
       "when": {
         "frame": "average",
         "cup": "c",
-        "outfit": "casual",
+        "topStyle": "casual",
         "topColor": "teal"
       }
     },
@@ -1360,7 +1360,7 @@
       "when": {
         "frame": "average",
         "cup": "c",
-        "outfit": "casual",
+        "topStyle": "casual",
         "topColor": "navy"
       }
     },
@@ -1371,7 +1371,7 @@
       "when": {
         "frame": "average",
         "cup": "c",
-        "outfit": "formal",
+        "topStyle": "formal",
         "topColor": "teal"
       }
     },
@@ -1382,7 +1382,7 @@
       "when": {
         "frame": "average",
         "cup": "c",
-        "outfit": "formal",
+        "topStyle": "formal",
         "topColor": "navy"
       }
     },
@@ -1393,7 +1393,7 @@
       "when": {
         "frame": "average",
         "cup": "d",
-        "outfit": "casual",
+        "topStyle": "casual",
         "topColor": "teal"
       }
     },
@@ -1404,7 +1404,7 @@
       "when": {
         "frame": "average",
         "cup": "d",
-        "outfit": "casual",
+        "topStyle": "casual",
         "topColor": "navy"
       }
     },
@@ -1415,7 +1415,7 @@
       "when": {
         "frame": "average",
         "cup": "d",
-        "outfit": "formal",
+        "topStyle": "formal",
         "topColor": "teal"
       }
     },
@@ -1426,7 +1426,7 @@
       "when": {
         "frame": "average",
         "cup": "d",
-        "outfit": "formal",
+        "topStyle": "formal",
         "topColor": "navy"
       }
     },
@@ -1437,7 +1437,7 @@
       "when": {
         "frame": "full-figure",
         "cup": "a",
-        "outfit": "casual",
+        "topStyle": "casual",
         "topColor": "teal"
       }
     },
@@ -1448,7 +1448,7 @@
       "when": {
         "frame": "full-figure",
         "cup": "a",
-        "outfit": "casual",
+        "topStyle": "casual",
         "topColor": "navy"
       }
     },
@@ -1459,7 +1459,7 @@
       "when": {
         "frame": "full-figure",
         "cup": "a",
-        "outfit": "formal",
+        "topStyle": "formal",
         "topColor": "teal"
       }
     },
@@ -1470,7 +1470,7 @@
       "when": {
         "frame": "full-figure",
         "cup": "a",
-        "outfit": "formal",
+        "topStyle": "formal",
         "topColor": "navy"
       }
     },
@@ -1481,7 +1481,7 @@
       "when": {
         "frame": "full-figure",
         "cup": "b",
-        "outfit": "casual",
+        "topStyle": "casual",
         "topColor": "teal"
       }
     },
@@ -1492,7 +1492,7 @@
       "when": {
         "frame": "full-figure",
         "cup": "b",
-        "outfit": "casual",
+        "topStyle": "casual",
         "topColor": "navy"
       }
     },
@@ -1503,7 +1503,7 @@
       "when": {
         "frame": "full-figure",
         "cup": "b",
-        "outfit": "formal",
+        "topStyle": "formal",
         "topColor": "teal"
       }
     },
@@ -1514,7 +1514,7 @@
       "when": {
         "frame": "full-figure",
         "cup": "b",
-        "outfit": "formal",
+        "topStyle": "formal",
         "topColor": "navy"
       }
     },
@@ -1525,7 +1525,7 @@
       "when": {
         "frame": "full-figure",
         "cup": "c",
-        "outfit": "casual",
+        "topStyle": "casual",
         "topColor": "teal"
       }
     },
@@ -1536,7 +1536,7 @@
       "when": {
         "frame": "full-figure",
         "cup": "c",
-        "outfit": "casual",
+        "topStyle": "casual",
         "topColor": "navy"
       }
     },
@@ -1547,7 +1547,7 @@
       "when": {
         "frame": "full-figure",
         "cup": "c",
-        "outfit": "formal",
+        "topStyle": "formal",
         "topColor": "teal"
       }
     },
@@ -1558,7 +1558,7 @@
       "when": {
         "frame": "full-figure",
         "cup": "c",
-        "outfit": "formal",
+        "topStyle": "formal",
         "topColor": "navy"
       }
     },
@@ -1569,7 +1569,7 @@
       "when": {
         "frame": "full-figure",
         "cup": "d",
-        "outfit": "casual",
+        "topStyle": "casual",
         "topColor": "teal"
       }
     },
@@ -1580,7 +1580,7 @@
       "when": {
         "frame": "full-figure",
         "cup": "d",
-        "outfit": "casual",
+        "topStyle": "casual",
         "topColor": "navy"
       }
     },
@@ -1591,7 +1591,7 @@
       "when": {
         "frame": "full-figure",
         "cup": "d",
-        "outfit": "formal",
+        "topStyle": "formal",
         "topColor": "teal"
       }
     },
@@ -1602,7 +1602,7 @@
       "when": {
         "frame": "full-figure",
         "cup": "d",
-        "outfit": "formal",
+        "topStyle": "formal",
         "topColor": "navy"
       }
     },

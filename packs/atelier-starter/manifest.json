@@ -57,12 +57,32 @@
       ]
     },
     {
-      "id": "outfit",
-      "label": "Outfit",
+      "id": "topStyle",
+      "label": "Top style",
       "options": [
         {
           "id": "blouse-skirt",
-          "label": "Blouse and skirt"
+          "label": "Blouse"
+        }
+      ]
+    },
+    {
+      "id": "bottomStyle",
+      "label": "Bottom style",
+      "options": [
+        {
+          "id": "blouse-skirt",
+          "label": "Skirt"
+        }
+      ]
+    },
+    {
+      "id": "footwearStyle",
+      "label": "Footwear style",
+      "options": [
+        {
+          "id": "blouse-skirt",
+          "label": "Dress shoes"
         }
       ]
     },
@@ -233,7 +253,7 @@
         "topColor",
         "frame",
         "cup",
-        "outfit"
+        "topStyle"
       ]
     },
     {
@@ -243,7 +263,7 @@
       "requires": [
         "bottomColor",
         "frame",
-        "outfit"
+        "bottomStyle"
       ]
     },
     {
@@ -253,7 +273,7 @@
       "requires": [
         "shoeColor",
         "frame",
-        "outfit"
+        "footwearStyle"
       ]
     }
   ],
@@ -443,7 +463,7 @@
         "topColor": "teal",
         "frame": "reference",
         "cup": "reference",
-        "outfit": "blouse-skirt"
+        "topStyle": "blouse-skirt"
       },
       "views": {
         "front": {
@@ -462,7 +482,7 @@
         "topColor": "navy",
         "frame": "reference",
         "cup": "reference",
-        "outfit": "blouse-skirt"
+        "topStyle": "blouse-skirt"
       },
       "views": {
         "front": {
@@ -481,7 +501,7 @@
         "topColor": "rose",
         "frame": "reference",
         "cup": "reference",
-        "outfit": "blouse-skirt"
+        "topStyle": "blouse-skirt"
       },
       "views": {
         "front": {
@@ -499,7 +519,7 @@
       "when": {
         "bottomColor": "ivory",
         "frame": "reference",
-        "outfit": "blouse-skirt"
+        "bottomStyle": "blouse-skirt"
       },
       "views": {
         "front": {
@@ -517,7 +537,7 @@
       "when": {
         "bottomColor": "charcoal",
         "frame": "reference",
-        "outfit": "blouse-skirt"
+        "bottomStyle": "blouse-skirt"
       },
       "views": {
         "front": {
@@ -535,7 +555,7 @@
       "when": {
         "bottomColor": "sage",
         "frame": "reference",
-        "outfit": "blouse-skirt"
+        "bottomStyle": "blouse-skirt"
       },
       "views": {
         "front": {
@@ -553,7 +573,7 @@
       "when": {
         "shoeColor": "brown",
         "frame": "reference",
-        "outfit": "blouse-skirt"
+        "footwearStyle": "blouse-skirt"
       },
       "views": {
         "front": {
@@ -571,7 +591,7 @@
       "when": {
         "shoeColor": "black",
         "frame": "reference",
-        "outfit": "blouse-skirt"
+        "footwearStyle": "blouse-skirt"
       },
       "views": {
         "front": {
@@ -589,7 +609,6 @@
     "cup": "reference",
     "hairLength": "long",
     "hairStyle": "wavy",
-    "outfit": "blouse-skirt",
     "skinTone": "original",
     "hairColor": "golden-brown",
     "eyeColor": "blue",
@@ -597,7 +616,10 @@
     "bottomColor": "ivory",
     "shoeColor": "brown",
     "eyeStyle": "reference",
-    "expression": "reference"
+    "expression": "reference",
+    "topStyle": "blouse-skirt",
+    "bottomStyle": "blouse-skirt",
+    "footwearStyle": "blouse-skirt"
   },
   "views": [
     "front"

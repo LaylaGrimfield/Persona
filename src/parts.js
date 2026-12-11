@@ -100,6 +100,13 @@ function catalogResolve(species,raw={},view="front",source=[...packs.values()],h
 
 // Join authored parts, not the theoretical Cartesian product of planned choices.
 const joinCache=new WeakMap();
+function independentChoice(raw,key,value){return {...raw,[key]:value};}
+// Every published logical option stays visible; an unfinished fit is a production gap, not a reason to overwrite choices.
+function independentDimensions(species,raw={},source=[...packs.values()],view="front",hint=""){
+ const published=source.filter(p=>completeDesign(p,{},p.defaults,view));
+ return catalogDimensions(published).map(d=>({...d,options:d.options.filter(o=>published.some(p=>completeDesign(p,{[d.id]:o.id},p.defaults,view))).map(o=>({...o,ready:catalogResolve(species,independentChoice(raw,d.id,o.id),view,source,hint).issues.length===0}))})).filter(d=>d.options.length);
+}
+
 function completeDesign(p,forced={},preferred={},view="front",budget=30000){
  if(!p.views.includes(view))return null;
  const dims=new Map(p.dimensions.map(d=>[d.id,d])),initial={};
@@ -137,5 +144,5 @@ async function init(){
 const LOG="persona-missing-artwork-v1";
 function reports(){try{const data=JSON.parse(localStorage.getItem(LOG)||"[]");return Array.isArray(data)?data:[];}catch{return [];}}
 function record(missing){if(!missing.length)return;try{const map=new Map(reports().map(r=>[JSON.stringify([r.pack,r.view,r.slot,r.when]),r]));for(const m of missing){const k=JSON.stringify([m.pack,m.view,m.slot,m.when]);map.set(k,{...m,count:(map.get(k)?.count||0)+1});}localStorage.setItem(LOG,JSON.stringify([...map.values()].slice(-2000)));}catch(e){console.warn("Missing artwork log unavailable",e);}}
-globalThis.PersonaParts={validate,selection,resolve,randomSelection,audit,compose,init,normalizeValue,catalogDimensions,speciesOptions,preferredDefaults,catalogResolve,completeDesign,bestComplete,availableSpecies,availableDimensions,list:()=>[...packs.values()],get:k=>packs.get(k),reports,record};
+globalThis.PersonaParts={validate,selection,resolve,randomSelection,audit,compose,init,normalizeValue,catalogDimensions,speciesOptions,preferredDefaults,catalogResolve,completeDesign,bestComplete,availableSpecies,availableDimensions,independentChoice,independentDimensions,list:()=>[...packs.values()],get:k=>packs.get(k),reports,record};
 })();
