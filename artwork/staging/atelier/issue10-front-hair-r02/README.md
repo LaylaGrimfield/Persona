@@ -1,0 +1,5 @@
+# Atelier front hair cleanup r02 (#10)
+
+Staging candidate, not runtime registered. Native 429 × 488 RGBA at x=24,y=5, unchanged rig. Derived from r01 and original golden-brown/black source comparison. Removed 4,247 visible source pixels in specifically identified near-white background loops (3,175), torso linework (177) and hand-traced skin/jewellery regions (895). Verified neutral RGB, no overlap between masks, and sum of alpha equals source alpha except the documented removal mask. Inspected combined preview on grey. Fine matte fringes, remaining stray pixels, partially missing locks, jewellery cutout reconstruction, face fringe transfer, hidden scalp/body/garment reconstruction and palette calibration remain pending. No new compatibility or AA–K cells claimed; do not activate these incomplete layers. Original r01 and legacy source retained.
+
+Front SHA256 `337285a6805fa1ca3b7057b868e559592bff3993003af4de771cbe23d89a9057`; rear SHA256 `2b9d813c3c52af720ba3de339c43a017147af00cce4ceea1019e8e83db479065`.
