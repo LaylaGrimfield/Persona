@@ -2,8 +2,8 @@
   "schemaVersion": 2,
   "scope": "atelier-foundation",
   "rig": "atelier-rig-01",
-  "expected": 116,
-  "registered": 24,
+  "expected": 115,
+  "registered": 25,
   "missing": [
     {
       "kind": "foundation-slot",
@@ -55,16 +55,6 @@
       "slots": [
         "lower"
       ]
-    },
-    {
-      "kind": "palette-decoupling",
-      "selector": "shoeColor",
-      "slots": [
-        "footwear"
-      ]
-    },
-    {
-      "kind": "palette-material-model"
     },
     {
       "kind": "authored-view",

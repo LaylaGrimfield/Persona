@@ -3,7 +3,7 @@
   "kind": "persona-modular-pack",
   "id": "atelier-starter",
   "title": "Atelier",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "license": "Original generated illustration from Persona Atelier, segmented and recoloured for this demonstration.",
   "canvas": {
     "width": 489,
@@ -271,7 +271,6 @@
       "label": "Footwear",
       "required": true,
       "requires": [
-        "shoeColor",
         "frame",
         "footwearStyle"
       ]
@@ -568,10 +567,9 @@
       }
     },
     {
-      "id": "footwear-brown",
+      "id": "footwear-dress-shoes",
       "slot": "footwear",
       "when": {
-        "shoeColor": "brown",
         "frame": "reference",
         "footwearStyle": "blouse-skirt"
       },
@@ -581,25 +579,14 @@
           "y": 1385,
           "width": 175,
           "height": 131,
-          "src": "packs/atelier-starter/assets/footwear-brown.webp"
-        }
-      }
-    },
-    {
-      "id": "footwear-black",
-      "slot": "footwear",
-      "when": {
-        "shoeColor": "black",
-        "frame": "reference",
-        "footwearStyle": "blouse-skirt"
-      },
-      "views": {
-        "front": {
-          "x": 156,
-          "y": 1385,
-          "width": 175,
-          "height": 131,
-          "src": "packs/atelier-starter/assets/footwear-black.webp"
+          "src": "packs/atelier-starter/assets/footwear-front/shoe-shade.png",
+          "materials": [
+            {
+              "selector": "shoeColor",
+              "material": "leather",
+              "mask": "packs/atelier-starter/assets/footwear-front/shoe-leather-mask.png"
+            }
+          ]
         }
       }
     }
@@ -624,7 +611,26 @@
   "views": [
     "front"
   ],
-  "notes": "Sole active reference, 489 × 1521 native canvas; foundation layering and size migration pending.",
+  "notes": "Sole active reference, 489 × 1521 native canvas; front footwear uses independent palettes; remaining foundation and size migration pending.",
   "species": "human",
-  "rigId": "atelier-rig-01"
+  "rigId": "atelier-rig-01",
+  "materialModel": "palette-mask-v1",
+  "palettes": {
+    "shoeColor": {
+      "brown": {
+        "leather": [
+          "#020003",
+          "#5b403b",
+          "#f6ebe3"
+        ]
+      },
+      "black": {
+        "leather": [
+          "#020003",
+          "#342f3b",
+          "#f1e8e3"
+        ]
+      }
+    }
+  }
 }

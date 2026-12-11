@@ -9,3 +9,10 @@ const bad=JSON.parse(JSON.stringify(f));bad.parts.find(a=>a.slot==="upper").view
 const old=M.normalize({version:1,characters:[{id:"old",age:25,modular:{packId:"core-anime",breastSize:"k",choices:{frame:"average"}}}],assets:[],links:[]});assert.equal(old.characters[0].modular.packId,"core-anime");assert.equal(old.characters[0].modular.choices.frame,"average");assert.equal(old.characters[0].modular.breastSize,"k");new vm.Script(fs.readFileSync("src/app.js","utf8"));console.log("PASS: Atelier-only catalog, 648 independent colour combinations, AA–K, no size deformation, legacy data preserved.");
 
 assert.deepEqual(Array.from(P.palettePixel(0,["#112233","#445566","#778899"])),[17,34,51]);assert.deepEqual(Array.from(P.palettePixel(255,["#112233","#445566","#778899"])),[119,136,153]);assert.ok(P.resolve(p,p.defaults,"front",true).issues.some(i=>i.includes("Neutral fitting base")));assert.ok(P.resolve(p,p.defaults,"side").issues.length);console.log("PASS: palette ramp endpoints and safe pending fitting preview.");
+
+const shoePart=p.parts.filter(a=>a.slot==="footwear");assert.equal(shoePart.length,1);assert.ok(!p.slots.find(s=>s.id==="footwear").requires.includes("shoeColor"));
+const brown=P.resolve(p,{...p.defaults,shoeColor:"brown"}),black=P.resolve(p,{...p.defaults,shoeColor:"black"});assert.deepEqual(brown.parts,black.parts);assert.equal(brown.chosen.shoeColor,"brown");assert.equal(black.chosen.shoeColor,"black");
+assert.deepEqual(Array.from(P.independentDimensions("human",p.defaults,[p]).find(d=>d.id==="shoeColor").options,o=>o.id),["brown","black"]);
+assert.equal(shoePart[0].views.front.materials[0].selector,"shoeColor");
+assert.notDeepEqual(Array.from(P.palettePixel(128,p.palettes.shoeColor.brown.leather)),Array.from(P.palettePixel(128,p.palettes.shoeColor.black.leather)));
+console.log("PASS: footwear uses one geometry, two independent palettes and unchanged selection options.");

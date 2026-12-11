@@ -38,6 +38,7 @@ try{
  assert.equal(await page.getByRole("combobox",{name:"Body frame",exact:true}).count(),0);
  assert.equal(await page.getByRole("button",{name:/Load Core Anime/}).count(),0);
  for(const [label,value] of [["Skin tone","deep"],["Eye colour","green"],["Top colour","rose"],["Bottom colour","sage"],["Shoe colour","black"]]){const c=page.getByRole("combobox",{name:label,exact:true});await c.selectOption(value);await page.waitForFunction(()=>document.querySelector("#layer-png")?.disabled===false);assert.equal(await c.inputValue(),value);}
+ const shoeCheck=await page.evaluate(async()=>{const P=globalThis.PersonaParts,p=P.get("atelier-starter"),a=await P.compose(p,{...p.defaults,shoeColor:"brown"}),b=await P.compose(p,{...p.defaults,shoeColor:"black"}),w=a.width,h=a.height,A=a.getContext("2d").getImageData(0,0,w,h).data,B=b.getContext("2d").getImageData(0,0,w,h).data;let changed=0,outside=0,alpha=0;for(let i=0;i<A.length;i+=4){if(A[i+3]!==B[i+3])alpha++;if(A[i]!==B[i]||A[i+1]!==B[i+1]||A[i+2]!==B[i+2]){changed++;const x=(i/4)%w,y=Math.floor(i/4/w);if(x<156||x>=331||y<1385||y>=1516)outside++;}}return {changed,outside,alpha};});assert.ok(shoeCheck.changed>0);assert.equal(shoeCheck.outside,0);assert.equal(shoeCheck.alpha,0);
  await page.getByRole("combobox",{name:"Hair colour",exact:true}).selectOption("brunette");await page.waitForFunction(()=>document.querySelector("#layer-png")?.disabled===false);
  await page.evaluate(()=>{window.open=(url)=>{window.__artworkRequest=url;};});
  await page.locator("#report-issue").click();

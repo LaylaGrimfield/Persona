@@ -1,5 +1,9 @@
 # Persona development ledger
 
+## Atelier — front footwear palette migration and hair cleanup (#10)
+
+- First runtime palette-migrated geometry: one neutral native shoe shade and leather mask serve both brown and black. Exact source alpha retained, no registration or selection changes; alpha-weighted RGB mean absolute errors 2.77/255 brown and 2.44/255 black against legacy art, visually compared. Slight highlight colour differences remain; original sources retained. Added source-fidelity, shared-geometry, and browser isolation checks. Front hair r02 removes identified background/foreign source pixels and remains staged pending reconstruction. No new view or cup coverage claimed.
+
 ## 5.5.0 — Three-view and palette-layer runtime infrastructure
 
 - Always expose Front, Side, Back and Base model (neutral covered fitting base) controls. Missing views or unregistered fitting base show pending and disable export; wardrobe/hair selections are preserved. Added native per-material palette ramp rendering, alpha-map support, independently authored base chest insert support and browser/unit checks. Existing front artwork remains the legacy fallback; no new registered view, base or palette artwork claimed. Hair remains independent of wardrobe; future front/rear hairstyle assets use the mandatory standard.

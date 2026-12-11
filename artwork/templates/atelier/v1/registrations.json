@@ -1,5 +1,29 @@
 {
   "schemaVersion": 1,
   "standardId": "atelier-approved-v1",
-  "assets": []
+  "assets": [
+    {
+      "path": "packs/atelier-starter/assets/footwear-front/shoe-shade.png",
+      "role": "shade",
+      "view": "front",
+      "slot": "footwear",
+      "geometryId": "dress-shoes",
+      "x": 156,
+      "y": 1385,
+      "width": 175,
+      "height": 131
+    },
+    {
+      "path": "packs/atelier-starter/assets/footwear-front/shoe-leather-mask.png",
+      "role": "material",
+      "materialKey": "leather",
+      "view": "front",
+      "slot": "footwear",
+      "geometryId": "dress-shoes",
+      "x": 156,
+      "y": 1385,
+      "width": 175,
+      "height": 131
+    }
+  ]
 }

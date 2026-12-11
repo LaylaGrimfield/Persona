@@ -46,3 +46,25 @@ for manifest in catalog['packs']:
     if size!='original':
      assert bbox is not None,part['id']+' duplicate chest size '+size
      b=c['bounds']; assert bbox[0]>=b['x'] and bbox[1]>=b['y'] and bbox[2]<=b['x']+b['width'] and bbox[3]<=b['y']+b['height'],part['id']+' size affects fixed region'
+
+# Shared front footwear mask: preserve source alpha and calibrated appearance.
+p=json.loads(Path('packs/atelier-starter/manifest.json').read_text())
+shoe=next(a for a in p['parts'] if a['id']=='footwear-dress-shoes')['views']['front']
+shade=Image.open(shoe['src']).convert('RGBA')
+mask=Image.open(shoe['materials'][0]['mask']).convert('RGBA')
+assert shade.size==mask.size==(175,131)
+assert shade.getchannel('A').tobytes()==mask.getchannel('A').tobytes()
+for colour in ('brown','black'):
+ original=Image.open('packs/atelier-starter/assets/footwear-'+colour+'.webp').convert('RGBA')
+ assert shade.getchannel('A').tobytes()==original.getchannel('A').tobytes()
+ ramps=[tuple(bytes.fromhex(c[1:])) for c in p['palettes']['shoeColor'][colour]['leather']]
+ err=weight=0
+ for (r,g,b,a), (R,G,B,A) in zip(shade.getdata(),original.getdata()):
+  assert r==g==b
+  if not a: continue
+  t=r/127.5;i=int(t>=1);f=t-i
+  rgb=[int(x+(y-x)*f+0.5) for x,y in zip(ramps[i],ramps[i+1])]
+  err+=a*sum(abs(x-y) for x,y in zip(rgb,(R,G,B)))
+  weight+=3*a
+ assert err/weight<4, (colour,err/weight)
+print('PASS: shared footwear shade/mask preserves alpha and both archival palettes.')
