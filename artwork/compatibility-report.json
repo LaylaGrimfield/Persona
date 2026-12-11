@@ -76,26 +76,8 @@
     "front"
   ],
   "expected": 130,
-  "registered": 8,
+  "registered": 23,
   "missing": [
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "base",
-      "when": {
-        "frame": "average",
-        "skinTone": "deep"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "base",
-      "when": {
-        "frame": "average",
-        "skinTone": "original"
-      }
-    },
     {
       "species": "human",
       "view": "front",
@@ -180,16 +162,6 @@
       "when": {
         "eyeColor": "brown",
         "eyeStyle": "soft",
-        "frame": "average"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "eyes",
-      "when": {
-        "eyeColor": "brown",
-        "eyeStyle": "soft",
         "frame": "reference"
       }
     },
@@ -220,16 +192,6 @@
       "when": {
         "eyeColor": "green",
         "eyeStyle": "soft",
-        "frame": "average"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "eyes",
-      "when": {
-        "eyeColor": "green",
-        "eyeStyle": "soft",
         "frame": "reference"
       }
     },
@@ -279,16 +241,6 @@
       "slot": "footwear",
       "when": {
         "footwearStyle": "casual",
-        "frame": "average",
-        "shoeColor": "black"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "footwear",
-      "when": {
-        "footwearStyle": "casual",
         "frame": "reference",
         "shoeColor": "black"
       }
@@ -333,17 +285,6 @@
         "frame": "average",
         "hairColor": "auburn",
         "hairLength": "short",
-        "hairStyle": "straight"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "front-hair",
-      "when": {
-        "frame": "average",
-        "hairColor": "auburn",
-        "hairLength": "short",
         "hairStyle": "wavy"
       }
     },
@@ -367,17 +308,6 @@
         "hairColor": "black",
         "hairLength": "long",
         "hairStyle": "wavy"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "front-hair",
-      "when": {
-        "frame": "average",
-        "hairColor": "black",
-        "hairLength": "short",
-        "hairStyle": "straight"
       }
     },
     {
@@ -444,17 +374,6 @@
         "hairColor": "golden-brown",
         "hairLength": "long",
         "hairStyle": "wavy"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "front-hair",
-      "when": {
-        "frame": "average",
-        "hairColor": "golden-brown",
-        "hairLength": "short",
-        "hairStyle": "straight"
       }
     },
     {
@@ -701,16 +620,6 @@
       "when": {
         "bottomColor": "ivory",
         "bottomStyle": "casual",
-        "frame": "average"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "lower",
-      "when": {
-        "bottomColor": "ivory",
-        "bottomStyle": "casual",
         "frame": "reference"
       }
     },
@@ -732,16 +641,6 @@
         "bottomColor": "sage",
         "bottomStyle": "blouse-skirt",
         "frame": "reference"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "lower",
-      "when": {
-        "bottomColor": "sage",
-        "bottomStyle": "casual",
-        "frame": "average"
       }
     },
     {
@@ -811,17 +710,6 @@
         "frame": "average",
         "hairColor": "auburn",
         "hairLength": "short",
-        "hairStyle": "straight"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "rear-hair",
-      "when": {
-        "frame": "average",
-        "hairColor": "auburn",
-        "hairLength": "short",
         "hairStyle": "wavy"
       }
     },
@@ -845,17 +733,6 @@
         "hairColor": "black",
         "hairLength": "long",
         "hairStyle": "wavy"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "rear-hair",
-      "when": {
-        "frame": "average",
-        "hairColor": "black",
-        "hairLength": "short",
-        "hairStyle": "straight"
       }
     },
     {
@@ -922,17 +799,6 @@
         "hairColor": "golden-brown",
         "hairLength": "long",
         "hairStyle": "wavy"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "rear-hair",
-      "when": {
-        "frame": "average",
-        "hairColor": "golden-brown",
-        "hairLength": "short",
-        "hairStyle": "straight"
       }
     },
     {
@@ -1140,30 +1006,8 @@
       "when": {
         "cup": "b",
         "frame": "average",
-        "topColor": "navy",
-        "topStyle": "casual"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "upper",
-      "when": {
-        "cup": "b",
-        "frame": "average",
         "topColor": "rose",
         "topStyle": "blouse-skirt"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "upper",
-      "when": {
-        "cup": "b",
-        "frame": "average",
-        "topColor": "rose",
-        "topStyle": "casual"
       }
     },
     {

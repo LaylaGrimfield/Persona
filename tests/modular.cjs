@@ -46,3 +46,7 @@ assert.equal(M.character({modular:{breastSize:"d"}}).modular.breastSize,"d");ass
 for(const p of [starter,draft])for(const a of p.parts.filter(a=>a.slot==="upper"))for(const v of Object.values(a.views)){assert.ok(v.breastFit);assert.deepEqual(Object.keys(v.breastFit.amounts),["a","b","c","d"]);}
 const badFit=JSON.parse(JSON.stringify(draft));delete badFit.parts.find(a=>a.slot==="upper").views.front.breastFit;assert.throws(()=>P.validate(badFit),/breast-size fit template/);
 console.log("PASS: persisted independent breast sizes, mandatory per-garment fit registration.");
+
+// All currently published colour choices are independently usable on the registered average frame.
+const colorKeys=["skinTone","hairColor","eyeColor","topColor","bottomColor","shoeColor"],colorValues=[["original","warm-tan","deep"],["golden-brown","brunette","black","auburn"],["blue","green","brown"],["teal","navy","rose"],["charcoal","ivory","sage"],["brown","black"]];
+let colourCount=0;function colourWalk(i,choices){if(i===colorKeys.length){const resolved=P.resolve(draft,choices);assert.equal(resolved.issues.length,0);assert.equal(resolved.parts.length,8);colourCount++;return;}for(const value of colorValues[i])colourWalk(i+1,{...choices,[colorKeys[i]]:value});}colourWalk(0,draft.defaults);assert.equal(colourCount,648);console.log("PASS: 648 independent Core Anime colour combinations.");

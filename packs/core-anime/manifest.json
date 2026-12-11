@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "persona-modular-pack",
   "id": "core-anime",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "title": "Core Anime (artwork in progress)",
   "license": "Original artwork; see artwork/PROVENANCE.md.",
   "draft": true,
@@ -107,6 +107,10 @@
         {
           "id": "deep",
           "label": "Deep"
+        },
+        {
+          "id": "original",
+          "label": "Original"
         }
       ]
     },
@@ -129,6 +133,10 @@
         {
           "id": "auburn",
           "label": "Auburn"
+        },
+        {
+          "id": "golden-brown",
+          "label": "Golden brown"
         }
       ]
     },
@@ -231,6 +239,10 @@
         {
           "id": "navy",
           "label": "Navy"
+        },
+        {
+          "id": "rose",
+          "label": "Rose"
         }
       ]
     },
@@ -245,6 +257,14 @@
         {
           "id": "navy",
           "label": "Navy"
+        },
+        {
+          "id": "ivory",
+          "label": "Ivory"
+        },
+        {
+          "id": "sage",
+          "label": "Sage"
         }
       ]
     },
@@ -518,6 +538,306 @@
           "y": 19,
           "width": 222,
           "height": 234
+        }
+      }
+    },
+    {
+      "id": "average-rear-hair-golden-brown",
+      "slot": "rear-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "short",
+        "hairStyle": "straight",
+        "hairColor": "golden-brown"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/colour-variants/rear-hair-golden-brown.webp",
+          "x": 273,
+          "y": 24,
+          "width": 222,
+          "height": 230
+        }
+      }
+    },
+    {
+      "id": "average-rear-hair-auburn",
+      "slot": "rear-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "short",
+        "hairStyle": "straight",
+        "hairColor": "auburn"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/colour-variants/rear-hair-auburn.webp",
+          "x": 273,
+          "y": 24,
+          "width": 222,
+          "height": 230
+        }
+      }
+    },
+    {
+      "id": "average-rear-hair-black",
+      "slot": "rear-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "short",
+        "hairStyle": "straight",
+        "hairColor": "black"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/colour-variants/rear-hair-black.webp",
+          "x": 273,
+          "y": 24,
+          "width": 222,
+          "height": 230
+        }
+      }
+    },
+    {
+      "id": "average-front-hair-golden-brown",
+      "slot": "front-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "short",
+        "hairStyle": "straight",
+        "hairColor": "golden-brown"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/colour-variants/front-hair-golden-brown.webp",
+          "x": 273,
+          "y": 19,
+          "width": 222,
+          "height": 234
+        }
+      }
+    },
+    {
+      "id": "average-front-hair-auburn",
+      "slot": "front-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "short",
+        "hairStyle": "straight",
+        "hairColor": "auburn"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/colour-variants/front-hair-auburn.webp",
+          "x": 273,
+          "y": 19,
+          "width": 222,
+          "height": 234
+        }
+      }
+    },
+    {
+      "id": "average-front-hair-black",
+      "slot": "front-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "short",
+        "hairStyle": "straight",
+        "hairColor": "black"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/colour-variants/front-hair-black.webp",
+          "x": 273,
+          "y": 19,
+          "width": 222,
+          "height": 234
+        }
+      }
+    },
+    {
+      "id": "average-base-original",
+      "slot": "base",
+      "when": {
+        "frame": "average",
+        "skinTone": "original"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/colour-variants/base-original.webp",
+          "x": 177,
+          "y": 40,
+          "width": 414,
+          "height": 800
+        }
+      }
+    },
+    {
+      "id": "average-base-deep",
+      "slot": "base",
+      "when": {
+        "frame": "average",
+        "skinTone": "deep"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/colour-variants/base-deep.webp",
+          "x": 177,
+          "y": 40,
+          "width": 414,
+          "height": 800
+        }
+      }
+    },
+    {
+      "id": "average-upper-navy",
+      "slot": "upper",
+      "when": {
+        "frame": "average",
+        "cup": "b",
+        "topStyle": "casual",
+        "topColor": "navy"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/colour-variants/upper-navy.webp",
+          "x": 207,
+          "y": 255,
+          "width": 354,
+          "height": 430,
+          "breastFit": {
+            "center": 0.26976744186046514,
+            "spread": 0.16279069767441862,
+            "extent": 0.3446327683615819,
+            "vertical": 0.037209302325581395,
+            "amounts": {
+              "a": -0.18,
+              "b": 0,
+              "c": 0.16,
+              "d": 0.3
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "average-upper-rose",
+      "slot": "upper",
+      "when": {
+        "frame": "average",
+        "cup": "b",
+        "topStyle": "casual",
+        "topColor": "rose"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/colour-variants/upper-rose.webp",
+          "x": 207,
+          "y": 255,
+          "width": 354,
+          "height": 430,
+          "breastFit": {
+            "center": 0.26976744186046514,
+            "spread": 0.16279069767441862,
+            "extent": 0.3446327683615819,
+            "vertical": 0.037209302325581395,
+            "amounts": {
+              "a": -0.18,
+              "b": 0,
+              "c": 0.16,
+              "d": 0.3
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "average-lower-ivory",
+      "slot": "lower",
+      "when": {
+        "frame": "average",
+        "bottomStyle": "casual",
+        "bottomColor": "ivory"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/colour-variants/lower-ivory.webp",
+          "x": 226,
+          "y": 633,
+          "width": 316,
+          "height": 773
+        }
+      }
+    },
+    {
+      "id": "average-lower-sage",
+      "slot": "lower",
+      "when": {
+        "frame": "average",
+        "bottomStyle": "casual",
+        "bottomColor": "sage"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/colour-variants/lower-sage.webp",
+          "x": 226,
+          "y": 633,
+          "width": 316,
+          "height": 773
+        }
+      }
+    },
+    {
+      "id": "average-footwear-black",
+      "slot": "footwear",
+      "when": {
+        "frame": "average",
+        "footwearStyle": "casual",
+        "shoeColor": "black"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/colour-variants/footwear-black.webp",
+          "x": 234,
+          "y": 1372,
+          "width": 300,
+          "height": 139
+        }
+      }
+    },
+    {
+      "id": "average-eyes-green",
+      "slot": "eyes",
+      "when": {
+        "frame": "average",
+        "eyeColor": "green",
+        "eyeStyle": "soft"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/colour-variants/eyes-green.webp",
+          "x": 327,
+          "y": 115,
+          "width": 114,
+          "height": 41
+        }
+      }
+    },
+    {
+      "id": "average-eyes-brown",
+      "slot": "eyes",
+      "when": {
+        "frame": "average",
+        "eyeColor": "brown",
+        "eyeStyle": "soft"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/colour-variants/eyes-brown.webp",
+          "x": 327,
+          "y": 115,
+          "width": 114,
+          "height": 41
         }
       }
     }

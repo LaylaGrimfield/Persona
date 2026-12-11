@@ -1,0 +1,96 @@
+{
+  "method": "HSV colour remapping with unchanged alpha and coordinates; iris-only mask for eyes",
+  "source": "ab812ba15a61956e1d8462f8720838b658e9fe74",
+  "variants": [
+    {
+      "slot": "rear-hair",
+      "dimension": "hairColor",
+      "value": "golden-brown",
+      "sha": "0191c734df6674528c60c4d7c318dc9b429c9b1c"
+    },
+    {
+      "slot": "rear-hair",
+      "dimension": "hairColor",
+      "value": "auburn",
+      "sha": "c4222ee7aad5275b6d3be1804e056aa5139aefda"
+    },
+    {
+      "slot": "rear-hair",
+      "dimension": "hairColor",
+      "value": "black",
+      "sha": "9245f851aa0cda51c8df39f84fb5d79475e006e9"
+    },
+    {
+      "slot": "front-hair",
+      "dimension": "hairColor",
+      "value": "golden-brown",
+      "sha": "e12974f962ce9239e5b0ab228f2f397ccbc4ef58"
+    },
+    {
+      "slot": "front-hair",
+      "dimension": "hairColor",
+      "value": "auburn",
+      "sha": "38e7738ed90c951b567de1c9c123c1b0140c6056"
+    },
+    {
+      "slot": "front-hair",
+      "dimension": "hairColor",
+      "value": "black",
+      "sha": "851d8fad6bc3e163ac6b1d34d66579a3a37fd4a3"
+    },
+    {
+      "slot": "base",
+      "dimension": "skinTone",
+      "value": "original",
+      "sha": "e83ab3d3da63ddc0bf70c1cee462c062d03bd798"
+    },
+    {
+      "slot": "base",
+      "dimension": "skinTone",
+      "value": "deep",
+      "sha": "4e3a3a5808056ea73eb3731de896dc91006758c4"
+    },
+    {
+      "slot": "upper",
+      "dimension": "topColor",
+      "value": "navy",
+      "sha": "363e9c7273f929c82c04265f4aef0420bf81eaf3"
+    },
+    {
+      "slot": "upper",
+      "dimension": "topColor",
+      "value": "rose",
+      "sha": "3ae162d05ac3d27ea2f21b1ddcce2d2dfad03ba3"
+    },
+    {
+      "slot": "lower",
+      "dimension": "bottomColor",
+      "value": "ivory",
+      "sha": "80676ea3448db199e232ccb8841babd737deee03"
+    },
+    {
+      "slot": "lower",
+      "dimension": "bottomColor",
+      "value": "sage",
+      "sha": "065107ee045cc3776a87286fd8152dfbb24b0cd5"
+    },
+    {
+      "slot": "footwear",
+      "dimension": "shoeColor",
+      "value": "black",
+      "sha": "bcbebb6d49178b50751657be2c98b93cd4e0baff"
+    },
+    {
+      "slot": "eyes",
+      "dimension": "eyeColor",
+      "value": "green",
+      "sha": "e61cd1425946e3ffe16e31b67a3c1be730ae61b7"
+    },
+    {
+      "slot": "eyes",
+      "dimension": "eyeColor",
+      "value": "brown",
+      "sha": "78a9e4351b3135cde5d9fd57f2260fffab1dcc20"
+    }
+  ]
+}

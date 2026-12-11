@@ -1,5 +1,10 @@
 # Persona development ledger
 
+## 5.3.2 — First universal compatibility artwork batch
+
+- Added 15 lossless recoloured raster layers from the registered Core Anime originals: 6 matched front/rear hair colours, 2 skin tones, 2 iris colours, 2 tops, 2 trousers and 1 footwear. Preserved alpha, original geometry and native registration; visually inspected four actual mixed-colour composites. All 648 combinations of these six independent colour selectors are covered on the existing average casual design, with breast fitting preserved. Universal audit improves from 8/130 to 23/130; 107 gaps remain. No new published logical choices, no fabricated shapes, no baseline modification. Legacy cross-body clothing still needs garment-independent covered base artwork, accurate hair/expression geometry and visual registration. Issue #9 remains open.
+
+
 ## 5.3.1 — Independent breast size
 
 - Added Original, A, B, C and D to the character editor, persisted independently of garment registration and other selections. Calibrated all four existing upper garment images (one Core Anime tee, three Atelier blouse colours) with localized chest fitting, preserving native placement, shoulders/cuffs/waist. Offline previews visually inspected for both body references. Runtime uses actual raster resampling and caches fitted images, no whole-body scaling. Validator requires every future upper raster to carry a complete fitting template. Browser tests assert four distinct rendered images on both existing references and persistence. Legacy artwork and sizes retained; universal migration remains outstanding. This is illustrative rather than physical cup measurement.
