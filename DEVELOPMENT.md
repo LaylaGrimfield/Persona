@@ -1,5 +1,9 @@
 # Persona development ledger
 
+## Atelier — palette-first artwork requirement
+
+- Owner requires colour-neutral reusable alpha, shading and material masks for every character part, with colour exclusively supplied by independent runtime palette presets and custom overrides. One fixed blouse and thirteen chest geometries (original + AA–K) serve all three existing blouse palettes; no duplicate colour artwork. All existing colour IDs and combinations remain available. Existing coloured rasters are temporary legacy sources, not compliant production. Updated design/workflow and acceptance audit; actual material rendering, mask migration and visual verification remain pending in #10.
+
 ## 5.4.0 — Atelier-only foundation reset
 
 - Owner deliberately retires Core Anime from active catalog and Pages deployment, freezes expansion and consolidates work into #10. Native Atelier rig is the only current production target. Previous code, assets, approvals and cross-body baseline retained in repository/history. Current reports quantify remaining Atelier work, not retired cross-body debt. Profiles remain intact. No completed segmentation or size coverage claimed by this scope reset.

@@ -4,7 +4,16 @@ const baseline=JSON.parse(fs.readFileSync("artwork/compatibility-baseline.json",
 const missing=[],required=["rear-hair","base","lower","footwear","upper","eyes","mouth","front-hair","iris"],sizes=["original","aa","a","b","c","d","e","f","g","h","i","j","k"];
 for(const slot of required)if(!p.slots.some(s=>s.id===slot&&s.required))missing.push({kind:"foundation-slot",slot});
 let expected=required.length,registered=expected-missing.length;
-for(const a of p.parts.filter(a=>a.slot==="upper"))for(const [view,r] of Object.entries(a.views))for(const size of sizes){expected++;if(r.chestLayers?.sizes&&Object.hasOwn(r.chestLayers.sizes,size))registered++;else missing.push({kind:"chest-insert",part:a.id,view,size});}
+// Colour choices are palettes, never geometry dependencies. Retain the old rasters as migration debt.
+const colourKeys=["skinTone","hairColor","eyeColor","topColor","bottomColor","shoeColor"];
+for(const key of colourKeys){expected++;const slots=p.slots.filter(s=>s.requires.includes(key)).map(s=>s.id);if(slots.length)missing.push({kind:"palette-decoupling",selector:key,slots});else registered++;}
+expected++;if(p.materialModel!=="palette-mask-v1"||!p.palettes||!Object.keys(p.palettes).length)missing.push({kind:"palette-material-model"});else registered++;
+const geometries=new Map();
+for(const a of p.parts.filter(a=>a.slot==="upper"))for(const [view,r] of Object.entries(a.views)){
+ const when=Object.fromEntries(Object.entries(a.when).filter(([k])=>!colourKeys.includes(k)).sort(([a],[b])=>a.localeCompare(b)));
+ const key=JSON.stringify([view,when]);if(!geometries.has(key))geometries.set(key,{view,when,entries:[]});geometries.get(key).entries.push({a,r});
+}
+for(const {view,when,entries} of geometries.values())for(const size of sizes){expected++;const compliant=entries.length===1&&!Object.keys(entries[0].a.when).some(k=>colourKeys.includes(k))&&entries[0].r.chestLayers?.sizes&&Object.hasOwn(entries[0].r.chestLayers.sizes,size);if(compliant)registered++;else missing.push({kind:"chest-insert",view,when,size});}
 const audit=P.audit(p);for(const gap of audit.missing)missing.push({kind:"slot-registration",...gap});expected+=audit.expected;registered+=audit.available;
 const result={schemaVersion:2,scope:"atelier-foundation",rig:p.rigId,expected,registered,missing};const output=JSON.stringify(result,null,2)+"\n";
 if(process.argv.includes("--write"))fs.writeFileSync("artwork/compatibility-report.json",output);else assert.equal(fs.readFileSync("artwork/compatibility-report.json","utf8"),output,"Atelier report stale; run --write");console.log(JSON.stringify({expected,registered,missing:missing.length}));if(process.argv.includes("--complete"))assert.equal(missing.length,0,"Atelier foundation incomplete");

@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "scope": "atelier-foundation",
   "rig": "atelier-rig-01",
-  "expected": 66,
+  "expected": 47,
   "registered": 23,
   "missing": [
     {
@@ -22,237 +22,178 @@
       "slot": "iris"
     },
     {
+      "kind": "palette-decoupling",
+      "selector": "skinTone",
+      "slots": [
+        "base"
+      ]
+    },
+    {
+      "kind": "palette-decoupling",
+      "selector": "hairColor",
+      "slots": [
+        "hair"
+      ]
+    },
+    {
+      "kind": "palette-decoupling",
+      "selector": "eyeColor",
+      "slots": [
+        "eyes"
+      ]
+    },
+    {
+      "kind": "palette-decoupling",
+      "selector": "topColor",
+      "slots": [
+        "upper"
+      ]
+    },
+    {
+      "kind": "palette-decoupling",
+      "selector": "bottomColor",
+      "slots": [
+        "lower"
+      ]
+    },
+    {
+      "kind": "palette-decoupling",
+      "selector": "shoeColor",
+      "slots": [
+        "footwear"
+      ]
+    },
+    {
+      "kind": "palette-material-model"
+    },
+    {
       "kind": "chest-insert",
-      "part": "upper-teal",
       "view": "front",
+      "when": {
+        "cup": "reference",
+        "frame": "reference",
+        "topStyle": "blouse-skirt"
+      },
       "size": "original"
     },
     {
       "kind": "chest-insert",
-      "part": "upper-teal",
       "view": "front",
+      "when": {
+        "cup": "reference",
+        "frame": "reference",
+        "topStyle": "blouse-skirt"
+      },
       "size": "aa"
     },
     {
       "kind": "chest-insert",
-      "part": "upper-teal",
       "view": "front",
+      "when": {
+        "cup": "reference",
+        "frame": "reference",
+        "topStyle": "blouse-skirt"
+      },
       "size": "a"
     },
     {
       "kind": "chest-insert",
-      "part": "upper-teal",
       "view": "front",
+      "when": {
+        "cup": "reference",
+        "frame": "reference",
+        "topStyle": "blouse-skirt"
+      },
       "size": "b"
     },
     {
       "kind": "chest-insert",
-      "part": "upper-teal",
       "view": "front",
+      "when": {
+        "cup": "reference",
+        "frame": "reference",
+        "topStyle": "blouse-skirt"
+      },
       "size": "c"
     },
     {
       "kind": "chest-insert",
-      "part": "upper-teal",
       "view": "front",
+      "when": {
+        "cup": "reference",
+        "frame": "reference",
+        "topStyle": "blouse-skirt"
+      },
       "size": "d"
     },
     {
       "kind": "chest-insert",
-      "part": "upper-teal",
       "view": "front",
+      "when": {
+        "cup": "reference",
+        "frame": "reference",
+        "topStyle": "blouse-skirt"
+      },
       "size": "e"
     },
     {
       "kind": "chest-insert",
-      "part": "upper-teal",
       "view": "front",
+      "when": {
+        "cup": "reference",
+        "frame": "reference",
+        "topStyle": "blouse-skirt"
+      },
       "size": "f"
     },
     {
       "kind": "chest-insert",
-      "part": "upper-teal",
       "view": "front",
+      "when": {
+        "cup": "reference",
+        "frame": "reference",
+        "topStyle": "blouse-skirt"
+      },
       "size": "g"
     },
     {
       "kind": "chest-insert",
-      "part": "upper-teal",
       "view": "front",
+      "when": {
+        "cup": "reference",
+        "frame": "reference",
+        "topStyle": "blouse-skirt"
+      },
       "size": "h"
     },
     {
       "kind": "chest-insert",
-      "part": "upper-teal",
       "view": "front",
+      "when": {
+        "cup": "reference",
+        "frame": "reference",
+        "topStyle": "blouse-skirt"
+      },
       "size": "i"
     },
     {
       "kind": "chest-insert",
-      "part": "upper-teal",
       "view": "front",
+      "when": {
+        "cup": "reference",
+        "frame": "reference",
+        "topStyle": "blouse-skirt"
+      },
       "size": "j"
     },
     {
       "kind": "chest-insert",
-      "part": "upper-teal",
       "view": "front",
-      "size": "k"
-    },
-    {
-      "kind": "chest-insert",
-      "part": "upper-navy",
-      "view": "front",
-      "size": "original"
-    },
-    {
-      "kind": "chest-insert",
-      "part": "upper-navy",
-      "view": "front",
-      "size": "aa"
-    },
-    {
-      "kind": "chest-insert",
-      "part": "upper-navy",
-      "view": "front",
-      "size": "a"
-    },
-    {
-      "kind": "chest-insert",
-      "part": "upper-navy",
-      "view": "front",
-      "size": "b"
-    },
-    {
-      "kind": "chest-insert",
-      "part": "upper-navy",
-      "view": "front",
-      "size": "c"
-    },
-    {
-      "kind": "chest-insert",
-      "part": "upper-navy",
-      "view": "front",
-      "size": "d"
-    },
-    {
-      "kind": "chest-insert",
-      "part": "upper-navy",
-      "view": "front",
-      "size": "e"
-    },
-    {
-      "kind": "chest-insert",
-      "part": "upper-navy",
-      "view": "front",
-      "size": "f"
-    },
-    {
-      "kind": "chest-insert",
-      "part": "upper-navy",
-      "view": "front",
-      "size": "g"
-    },
-    {
-      "kind": "chest-insert",
-      "part": "upper-navy",
-      "view": "front",
-      "size": "h"
-    },
-    {
-      "kind": "chest-insert",
-      "part": "upper-navy",
-      "view": "front",
-      "size": "i"
-    },
-    {
-      "kind": "chest-insert",
-      "part": "upper-navy",
-      "view": "front",
-      "size": "j"
-    },
-    {
-      "kind": "chest-insert",
-      "part": "upper-navy",
-      "view": "front",
-      "size": "k"
-    },
-    {
-      "kind": "chest-insert",
-      "part": "upper-rose",
-      "view": "front",
-      "size": "original"
-    },
-    {
-      "kind": "chest-insert",
-      "part": "upper-rose",
-      "view": "front",
-      "size": "aa"
-    },
-    {
-      "kind": "chest-insert",
-      "part": "upper-rose",
-      "view": "front",
-      "size": "a"
-    },
-    {
-      "kind": "chest-insert",
-      "part": "upper-rose",
-      "view": "front",
-      "size": "b"
-    },
-    {
-      "kind": "chest-insert",
-      "part": "upper-rose",
-      "view": "front",
-      "size": "c"
-    },
-    {
-      "kind": "chest-insert",
-      "part": "upper-rose",
-      "view": "front",
-      "size": "d"
-    },
-    {
-      "kind": "chest-insert",
-      "part": "upper-rose",
-      "view": "front",
-      "size": "e"
-    },
-    {
-      "kind": "chest-insert",
-      "part": "upper-rose",
-      "view": "front",
-      "size": "f"
-    },
-    {
-      "kind": "chest-insert",
-      "part": "upper-rose",
-      "view": "front",
-      "size": "g"
-    },
-    {
-      "kind": "chest-insert",
-      "part": "upper-rose",
-      "view": "front",
-      "size": "h"
-    },
-    {
-      "kind": "chest-insert",
-      "part": "upper-rose",
-      "view": "front",
-      "size": "i"
-    },
-    {
-      "kind": "chest-insert",
-      "part": "upper-rose",
-      "view": "front",
-      "size": "j"
-    },
-    {
-      "kind": "chest-insert",
-      "part": "upper-rose",
-      "view": "front",
+      "when": {
+        "cup": "reference",
+        "frame": "reference",
+        "topStyle": "blouse-skirt"
+      },
       "size": "k"
     }
   ]
