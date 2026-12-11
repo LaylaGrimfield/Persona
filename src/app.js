@@ -32,25 +32,20 @@ function design(c){
  const old=P.get(d.packId);if(old&&d.choices){for(const k of ["eyeStyle","expression"])if(old.defaults[k]!==undefined&&!Object.hasOwn(d.choices,k))d.choices[k]=old.defaults[k];}
  return d;
 }
-function choiceField(parent,label,obj,key,options,changed){
- const wrap=e("label",undefined,"field"),title=e("span",label),input=e("input"),list=e("datalist");
- const uid="choice-"+key+"-"+M.uid();list.id=uid;input.setAttribute("list",uid);input.setAttribute("aria-label",label);input.dataset.field=key;input.maxLength=80;
- input.value=obj[key]??"";input.placeholder="Choose or type a new value";
- for(const o of options){const item=e("option");item.value=o.id;item.label=o.label;list.append(item);}
- input.addEventListener("change",()=>{const v=P.normalizeValue(input.value,options);if(v)obj[key]=v;else delete obj[key];input.value=obj[key]||"";changed();});
- wrap.append(title,input,list);parent.append(wrap);return input;
-}
 function currentDesign(c){const d=design(c);return P.catalogResolve(c.species,d.choices,d.view,P.list(),d.packId);}
-function submitArtworkRequest(){
- const c=active();if(!c||Number(c.age)<18)return;
- const r=currentDesign(c);if(!r.missing.length){alert("This combination has no missing artwork.");return;}
- // Show the exact public payload before opening GitHub. No names, character IDs,
- // dates, profile text, relationships, or private browser logs are included.
- const request={schemaVersion:1,requests:r.missing};
- const body="Public generic artwork request. Please create 2–3 reference concepts first for any new species or unapproved design family. Await explicit owner approval before expanding.\n\n"+JSON.stringify(request,null,2);
- if(!confirm("Submit only these generic artwork selectors to public GitHub? Your character library is not included.\n\n"+JSON.stringify(request,null,2)))return;
- const url="https://github.com/LaylaGrimfield/Persona/issues/new?title="+encodeURIComponent("Artwork request: "+(P.normalizeValue(c.species)||"unspecified"))+"&body="+encodeURIComponent(body);
- if(url.length>7000){alert("Request is too large; export the missing artwork log and submit only the intended selectors.");return;}window.open(url,"_blank","noopener,noreferrer");
+const REQUEST_URL="https://github.com/LaylaGrimfield/Persona/issues/new?template=artwork.yml";
+function openArtworkRequests(){window.open(REQUEST_URL,"_blank","noopener,noreferrer");}
+function applyDesign(c,plan,species,key){
+ if(!plan)return false;const d=design(c);
+ const changes=Object.entries(d.choices).filter(([k,v])=>k!==key&&plan.choices[k]!==v);
+ if(changes.length&&!confirm("This option needs a compatible assembly. Also change:\n"+changes.map(([k,v])=>k+": "+v+" → "+(plan.choices[k]||"not applicable")).join("\n")))return false;
+ c.species=species;d.packId=plan.pack.id;d.choices=plan.choices;d.view=plan.view;persist();render();return true;
+}
+function publishedField(parent,label,value,options,changed){
+ const obj={value};const opts=options.map(o=>({value:o.id,label:o.label}));
+ if(!opts.some(o=>o.value===value))opts.unshift({value,label:"Saved / unavailable: "+(value||"not applicable")});
+ const input=field(parent,label,obj,"value",{options:opts},()=>{if(!changed(obj.value))input.value=value;});
+ input.dataset.field=label;return input;
 }
 function list(){
  const host=$("characters"),q=$("search").value.toLowerCase();host.replaceChildren();
@@ -68,7 +63,7 @@ function renderEditor(){
  const d=design(c),change=()=>{persist();list();updatePreview();};
  const f=(label,key,opts={})=>field(parent,label,c,key,opts,change);
  if(tab==="identity"){
-  for(const [label,key] of [["Name","name"],["Pronouns","pronouns"],["Gender","gender"],["Ethnicity / heritage","ethnicity"],["Species","species"],["World / setting","world"],["Occupation","occupation"]])f(label,key);
+  for(const [label,key] of [["Name","name"],["Pronouns","pronouns"],["Gender","gender"],["Ethnicity / heritage","ethnicity"],["World / setting","world"],["Occupation","occupation"]])f(label,key);
   f("Age","age",{type:"number",min:0,max:10000,step:1});f("Height (profile cm)","height",{type:"number",min:60,max:300,step:1});f("Weight (profile kg)","weight",{type:"number",min:10,max:500,step:1});return;
  }
  if(tab==="lore"){
@@ -77,12 +72,13 @@ function renderEditor(){
   for(const attr of c.custom){const box=e("div",undefined,"asset-box");field(box,"Field name",attr,"key",{},()=>persist());field(box,"Value",attr,"value",{type:"textarea"},()=>persist());box.append(btn("Remove field",()=>{c.custom=c.custom.filter(x=>x!==attr);persist();renderEditor();},"danger"));parent.append(box);}
   parent.append(btn("+ Custom field",()=>{c.custom.push({key:"",value:""});persist();renderEditor();}));return;
  }
- const dims=P.catalogDimensions();
- parent.append(e("p","Choose an existing value or type a new one. Artwork is selected automatically from the shared catalog; incompatible registration families are never mixed.","muted small"));
- choiceField(parent,"Species",c,"species",P.speciesOptions(),change);
- for(const dim of dims)choiceField(parent,dim.label,d.choices,dim.id,dim.options,()=>{persist();updatePreview();});
- parent.append(btn("Use compatible defaults",()=>{const p=P.preferredDefaults(c.species,d.choices);if(!p){alert("No registered reference exists for this species yet.");return;}if(!confirm("Replace artwork selections with the compatible reference defaults?"))return;d.packId=p.id;d.choices={...p.defaults};d.view="front";persist();renderEditor();updatePreview();}));
- parent.append(btn("Randomize available parts",()=>{const p=P.list().find(p=>!p.draft&&P.normalizeValue(p.species||"human")===P.normalizeValue(c.species));if(!p){alert("No complete artwork family exists for this species yet.");return;}d.packId=p.id;d.choices=P.randomSelection(p);d.view="front";persist();renderEditor();updatePreview();},"primary"));
+ const species=P.normalizeValue(c.species),dims=P.availableDimensions(species,d.choices,P.list(),d.view,d.packId);
+ parent.append(e("p","Only published, renderable options are selectable. Request new artwork on GitHub.","muted small"));
+ publishedField(parent,"Species",species,P.availableSpecies(),v=>applyDesign(c,P.bestComplete(v,d.choices),v,"species"));
+ for(const dim of dims)publishedField(parent,dim.label,d.choices[dim.id]||"",dim.options,v=>applyDesign(c,dim.options.find(o=>o.id===v)?.plan,species,dim.id));
+ parent.append(btn("Use compatible defaults",()=>{const plan=P.bestComplete(species);if(!plan){alert("No complete artwork is available for this species.");return;}applyDesign(c,plan,species,"");}));
+ parent.append(btn("Randomize available parts",()=>{const candidates=P.list().filter(p=>P.normalizeValue(p.species||"human")===species&&P.completeDesign(p));if(!candidates.length){alert("No complete artwork is available for this species.");return;}const p=candidates[Math.floor(Math.random()*candidates.length)],preferred=Object.fromEntries(p.dimensions.map(x=>[x.id,x.options[Math.floor(Math.random()*x.options.length)].id]));applyDesign(c,P.completeDesign(p,{},preferred),species,"");},"primary"));
+ parent.append(btn("Request new artwork on GitHub",openArtworkRequests));
  if(c.attachments?.length)parent.append(e("p",c.attachments.length+" legacy reusable assets are retained in the library backup. Pack anchors and attachment rendering are not yet authored.","muted small"));
 }
 const coverageCache=new WeakMap();
@@ -100,7 +96,7 @@ async function updatePreview(){
  const viewOptions=p?.views||[...new Set(P.list().flatMap(p=>p.views))];
  for(const view of viewOptions){const b=btn(view[0].toUpperCase()+view.slice(1),()=>{d.view=view;persist();updatePreview();},view===d.view?"active":"");views.append(b);}
  try{const counts=P.list().map(coverage);$("coverage").textContent="Shared artwork catalog · "+counts.reduce((n,a)=>n+a.available,0)+" / "+counts.reduce((n,a)=>n+a.expected,0)+" authored layer variants";}catch(err){$("coverage").textContent="Shared artwork catalog";}
- if(result.issues.length){status.textContent="Artwork pending: "+result.issues.length+" unresolved selection(s).";P.record(result.missing);const box=e("div",undefined,"missing-list");box.append(e("h3","Missing artwork"));for(const issue of result.issues)box.append(e("p",issue));box.append(e("p","Your request stays local until you explicitly submit the generic selectors to GitHub. New design families require reference concept approval before expansion.","muted small"));box.append(btn("Submit artwork request",submitArtworkRequest,"primary"));full.append(box);return;}
+ if(result.issues.length){status.textContent="Artwork pending: "+result.issues.length+" unresolved selection(s).";const box=e("div",undefined,"missing-list");box.append(e("h3","Missing artwork"));for(const issue of result.issues)box.append(e("p",issue));box.append(e("p","This saved design is not currently available. Choose a published option or request new artwork on GitHub.","muted small"));box.append(btn("Request new artwork",openArtworkRequests,"primary"));full.append(box);return;}
  status.textContent="Composing "+result.parts.length+" authored raster layers…";
  try{
   const canvas=await P.compose(p,d.choices,d.view),closeup=d.view==="front"?await P.compose(p,d.choices,"front",true):null;
@@ -159,7 +155,7 @@ function newRelationship(){const c=active(),other=state.characters.find(x=>x.id!
 
 function newCharacter(random=false){
  const c=M.character({name:random?"Character "+(state.characters.length+1):"Untitled character"});
- const p=P.preferredDefaults(c.species);if(p)c.modular={packId:p.id,view:"front",choices:random?P.randomSelection(p):{...p.defaults}};
+ const p=P.bestComplete(c.species);if(p)c.modular={packId:p.pack.id,view:"front",choices:random?(P.completeDesign(p.pack,{},P.randomSelection(p.pack))||p).choices:p.choices};
  state.characters.push(c);state.active=c.id;tab="appearance";persist();render();
 }
 function exportCanvas(canvas,suffix){if(!canvas)return;canvas.toBlob(blob=>{if(blob)download(nameFile(active()?.name)+"-"+suffix+".png",blob);else alert("PNG export failed.");},"image/png");}
@@ -174,8 +170,7 @@ function init(){
  const typePicker=$("graph-type");for(const type of ["all",...M.relationshipTypes]){const o=e("option",type==="all"?"All relationship types":type);o.value=type;typePicker.append(o);}
  typePicker.onchange=()=>{graphFilter=typePicker.value;renderRelationships();};$("graph-scope").onchange=()=>{graphScope=$("graph-scope").value;renderRelationships();};$("new-link").onclick=newRelationship;
  $("layer-png").onclick=()=>exportCanvas(previewCanvas,active()?.modular?.view||"front");$("layer-portrait-png").onclick=()=>exportCanvas(portraitCanvas,"portrait");
- $("missing-report").onclick=()=>download("persona-missing-artwork.json",new Blob([JSON.stringify({schemaVersion:1,requests:P.reports()},null,2)],{type:"application/json"}));
- $("report-issue").onclick=submitArtworkRequest;
+ $("report-issue").onclick=openArtworkRequests;
  switchWorkspace("studio");
 }
 M.load().then(async s=>{state=s;const warnings=await P.init();if(warnings.length)$("pack-warnings").textContent=warnings.join(" · ");init();persist();}).catch(err=>{$("status").textContent="Library unavailable: "+err.message;document.querySelectorAll("button").forEach(b=>b.disabled=true);});

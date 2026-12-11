@@ -1,0 +1,43 @@
+name: Artwork request
+description: Request a new reusable design or missing compatible variants.
+title: "[Artwork] "
+body:
+  - type: markdown
+    attributes:
+      value: "Public request only. Do not include private character profiles or relationships. New visual designs receive concept previews for approval before expansion."
+  - type: dropdown
+    id: category
+    attributes:
+      label: Asset category
+      options:
+        - Species
+        - Body frame or fit
+        - Outfit
+        - Hairstyle
+        - Eye shape
+        - Iris design
+        - Expression
+        - Accessory or tattoo
+        - Colour variant
+        - New asset category
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: design
+    attributes:
+      label: Requested design
+      description: Describe the style, shape, colour, reference images and desired variations.
+    validations:
+      required: true
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: Compatibility scope
+      description: By default, all applicable published species, frames, garment fits, poses and views. Explain exclusions if needed.
+      placeholder: All compatible body frames and fits
+  - type: textarea
+    id: references
+    attributes:
+      label: References and additional notes
+      description: Optional public reference links or images that you have permission to share.

@@ -98,6 +98,36 @@ function catalogResolve(species,raw={},view="front",source=[...packs.values()],h
  return {pack:null,chosen:choices,parts:[],issues:["No compatible registered artwork for this design. A new reference concept is required."],missing:[{kind:"concept",pack:"catalog",view,slot:"concept",when:{species:kind||"unspecified",...choices}}]};
 }
 
+// Join authored parts, not the theoretical Cartesian product of planned choices.
+const joinCache=new WeakMap();
+function completeDesign(p,forced={},preferred={},view="front",budget=30000){
+ if(!p.views.includes(view))return null;
+ const dims=new Map(p.dimensions.map(d=>[d.id,d])),initial={};
+ for(const [k,v] of Object.entries(forced)){if(!dims.has(k)){if(v!=="not-applicable")return null;continue;}if(!dims.get(k).options.some(o=>o.id===v))return null;initial[k]=v;}
+ let cache=joinCache.get(p);if(!cache){cache=new Map();joinCache.set(p,cache);}
+ if(!cache.has(view))cache.set(view,p.slots.filter(s=>s.required).map(s=>p.parts.filter(a=>a.slot===s.id&&a.views[view])).sort((a,b)=>a.length-b.length));
+ const groups=cache.get(view);if(groups.some(g=>!g.length))return null;
+ const score=a=>Object.entries(a.when).reduce((n,[k,v])=>n+(preferred[k]===v?3:(!Object.hasOwn(preferred,k)&&p.defaults[k]===v?1:0)),0);
+ const ordered=groups.map(g=>g.slice().sort((a,b)=>score(b)-score(a)));
+ let steps=0;
+ function visit(i,c){
+  if(++steps>budget)return null;
+  if(i===ordered.length){const choices={...c};for(const d of p.dimensions)if(!Object.hasOwn(choices,d.id))choices[d.id]=d.options.some(o=>o.id===preferred[d.id])?preferred[d.id]:p.defaults[d.id];return resolve(p,choices,view).issues.length?null:choices;}
+  for(const a of ordered[i]){if(steps>=budget)return null;if(Object.entries(a.when).some(([k,v])=>Object.hasOwn(c,k)&&c[k]!==v))continue;const result=visit(i+1,{...c,...a.when});if(result)return result;}return null;
+ }
+ const choices=visit(0,initial);return choices?{pack:p,choices,view}:null;
+}
+function bestComplete(species,preferred={},forced={},source=[...packs.values()],view="front",hint=""){
+ const matches=source.filter(p=>speciesOf(p)===normalizeValue(species)).map(p=>completeDesign(p,forced,preferred,view)).filter(Boolean);
+ const score=r=>Object.entries(preferred).reduce((n,[k,v])=>n+(r.choices[k]===v?1:0),0);
+ matches.sort((a,b)=>score(b)-score(a)||Number(b.pack.id===hint)-Number(a.pack.id===hint));return matches[0]||null;
+}
+function availableSpecies(source=[...packs.values()]){return speciesOptions(source.filter(p=>completeDesign(p)));}
+function availableDimensions(species,preferred={},source=[...packs.values()],view="front",hint=""){
+ const relevant=source.filter(p=>speciesOf(p)===normalizeValue(species)&&completeDesign(p,{},preferred,view));
+ return catalogDimensions(relevant).map(d=>({...d,options:d.options.map(o=>({...o,plan:bestComplete(species,preferred,{[d.id]:o.id},relevant,view,hint)})).filter(o=>o.plan)})).filter(d=>d.options.length);
+}
+
 const packs=new Map();
 async function init(){
  const warnings=[];
@@ -107,5 +137,5 @@ async function init(){
 const LOG="persona-missing-artwork-v1";
 function reports(){try{const data=JSON.parse(localStorage.getItem(LOG)||"[]");return Array.isArray(data)?data:[];}catch{return [];}}
 function record(missing){if(!missing.length)return;try{const map=new Map(reports().map(r=>[JSON.stringify([r.pack,r.view,r.slot,r.when]),r]));for(const m of missing){const k=JSON.stringify([m.pack,m.view,m.slot,m.when]);map.set(k,{...m,count:(map.get(k)?.count||0)+1});}localStorage.setItem(LOG,JSON.stringify([...map.values()].slice(-2000)));}catch(e){console.warn("Missing artwork log unavailable",e);}}
-globalThis.PersonaParts={validate,selection,resolve,randomSelection,audit,compose,init,normalizeValue,catalogDimensions,speciesOptions,preferredDefaults,catalogResolve,list:()=>[...packs.values()],get:k=>packs.get(k),reports,record};
+globalThis.PersonaParts={validate,selection,resolve,randomSelection,audit,compose,init,normalizeValue,catalogDimensions,speciesOptions,preferredDefaults,catalogResolve,completeDesign,bestComplete,availableSpecies,availableDimensions,list:()=>[...packs.values()],get:k=>packs.get(k),reports,record};
 })();

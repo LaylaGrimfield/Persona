@@ -25,3 +25,13 @@ const prod=P.catalogResolve("Human",draft.defaults,"front",[starter,draft]);asse
 const mixed=P.catalogResolve("Human",{...starter.defaults,frame:"average"},"front",[starter,draft]);assert.equal(mixed.pack,null);
 const custom=M.normalize({version:1,characters:[{id:"dragon",species:"Dragon",modular:{packId:"",choices:{hairColor:"moonlight-silver"}}}],assets:[],links:[]});assert.equal(custom.characters[0].species,"Dragon");assert.equal(custom.characters[0].modular.choices.hairColor,"moonlight-silver");
 console.log("PASS: shared catalog, registration isolation, custom species and appearance requests, library persistence.");
+
+assert.equal(P.availableSpecies([starter,draft]).length,1);
+const published=P.availableDimensions("human",starter.defaults,[starter,draft]);
+assert.ok(published.find(d=>d.id==="hairColor").options.some(o=>o.id==="brunette"));
+assert.ok(!published.find(d=>d.id==="frame").options.some(o=>o.id==="average"));
+assert.equal(P.completeDesign(draft),null);
+assert.equal(P.bestComplete("dragon",{}, {},[starter,draft]),null);
+for(const d of published)for(const o of d.options)assert.equal(P.resolve(o.plan.pack,o.plan.choices).issues.length,0);
+const preferred=P.bestComplete("human",starter.defaults,{hairColor:"brunette"},[starter,draft]);assert.equal(preferred.choices.hairColor,"brunette");
+console.log("PASS: published-only compatible options, no unrenderable draft designs.");

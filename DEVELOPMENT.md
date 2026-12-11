@@ -1,5 +1,12 @@
 # Persona development ledger
 
+## 5.2.0 — issue-driven artwork production
+
+- Replaced free-text artwork fields with published-only compatible selectors. Internal native registration remains intact; switching options may require an explicit confirmation of dependent selection changes. Private identity, lore and relationship data remain editable.
+- Added GitHub artwork issue form and six seed requests. New categories and compatible variants are handled by the scheduled worker with reference approval and per-request coverage matrices. The application links to the blank issue form without profile data.
+- Added authored-layer join tests and browser checks for published options and issue links. Existing incomplete saved designs are preserved. Browser CI and deployment must still pass.
+
+
 ## 5.1.0 — shared catalog and concept requests
 
 - Removed the pack selector and local pack installation from the active editor. All bundled registration families contribute to one catalog with editable text options. Existing Atelier artwork and character IDs are retained. Incompatible image coordinates are kept separate internally.
