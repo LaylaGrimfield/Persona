@@ -121,8 +121,18 @@ function preferredDefaults(species,raw={},source=[...packs.values()]){
 function catalogResolve(species,raw={},view="front",source=[...packs.values()],hint=""){
  const kind=normalizeValue(species),dims=catalogDimensions(source),choices={};
  for(const [k,v] of Object.entries(raw)){if(!id(k))continue;const d=dims.find(x=>x.id===k),value=normalizeValue(v,d?.options);if(value)choices[k]=value;}
- const candidates=source.filter(p=>speciesOf(p)===kind&&p.views.includes(view)&&Object.entries(choices).every(([k,v])=>{const d=p.dimensions.find(x=>x.id===k);return d?d.options.some(o=>o.id===v):v==="not-applicable";}));
- const matches=candidates.map(p=>({pack:p,...resolve(p,choices,view)})).sort((a,b)=>a.issues.length-b.issues.length||Number(b.pack.id===hint)-Number(a.pack.id===hint));
+ const candidates=source.filter(p=>speciesOf(p)===kind&&p.views.includes(view)&&Object.entries(choices).every(([k,v])=>{if(k==="cup")return true;const d=p.dimensions.find(x=>x.id===k);return d?d.options.some(o=>o.id===v):v==="not-applicable";}));
+ // Legacy cup is an internal garment registration key, not the independent breast-size control.
+ // Resolve it from the exact selected garment, never by changing frame, style or colour.
+ const matches=candidates.map(p=>{
+  const selected=selection(p,choices),upper=p.slots.find(s=>s.id==="upper"),cupOptions=p.dimensions.find(d=>d.id==="cup")?.options;
+  if(upper?.requires.includes("cup")&&cupOptions){
+   const fits=p.parts.filter(a=>a.slot==="upper"&&a.views[view]&&upper.requires.every(k=>k==="cup"||a.when[k]===selected[k]));
+   const fit=fits.find(a=>a.when.cup===selected.cup)||fits.find(a=>a.when.cup===p.defaults.cup)||fits[0];
+   selected.cup=fit?.when.cup??(cupOptions.some(o=>o.id===selected.cup)?selected.cup:p.defaults.cup);
+  }
+  return {pack:p,...resolve(p,selected,view)};
+ }).sort((a,b)=>a.issues.length-b.issues.length||Number(b.pack.id===hint)-Number(a.pack.id===hint));
  if(matches.length)return matches[0];
  return {pack:null,chosen:choices,parts:[],issues:["No compatible registered artwork for this design. A new reference concept is required."],missing:[{kind:"concept",pack:"catalog",view,slot:"concept",when:{species:kind||"unspecified",...choices}}]};
 }

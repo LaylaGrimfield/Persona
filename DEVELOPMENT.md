@@ -1,5 +1,10 @@
 # Persona development ledger
 
+## Internal legacy garment fit correction
+
+- The invisible historical `cup` selector could block otherwise valid garments after changing body/wardrobe. Catalog resolution now picks an existing exact registered upper based on frame, style and colour, retaining the user's independent breastSize and every other selector. The renderer uses the resolved registration keys. No missing raster is substituted. Compatibility audit remains unchanged because outstanding physical registrations still need work.
+
+
 ## 5.3.2 — First universal compatibility artwork batch
 
 - Added 15 lossless recoloured raster layers from the registered Core Anime originals: 6 matched front/rear hair colours, 2 skin tones, 2 iris colours, 2 tops, 2 trousers and 1 footwear. Preserved alpha, original geometry and native registration; visually inspected four actual mixed-colour composites. All 648 combinations of these six independent colour selectors are covered on the existing average casual design, with breast fitting preserved. Universal audit improves from 8/130 to 23/130; 107 gaps remain. No new published logical choices, no fabricated shapes, no baseline modification. Legacy cross-body clothing still needs garment-independent covered base artwork, accurate hair/expression geometry and visual registration. Issue #9 remains open.

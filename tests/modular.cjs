@@ -50,3 +50,7 @@ console.log("PASS: persisted independent breast sizes, mandatory per-garment fit
 // All currently published colour choices are independently usable on the registered average frame.
 const colorKeys=["skinTone","hairColor","eyeColor","topColor","bottomColor","shoeColor"],colorValues=[["original","warm-tan","deep"],["golden-brown","brunette","black","auburn"],["blue","green","brown"],["teal","navy","rose"],["charcoal","ivory","sage"],["brown","black"]];
 let colourCount=0;function colourWalk(i,choices){if(i===colorKeys.length){const resolved=P.resolve(draft,choices);assert.equal(resolved.issues.length,0);assert.equal(resolved.parts.length,8);colourCount++;return;}for(const value of colorValues[i])colourWalk(i+1,{...choices,[colorKeys[i]]:value});}colourWalk(0,draft.defaults);assert.equal(colourCount,648);console.log("PASS: 648 independent Core Anime colour combinations.");
+
+// Invisible historical cup metadata must not block a real garment or affect other choices.
+for(const p of [starter,draft]){const otherCup=p.id===starter.id?"b":"reference";const raw={...p.defaults,cup:otherCup};const fit=P.catalogResolve("human",raw,"front",[starter,draft],p.id);assert.equal(fit.issues.length,0);assert.equal(fit.pack.id,p.id);assert.equal(fit.chosen.cup,p.defaults.cup);assert.equal(raw.cup,otherCup);for(const [k,v] of Object.entries(raw))if(k!=="cup")assert.equal(fit.chosen[k],v);}
+console.log("PASS: internal legacy cup no longer blocks garment selection.");

@@ -108,7 +108,7 @@ async function updatePreview(){
  if(result.issues.length){status.textContent="Artwork pending: "+result.issues.length+" unresolved selection(s).";const box=e("div",undefined,"missing-list");box.append(e("h3","Missing artwork"));for(const issue of result.issues)box.append(e("p",issue));box.append(e("p","Your selections are preserved. Missing cross-fit artwork is a production gap, not an incompatible character choice. Load a complete preset only if you explicitly want to replace the entire appearance.","muted small"));box.append(btn("Request new artwork",openArtworkRequests,"primary"));full.append(box);return;}
  status.textContent="Composing "+result.parts.length+" authored raster layers…";
  try{
-  const canvas=await P.compose(p,d.choices,d.view,false,d.breastSize),closeup=d.view==="front"?await P.compose(p,d.choices,"front",true,d.breastSize):null;
+  const canvas=await P.compose(p,result.chosen,d.view,false,d.breastSize),closeup=d.view==="front"?await P.compose(p,result.chosen,"front",true,d.breastSize):null;
   if(seq!==previewSerial||workspace!=="studio")return;
   full.replaceChildren(canvas);if(closeup)portrait.replaceChildren(closeup);else portrait.append(e("p","Front portrait only.","empty"));
   previewCanvas=canvas;portraitCanvas=closeup;
