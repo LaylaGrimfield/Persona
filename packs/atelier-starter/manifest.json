@@ -625,5 +625,6 @@
     "front"
   ],
   "notes": "Demonstration: one reference silhouette and long wavy hairstyle. Distinct pre-rendered colour variants, not a cup-calibrated shape library.",
-  "species": "human"
+  "species": "human",
+  "legacyRegistration": true
 }

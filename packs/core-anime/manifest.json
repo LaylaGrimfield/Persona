@@ -511,5 +511,6 @@
     }
   ],
   "notes": "Registered painterly default, front view, available now; further combinations remain draft.",
-  "species": "human"
+  "species": "human",
+  "rigId": "persona-rig-01"
 }

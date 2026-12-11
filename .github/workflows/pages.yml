@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node tests/modular.cjs && node scripts/audit.cjs
+      - run: node tests/modular.cjs && node scripts/audit.cjs && node scripts/compatibility.cjs
       - run: python3 -m pip install Pillow==11.3.0 && python3 tests/raster.py
       - run: npm install --ignore-scripts --no-audit --no-fund --package-lock=false
       - run: npx playwright install --with-deps chromium

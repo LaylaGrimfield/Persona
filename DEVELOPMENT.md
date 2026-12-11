@@ -1,5 +1,10 @@
 # Persona development ledger
 
+## Universal compatibility CI gate (#9)
+
+- Canonical rig metadata and immutable migration baseline, exact cross-fit report: 8/130 currently registered obligations, 122 outstanding. CI blocks new missing obligations and removal of already published choices. Full migration remains outstanding until --complete passes and visual checks pass. Both worker instructions point to verified permanent Drive reference PNGs and exact raster archive; #9 tracks all remaining cross-fit work.
+
+
 ## Universal interoperability migration (5.3.0)
 
 - Owner requires all logical parts to work on all bodies, species and fits. Split outfit into independent top, bottom and footwear selectors, migrate old saved outfit IDs, and preserve unrelated choices during ordinary edits. Missing cross-fit combinations are displayed as pending rather than changing the design or inventing raster files. Existing fully registered presets remain explicit recovery shortcuts.

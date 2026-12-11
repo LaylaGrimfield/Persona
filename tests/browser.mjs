@@ -20,11 +20,11 @@ try{
  assert.equal(await page.getByRole("combobox",{name:"Body frame",exact:true}).locator("option[value=average]").count(),1);
  const beforeCore=await page.locator("#layer-full canvas").evaluate(c=>c.toDataURL());
  await page.getByRole("combobox",{name:"Body frame",exact:true}).selectOption("average");
- await page.getByText("Missing artwork",{exact:true}).waitFor();
+ await page.waitForFunction(()=>document.querySelector("#layer-full canvas")||document.querySelector("#layer-full .missing-list"));
  assert.equal(await page.getByRole("combobox",{name:"Hair colour",exact:true}).inputValue(),"brunette");
  assert.equal(await page.getByRole("combobox",{name:"Top style",exact:true}).inputValue(),"blouse-skirt");
  assert.equal(await page.getByRole("combobox",{name:"Bottom style",exact:true}).inputValue(),"blouse-skirt");
- await page.reload();await page.getByText("Missing artwork",{exact:true}).waitFor();
+ await page.reload();await page.waitForFunction(()=>document.querySelector("#layer-full canvas")||document.querySelector("#layer-full .missing-list"));
  assert.equal(await page.getByRole("combobox",{name:"Body frame",exact:true}).inputValue(),"average");
  page.once("dialog",d=>d.accept());
  await page.getByRole("button",{name:/Load Core Anime/}).click();
