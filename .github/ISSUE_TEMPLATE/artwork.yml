@@ -1,6 +1,5 @@
 name: Persona feature request
 description: Request anything you want added or changed in Persona.
-title: ""
 body:
   - type: textarea
     id: request
