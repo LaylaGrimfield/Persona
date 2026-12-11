@@ -4,3 +4,5 @@
 - Core Anime: no authored parts yet. Record original generation/editing method, licence and validation for each accepted batch.
 
 - Core Anime source batch 01 (2026-12-11): 11 original AI-generated PNGs, including one complete reference and ten candidate layers, stored in artwork/staging/core-anime/2026-12-11-batch-01/. Original RGBA files preserved. Decoded locally; registration and composite visual verification pending. No part is counted as a production asset yet.
+
+- Issue #1 revision 01 (2026-12-11): two original AI-generated reference sheets and two lossless WebP review crops from sheet 01, committed in artwork/staging/concepts/1/rev-01/. The second sheet is an alternate study. Concept art is staged for review only; no modular registration or coverage credit. See the revision README.

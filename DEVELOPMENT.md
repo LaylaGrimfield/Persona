@@ -1,5 +1,10 @@
 # Persona development ledger
 
+## Core Anime reference review — issue #1, rev-01
+
+- Manual scheduled-task run verified successful Pages workflow #184 for Persona 5.2.0 and six open artwork issues. Generated two reference sheets and committed both original PNGs plus two lossless review panels. Issue #1 requires owner approval of one exact concept revision before modular production. No production assets added; Core Anime remains 0/249. Downstream issues depend on reference approval.
+
+
 ## 5.2.0 — issue-driven artwork production
 
 - Replaced free-text artwork fields with published-only compatible selectors. Internal native registration remains intact; switching options may require an explicit confirmation of dependent selection changes. Private identity, lore and relationship data remain editable.
