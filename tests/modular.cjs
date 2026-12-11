@@ -29,8 +29,8 @@ console.log("PASS: shared catalog, registration isolation, custom species and ap
 assert.equal(P.availableSpecies([starter,draft]).length,1);
 const published=P.availableDimensions("human",starter.defaults,[starter,draft]);
 assert.ok(published.find(d=>d.id==="hairColor").options.some(o=>o.id==="brunette"));
-assert.ok(!published.find(d=>d.id==="frame").options.some(o=>o.id==="average"));
-assert.equal(P.completeDesign(draft),null);
+assert.ok(published.find(d=>d.id==="frame").options.some(o=>o.id==="average"));
+const coreDefault=P.completeDesign(draft);assert.ok(coreDefault);assert.equal(P.resolve(draft,coreDefault.choices).parts.length,8);assert.equal(P.resolve(draft,coreDefault.choices).issues.length,0);assert.equal(P.audit(draft).available,8);assert.equal(P.completeDesign(draft,{frame:"slim"}),null);assert.equal(P.bestComplete("human",starter.defaults,{frame:"average"},[starter,draft]).pack.id,draft.id);
 assert.equal(P.bestComplete("dragon",{}, {},[starter,draft]),null);
 for(const d of published)for(const o of d.options)assert.equal(P.resolve(o.plan.pack,o.plan.choices).issues.length,0);
 const preferred=P.bestComplete("human",starter.defaults,{hairColor:"brunette"},[starter,draft]);assert.equal(preferred.choices.hairColor,"brunette");

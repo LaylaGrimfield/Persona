@@ -1,5 +1,11 @@
 # Persona development ledger
 
+## Core Anime first production assembly (#1)
+
+- Registered the eight approved default source PNGs into native 768 × 1536 positions; isolated alpha bounds, independently positioned head/neck and arms, resampled mismatched artwork to the approved reference pose, then alpha-composited all slots in manifest order. Visually inspected the actual 384 × 768 composite: hair and face align, garment seams overlap and full figure renders. No generated substitutes or reused geometry claimed as alternate shapes. Exact original source images remain in staging.
+- Added eight native transparent raster parts to Core Anime 0.1.1 and regenerated coverage: 8/249, 241 pending. The average frame / casual / short straight brunette default is now eligible for the editor; keep draft true for missing variants. Updated unit and real-browser tests to require the new option, actual raster rendering and persistence. CI and deployment must still pass; #1 and #7 remain open.
+
+
 ## Simplified multi-concept workflow test — issue #7
 
 - Verified owner approval of both distinct rev-01 concepts, https://github.com/LaylaGrimfield/Persona/issues/7#issuecomment-7634368884. Batch `issue7-rev01-batch02` adds one original garment source sheet for concept-01 to staging. Drive readback SHA-256 and Git blob SHA match the source. Not a registered native layer or accepted assembly; concept-02 source and all fit/colour coverage remain pending. The erroneous second output was discarded. Core Anime remains 0/249 production layers.

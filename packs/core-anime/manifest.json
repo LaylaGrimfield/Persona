@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "persona-modular-pack",
   "id": "core-anime",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "title": "Core Anime (artwork in progress)",
   "license": "Original artwork; see artwork/PROVENANCE.md.",
   "draft": true,
@@ -333,7 +333,153 @@
       "required": true
     }
   ],
-  "parts": [],
-  "notes": "Independent production family. Incomplete combinations show explicit missing artwork instead of substitutes.",
+  "parts": [
+    {
+      "id": "default-rev01-rear-hair",
+      "slot": "rear-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "short",
+        "hairStyle": "straight",
+        "hairColor": "brunette"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/default-rev01/rear-hair.png",
+          "x": 273,
+          "y": 24,
+          "width": 222,
+          "height": 230
+        }
+      }
+    },
+    {
+      "id": "default-rev01-base",
+      "slot": "base",
+      "when": {
+        "frame": "average",
+        "skinTone": "warm-tan"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/default-rev01/base.png",
+          "x": 177,
+          "y": 40,
+          "width": 414,
+          "height": 800
+        }
+      }
+    },
+    {
+      "id": "default-rev01-lower",
+      "slot": "lower",
+      "when": {
+        "frame": "average",
+        "outfit": "casual",
+        "bottomColor": "charcoal"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/default-rev01/lower.png",
+          "x": 226,
+          "y": 633,
+          "width": 316,
+          "height": 773
+        }
+      }
+    },
+    {
+      "id": "default-rev01-footwear",
+      "slot": "footwear",
+      "when": {
+        "frame": "average",
+        "outfit": "casual",
+        "shoeColor": "brown"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/default-rev01/footwear.png",
+          "x": 234,
+          "y": 1372,
+          "width": 300,
+          "height": 139
+        }
+      }
+    },
+    {
+      "id": "default-rev01-upper",
+      "slot": "upper",
+      "when": {
+        "frame": "average",
+        "cup": "b",
+        "outfit": "casual",
+        "topColor": "teal"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/default-rev01/upper.png",
+          "x": 207,
+          "y": 255,
+          "width": 354,
+          "height": 430
+        }
+      }
+    },
+    {
+      "id": "default-rev01-eyes",
+      "slot": "eyes",
+      "when": {
+        "frame": "average",
+        "eyeColor": "blue",
+        "eyeStyle": "soft"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/default-rev01/eyes.png",
+          "x": 327,
+          "y": 115,
+          "width": 114,
+          "height": 41
+        }
+      }
+    },
+    {
+      "id": "default-rev01-mouth",
+      "slot": "mouth",
+      "when": {
+        "frame": "average",
+        "expression": "neutral"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/default-rev01/mouth.png",
+          "x": 365,
+          "y": 189,
+          "width": 38,
+          "height": 12
+        }
+      }
+    },
+    {
+      "id": "default-rev01-front-hair",
+      "slot": "front-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "short",
+        "hairStyle": "straight",
+        "hairColor": "brunette"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/default-rev01/front-hair.png",
+          "x": 273,
+          "y": 19,
+          "width": 222,
+          "height": 234
+        }
+      }
+    }
+  ],
+  "notes": "Registered painterly default, front view, available now; further combinations remain draft.",
   "species": "human"
 }

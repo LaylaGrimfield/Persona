@@ -11,8 +11,8 @@
     {
       "pack": "core-anime",
       "expected": 249,
-      "available": 0,
-      "missing": 249
+      "available": 8,
+      "missing": 241
     }
   ],
   "missing": [
@@ -288,17 +288,6 @@
         "frame": "average",
         "hairLength": "short",
         "hairStyle": "straight",
-        "hairColor": "brunette"
-      }
-    },
-    {
-      "pack": "core-anime",
-      "view": "front",
-      "slot": "rear-hair",
-      "when": {
-        "frame": "average",
-        "hairLength": "short",
-        "hairStyle": "straight",
         "hairColor": "black"
       }
     },
@@ -850,15 +839,6 @@
       "slot": "base",
       "when": {
         "frame": "average",
-        "skinTone": "warm-tan"
-      }
-    },
-    {
-      "pack": "core-anime",
-      "view": "front",
-      "slot": "base",
-      "when": {
-        "frame": "average",
         "skinTone": "deep"
       }
     },
@@ -936,16 +916,6 @@
       "when": {
         "frame": "average",
         "outfit": "casual",
-        "bottomColor": "charcoal"
-      }
-    },
-    {
-      "pack": "core-anime",
-      "view": "front",
-      "slot": "lower",
-      "when": {
-        "frame": "average",
-        "outfit": "casual",
         "bottomColor": "navy"
       }
     },
@@ -1047,16 +1017,6 @@
         "frame": "slim",
         "outfit": "formal",
         "shoeColor": "black"
-      }
-    },
-    {
-      "pack": "core-anime",
-      "view": "front",
-      "slot": "footwear",
-      "when": {
-        "frame": "average",
-        "outfit": "casual",
-        "shoeColor": "brown"
       }
     },
     {
@@ -1347,17 +1307,6 @@
         "cup": "a",
         "outfit": "formal",
         "topColor": "navy"
-      }
-    },
-    {
-      "pack": "core-anime",
-      "view": "front",
-      "slot": "upper",
-      "when": {
-        "frame": "average",
-        "cup": "b",
-        "outfit": "casual",
-        "topColor": "teal"
       }
     },
     {
@@ -1715,16 +1664,6 @@
         "frame": "slim",
         "eyeColor": "brown",
         "eyeStyle": "sharp"
-      }
-    },
-    {
-      "pack": "core-anime",
-      "view": "front",
-      "slot": "eyes",
-      "when": {
-        "frame": "average",
-        "eyeColor": "blue",
-        "eyeStyle": "soft"
       }
     },
     {
@@ -1853,15 +1792,6 @@
       "when": {
         "frame": "slim",
         "expression": "smile"
-      }
-    },
-    {
-      "pack": "core-anime",
-      "view": "front",
-      "slot": "mouth",
-      "when": {
-        "frame": "average",
-        "expression": "neutral"
       }
     },
     {
@@ -2153,17 +2083,6 @@
         "hairLength": "long",
         "hairStyle": "wavy",
         "hairColor": "auburn"
-      }
-    },
-    {
-      "pack": "core-anime",
-      "view": "front",
-      "slot": "front-hair",
-      "when": {
-        "frame": "average",
-        "hairLength": "short",
-        "hairStyle": "straight",
-        "hairColor": "brunette"
       }
     },
     {
