@@ -80,7 +80,7 @@ function renderEditor(){
   parent.append(btn("+ Custom field",()=>{c.custom.push({key:"",value:""});persist();renderEditor();}));return;
  }
  const species=P.normalizeValue(c.species),dims=P.independentDimensions(species,d.choices,P.list(),d.view,d.packId);
- parent.append(e("p","Choose each component independently. Fit pending means artwork needs registration for this combination; no unrelated selection will change.","muted small"));
+ parent.append(e("p","Atelier is the only active preset. Choose colours independently; missing layer or size artwork is tracked in the foundation backlog.","muted small"));
  publishedField(parent,"Species",species,P.availableSpecies(),v=>applyChoice(c,"species",v));
  const current=currentDesign(c),upper=current.parts.find(a=>a.slot==="upper");
  publishedField(parent,"Breast size",d.breastSize,P.chestOptions(P.list(),upper,d.view,d.breastSize),v=>{d.breastSize=v;persist();render();return true;});
@@ -106,7 +106,7 @@ async function updatePreview(){
  const viewOptions=p?.views||[...new Set(P.list().flatMap(p=>p.views))];
  for(const view of viewOptions){const b=btn(view[0].toUpperCase()+view.slice(1),()=>{d.view=view;persist();updatePreview();},view===d.view?"active":"");views.append(b);}
  try{const counts=P.list().map(coverage);$("coverage").textContent="Shared artwork catalog · "+counts.reduce((n,a)=>n+a.available,0)+" / "+counts.reduce((n,a)=>n+a.expected,0)+" authored layer variants";}catch(err){$("coverage").textContent="Shared artwork catalog";}
- if(result.issues.length){status.textContent="Artwork pending: "+result.issues.length+" unresolved selection(s).";const box=e("div",undefined,"missing-list");box.append(e("h3","Missing artwork"));for(const issue of result.issues)box.append(e("p",issue));box.append(e("p","Your selections are preserved. Missing cross-fit artwork is a production gap, not an incompatible character choice. Load a complete preset only if you explicitly want to replace the entire appearance.","muted small"));box.append(btn("Request new artwork",openArtworkRequests,"primary"));full.append(box);return;}
+ if(result.issues.length){status.textContent="Artwork pending: "+result.issues.length+" unresolved selection(s).";const box=e("div",undefined,"missing-list");box.append(e("h3","Missing artwork"));for(const issue of result.issues)box.append(e("p",issue));box.append(e("p","Your selections are preserved. Missing cross-fit artwork is a production gap, not an incompatible character choice. Load Atelier explicitly if this is an archived appearance; your saved selections remain intact until you choose to replace them.","muted small"));box.append(btn("Request new artwork",openArtworkRequests,"primary"));full.append(box);return;}
  status.textContent="Composing "+result.parts.length+" authored raster layers…";
  try{
   const canvas=await P.compose(p,result.chosen,d.view,false,d.breastSize),closeup=d.view==="front"?await P.compose(p,result.chosen,"front",true,d.breastSize):null;

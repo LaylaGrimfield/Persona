@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "kind": "persona-modular-pack",
   "id": "atelier-starter",
-  "title": "Atelier reference artwork",
-  "version": "1.1.1",
+  "title": "Atelier",
+  "version": "1.2.0",
   "license": "Original generated illustration from Persona Atelier, segmented and recoloured for this demonstration.",
   "canvas": {
     "width": 489,
@@ -624,7 +624,7 @@
   "views": [
     "front"
   ],
-  "notes": "Demonstration: one reference silhouette and long wavy hairstyle. Distinct pre-rendered colour variants, not a cup-calibrated shape library.",
+  "notes": "Sole active reference, 489 × 1521 native canvas; foundation layering and size migration pending.",
   "species": "human",
-  "legacyRegistration": true
+  "rigId": "atelier-rig-01"
 }

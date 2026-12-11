@@ -148,7 +148,7 @@ function catalogResolve(species,raw={},view="front",source=[...packs.values()],h
   return {pack:p,...resolve(p,selected,view)};
  }).sort((a,b)=>a.issues.length-b.issues.length||Number(b.pack.id===hint)-Number(a.pack.id===hint));
  if(matches.length)return matches[0];
- return {pack:null,chosen:choices,parts:[],issues:["No compatible registered artwork for this design. A new reference concept is required."],missing:[{kind:"concept",pack:"catalog",view,slot:"concept",when:{species:kind||"unspecified",...choices}}]};
+ return {pack:null,chosen:choices,parts:[],issues:["This appearance is not registered in the active Atelier preset. Archived selections are preserved; load Atelier to switch."],missing:[{kind:"concept",pack:"catalog",view,slot:"concept",when:{species:kind||"unspecified",...choices}}]};
 }
 
 // Join authored parts, not the theoretical Cartesian product of planned choices.

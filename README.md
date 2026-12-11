@@ -1,14 +1,7 @@
-# Persona 5 — Modular character and story studio
+# Persona — Atelier foundation
 
 [Open Persona](https://laylagrimfield.github.io/Persona/)
 
-Browser-only character library, exact raster character assembly and relationship atlas. Old rendering engines and local generation service are removed from the current source tree. Character IDs, relationship timelines, lore, metadata and legacy attachments remain readable in version-1 libraries. No browser data is erased.
+Browser-local character library, layered artwork editor and relationship atlas. Atelier is the sole active preset. New bodies and artwork designs are paused until the existing preset is perfectly modular, including AA–K for every current outfit colour. Other artwork is archived and not shipped. Existing profiles, relationships and saved choices remain intact; explicitly load Atelier to switch from an archived appearance.
 
-## Use
-All published assets appear in a single character editor. Select published renderable design values, including species. Every logical part must be interchangeable. Existing legacy artwork still requires registration migration; changing one selector never rewrites another. Pending fit artwork is a tracked production gap, not a permanently restricted combination. Tops, bottoms and footwear are separately selected. Request new designs with the GitHub artwork issue form; no character data is sent. New reference concepts must be approved before production expands. Front and portrait previews use native-size raster composition. See [request and approval workflow](artwork/REQUESTS.md) and [manual contributions](artwork/CONTRIBUTING.md).
-
-## Artwork production
-Read [the art contract](artwork/ART_SPEC.md), [provenance](artwork/PROVENANCE.md) and [coverage queue](artwork/queue.json). Run `node scripts/audit.cjs --write` after manifest changes. GitHub artwork issues and the canonical audit are the production backlog.
-
-## Verify
-`node tests/modular.cjs && node scripts/audit.cjs`; install Pillow then `python3 tests/raster.py`; install dev dependencies and Chromium (`npm install --ignore-scripts`, `npx playwright install chromium`), then `node tests/browser.mjs`. CI tests real browser composition and relationship persistence before deployment.
+Read [artwork contract](artwork/ART_SPEC.md), [workflow](artwork/REQUESTS.md), [foundation issue #10](https://github.com/LaylaGrimfield/Persona/issues/10) and [coverage](artwork/compatibility-report.json). Verify with `node tests/modular.cjs && node scripts/audit.cjs && node scripts/compatibility.cjs`, `python3 tests/raster.py` and `node tests/browser.mjs`. `node scripts/compatibility.cjs --complete` is the acceptance gate, not expected to pass until actual layers exist.

@@ -1,7 +1,6 @@
 {
   "schemaVersion": 1,
   "packs": [
-    "packs/atelier-starter/manifest.json",
-    "packs/core-anime/manifest.json"
+    "packs/atelier-starter/manifest.json"
   ]
 }

@@ -1,5 +1,11 @@
 # Persona development ledger
 
+## 5.4.0 — Atelier-only foundation reset
+
+- Owner deliberately retires Core Anime from active catalog and Pages deployment, freezes expansion and consolidates work into #10. Native Atelier rig is the only current production target. Previous code, assets, approvals and cross-body baseline retained in repository/history. Current reports quantify remaining Atelier work, not retired cross-body debt. Profiles remain intact. No completed segmentation or size coverage claimed by this scope reset.
+
+Historical entries below describe superseded scopes.
+
 ## 5.3.8 — Mandatory AA–K wardrobe size matrix
 
 - Owner requires all twelve EU-style cup labels AA,A,B,C,D,E,F,G,H,I,J,K for every outfit and all applicable registrations. Selector and regression checks expanded, original remains archival, custom IDs remain supported. Artwork production contract requires distinct authored inserts and unchanged fixed arm geometry; unproduced variants remain pending, not fabricated. Issue #10 tracks migration; no claim of completed artwork or deployed tests.

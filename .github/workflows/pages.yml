@@ -36,7 +36,9 @@ jobs:
           mkdir -p dist/src
           cp index.html style.css dist/
           cp src/model.js src/parts.js src/app.js dist/src/
-          cp -R packs dist/
+          mkdir -p dist/packs
+          cp packs/catalog.json dist/packs/
+          cp -R packs/atelier-starter dist/packs/
           touch dist/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:

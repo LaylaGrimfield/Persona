@@ -1,837 +1,259 @@
 {
-  "schemaVersion": 1,
-  "rig": "persona-rig-01",
-  "published": {
-    "bottomColor": [
-      "charcoal",
-      "ivory",
-      "sage"
-    ],
-    "bottomStyle": [
-      "blouse-skirt",
-      "casual"
-    ],
-    "cup": [
-      "b",
-      "reference"
-    ],
-    "expression": [
-      "neutral",
-      "reference"
-    ],
-    "eyeColor": [
-      "blue",
-      "brown",
-      "green"
-    ],
-    "eyeStyle": [
-      "reference",
-      "soft"
-    ],
-    "footwearStyle": [
-      "blouse-skirt",
-      "casual"
-    ],
-    "frame": [
-      "average",
-      "reference"
-    ],
-    "hairColor": [
-      "auburn",
-      "black",
-      "brunette",
-      "golden-brown"
-    ],
-    "hairLength": [
-      "long",
-      "short"
-    ],
-    "hairStyle": [
-      "straight",
-      "wavy"
-    ],
-    "shoeColor": [
-      "black",
-      "brown"
-    ],
-    "skinTone": [
-      "deep",
-      "original",
-      "warm-tan"
-    ],
-    "topColor": [
-      "navy",
-      "rose",
-      "teal"
-    ],
-    "topStyle": [
-      "blouse-skirt",
-      "casual"
-    ]
-  },
-  "species": [
-    "human"
-  ],
-  "views": [
-    "front"
-  ],
-  "expected": 130,
-  "registered": 59,
+  "schemaVersion": 2,
+  "scope": "atelier-foundation",
+  "rig": "atelier-rig-01",
+  "expected": 66,
+  "registered": 23,
   "missing": [
     {
-      "species": "human",
-      "view": "front",
-      "slot": "base",
-      "when": {
-        "frame": "reference",
-        "skinTone": "deep"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "base",
-      "when": {
-        "frame": "reference",
-        "skinTone": "original"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "base",
-      "when": {
-        "frame": "reference",
-        "skinTone": "warm-tan"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "eyes",
-      "when": {
-        "eyeColor": "blue",
-        "eyeStyle": "reference",
-        "frame": "reference"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "eyes",
-      "when": {
-        "eyeColor": "blue",
-        "eyeStyle": "soft",
-        "frame": "reference"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "eyes",
-      "when": {
-        "eyeColor": "brown",
-        "eyeStyle": "reference",
-        "frame": "reference"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "eyes",
-      "when": {
-        "eyeColor": "brown",
-        "eyeStyle": "soft",
-        "frame": "reference"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "eyes",
-      "when": {
-        "eyeColor": "green",
-        "eyeStyle": "reference",
-        "frame": "reference"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "eyes",
-      "when": {
-        "eyeColor": "green",
-        "eyeStyle": "soft",
-        "frame": "reference"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "footwear",
-      "when": {
-        "footwearStyle": "blouse-skirt",
-        "frame": "reference",
-        "shoeColor": "black"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "footwear",
-      "when": {
-        "footwearStyle": "blouse-skirt",
-        "frame": "reference",
-        "shoeColor": "brown"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "footwear",
-      "when": {
-        "footwearStyle": "casual",
-        "frame": "reference",
-        "shoeColor": "black"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "footwear",
-      "when": {
-        "footwearStyle": "casual",
-        "frame": "reference",
-        "shoeColor": "brown"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "front-hair",
-      "when": {
-        "frame": "reference",
-        "hairColor": "auburn",
-        "hairLength": "long",
-        "hairStyle": "straight"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "front-hair",
-      "when": {
-        "frame": "reference",
-        "hairColor": "auburn",
-        "hairLength": "long",
-        "hairStyle": "wavy"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "front-hair",
-      "when": {
-        "frame": "reference",
-        "hairColor": "auburn",
-        "hairLength": "short",
-        "hairStyle": "straight"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "front-hair",
-      "when": {
-        "frame": "reference",
-        "hairColor": "auburn",
-        "hairLength": "short",
-        "hairStyle": "wavy"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "front-hair",
-      "when": {
-        "frame": "reference",
-        "hairColor": "black",
-        "hairLength": "long",
-        "hairStyle": "straight"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "front-hair",
-      "when": {
-        "frame": "reference",
-        "hairColor": "black",
-        "hairLength": "long",
-        "hairStyle": "wavy"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "front-hair",
-      "when": {
-        "frame": "reference",
-        "hairColor": "black",
-        "hairLength": "short",
-        "hairStyle": "straight"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "front-hair",
-      "when": {
-        "frame": "reference",
-        "hairColor": "black",
-        "hairLength": "short",
-        "hairStyle": "wavy"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "front-hair",
-      "when": {
-        "frame": "reference",
-        "hairColor": "brunette",
-        "hairLength": "long",
-        "hairStyle": "straight"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "front-hair",
-      "when": {
-        "frame": "reference",
-        "hairColor": "brunette",
-        "hairLength": "long",
-        "hairStyle": "wavy"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "front-hair",
-      "when": {
-        "frame": "reference",
-        "hairColor": "brunette",
-        "hairLength": "short",
-        "hairStyle": "straight"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "front-hair",
-      "when": {
-        "frame": "reference",
-        "hairColor": "brunette",
-        "hairLength": "short",
-        "hairStyle": "wavy"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "front-hair",
-      "when": {
-        "frame": "reference",
-        "hairColor": "golden-brown",
-        "hairLength": "long",
-        "hairStyle": "straight"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "front-hair",
-      "when": {
-        "frame": "reference",
-        "hairColor": "golden-brown",
-        "hairLength": "long",
-        "hairStyle": "wavy"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "front-hair",
-      "when": {
-        "frame": "reference",
-        "hairColor": "golden-brown",
-        "hairLength": "short",
-        "hairStyle": "straight"
-      }
+      "kind": "foundation-slot",
+      "slot": "rear-hair"
     },
     {
-      "species": "human",
-      "view": "front",
-      "slot": "front-hair",
-      "when": {
-        "frame": "reference",
-        "hairColor": "golden-brown",
-        "hairLength": "short",
-        "hairStyle": "wavy"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "lower",
-      "when": {
-        "bottomColor": "charcoal",
-        "bottomStyle": "blouse-skirt",
-        "frame": "reference"
-      }
+      "kind": "foundation-slot",
+      "slot": "mouth"
     },
     {
-      "species": "human",
-      "view": "front",
-      "slot": "lower",
-      "when": {
-        "bottomColor": "charcoal",
-        "bottomStyle": "casual",
-        "frame": "reference"
-      }
+      "kind": "foundation-slot",
+      "slot": "front-hair"
     },
     {
-      "species": "human",
-      "view": "front",
-      "slot": "lower",
-      "when": {
-        "bottomColor": "ivory",
-        "bottomStyle": "blouse-skirt",
-        "frame": "reference"
-      }
+      "kind": "foundation-slot",
+      "slot": "iris"
     },
     {
-      "species": "human",
+      "kind": "chest-insert",
+      "part": "upper-teal",
       "view": "front",
-      "slot": "lower",
-      "when": {
-        "bottomColor": "ivory",
-        "bottomStyle": "casual",
-        "frame": "reference"
-      }
+      "size": "original"
     },
     {
-      "species": "human",
+      "kind": "chest-insert",
+      "part": "upper-teal",
       "view": "front",
-      "slot": "lower",
-      "when": {
-        "bottomColor": "sage",
-        "bottomStyle": "blouse-skirt",
-        "frame": "reference"
-      }
+      "size": "aa"
     },
     {
-      "species": "human",
+      "kind": "chest-insert",
+      "part": "upper-teal",
       "view": "front",
-      "slot": "lower",
-      "when": {
-        "bottomColor": "sage",
-        "bottomStyle": "casual",
-        "frame": "reference"
-      }
+      "size": "a"
     },
     {
-      "species": "human",
+      "kind": "chest-insert",
+      "part": "upper-teal",
       "view": "front",
-      "slot": "mouth",
-      "when": {
-        "expression": "neutral",
-        "frame": "reference"
-      }
+      "size": "b"
     },
     {
-      "species": "human",
+      "kind": "chest-insert",
+      "part": "upper-teal",
       "view": "front",
-      "slot": "mouth",
-      "when": {
-        "expression": "reference",
-        "frame": "reference"
-      }
+      "size": "c"
     },
     {
-      "species": "human",
+      "kind": "chest-insert",
+      "part": "upper-teal",
       "view": "front",
-      "slot": "rear-hair",
-      "when": {
-        "frame": "reference",
-        "hairColor": "auburn",
-        "hairLength": "long",
-        "hairStyle": "straight"
-      }
+      "size": "d"
     },
     {
-      "species": "human",
+      "kind": "chest-insert",
+      "part": "upper-teal",
       "view": "front",
-      "slot": "rear-hair",
-      "when": {
-        "frame": "reference",
-        "hairColor": "auburn",
-        "hairLength": "long",
-        "hairStyle": "wavy"
-      }
+      "size": "e"
     },
     {
-      "species": "human",
+      "kind": "chest-insert",
+      "part": "upper-teal",
       "view": "front",
-      "slot": "rear-hair",
-      "when": {
-        "frame": "reference",
-        "hairColor": "auburn",
-        "hairLength": "short",
-        "hairStyle": "straight"
-      }
+      "size": "f"
     },
     {
-      "species": "human",
+      "kind": "chest-insert",
+      "part": "upper-teal",
       "view": "front",
-      "slot": "rear-hair",
-      "when": {
-        "frame": "reference",
-        "hairColor": "auburn",
-        "hairLength": "short",
-        "hairStyle": "wavy"
-      }
+      "size": "g"
     },
     {
-      "species": "human",
+      "kind": "chest-insert",
+      "part": "upper-teal",
       "view": "front",
-      "slot": "rear-hair",
-      "when": {
-        "frame": "reference",
-        "hairColor": "black",
-        "hairLength": "long",
-        "hairStyle": "straight"
-      }
+      "size": "h"
     },
     {
-      "species": "human",
+      "kind": "chest-insert",
+      "part": "upper-teal",
       "view": "front",
-      "slot": "rear-hair",
-      "when": {
-        "frame": "reference",
-        "hairColor": "black",
-        "hairLength": "long",
-        "hairStyle": "wavy"
-      }
+      "size": "i"
     },
     {
-      "species": "human",
+      "kind": "chest-insert",
+      "part": "upper-teal",
       "view": "front",
-      "slot": "rear-hair",
-      "when": {
-        "frame": "reference",
-        "hairColor": "black",
-        "hairLength": "short",
-        "hairStyle": "straight"
-      }
+      "size": "j"
     },
     {
-      "species": "human",
+      "kind": "chest-insert",
+      "part": "upper-teal",
       "view": "front",
-      "slot": "rear-hair",
-      "when": {
-        "frame": "reference",
-        "hairColor": "black",
-        "hairLength": "short",
-        "hairStyle": "wavy"
-      }
+      "size": "k"
     },
     {
-      "species": "human",
+      "kind": "chest-insert",
+      "part": "upper-navy",
       "view": "front",
-      "slot": "rear-hair",
-      "when": {
-        "frame": "reference",
-        "hairColor": "brunette",
-        "hairLength": "long",
-        "hairStyle": "straight"
-      }
+      "size": "original"
     },
     {
-      "species": "human",
+      "kind": "chest-insert",
+      "part": "upper-navy",
       "view": "front",
-      "slot": "rear-hair",
-      "when": {
-        "frame": "reference",
-        "hairColor": "brunette",
-        "hairLength": "long",
-        "hairStyle": "wavy"
-      }
+      "size": "aa"
     },
     {
-      "species": "human",
+      "kind": "chest-insert",
+      "part": "upper-navy",
       "view": "front",
-      "slot": "rear-hair",
-      "when": {
-        "frame": "reference",
-        "hairColor": "brunette",
-        "hairLength": "short",
-        "hairStyle": "straight"
-      }
+      "size": "a"
     },
     {
-      "species": "human",
+      "kind": "chest-insert",
+      "part": "upper-navy",
       "view": "front",
-      "slot": "rear-hair",
-      "when": {
-        "frame": "reference",
-        "hairColor": "brunette",
-        "hairLength": "short",
-        "hairStyle": "wavy"
-      }
+      "size": "b"
     },
     {
-      "species": "human",
+      "kind": "chest-insert",
+      "part": "upper-navy",
       "view": "front",
-      "slot": "rear-hair",
-      "when": {
-        "frame": "reference",
-        "hairColor": "golden-brown",
-        "hairLength": "long",
-        "hairStyle": "straight"
-      }
+      "size": "c"
     },
     {
-      "species": "human",
+      "kind": "chest-insert",
+      "part": "upper-navy",
       "view": "front",
-      "slot": "rear-hair",
-      "when": {
-        "frame": "reference",
-        "hairColor": "golden-brown",
-        "hairLength": "long",
-        "hairStyle": "wavy"
-      }
+      "size": "d"
     },
     {
-      "species": "human",
+      "kind": "chest-insert",
+      "part": "upper-navy",
       "view": "front",
-      "slot": "rear-hair",
-      "when": {
-        "frame": "reference",
-        "hairColor": "golden-brown",
-        "hairLength": "short",
-        "hairStyle": "straight"
-      }
+      "size": "e"
     },
     {
-      "species": "human",
+      "kind": "chest-insert",
+      "part": "upper-navy",
       "view": "front",
-      "slot": "rear-hair",
-      "when": {
-        "frame": "reference",
-        "hairColor": "golden-brown",
-        "hairLength": "short",
-        "hairStyle": "wavy"
-      }
+      "size": "f"
     },
     {
-      "species": "human",
+      "kind": "chest-insert",
+      "part": "upper-navy",
       "view": "front",
-      "slot": "upper",
-      "when": {
-        "cup": "b",
-        "frame": "reference",
-        "topColor": "navy",
-        "topStyle": "blouse-skirt"
-      }
+      "size": "g"
     },
     {
-      "species": "human",
+      "kind": "chest-insert",
+      "part": "upper-navy",
       "view": "front",
-      "slot": "upper",
-      "when": {
-        "cup": "b",
-        "frame": "reference",
-        "topColor": "navy",
-        "topStyle": "casual"
-      }
+      "size": "h"
     },
     {
-      "species": "human",
+      "kind": "chest-insert",
+      "part": "upper-navy",
       "view": "front",
-      "slot": "upper",
-      "when": {
-        "cup": "b",
-        "frame": "reference",
-        "topColor": "rose",
-        "topStyle": "blouse-skirt"
-      }
+      "size": "i"
     },
     {
-      "species": "human",
+      "kind": "chest-insert",
+      "part": "upper-navy",
       "view": "front",
-      "slot": "upper",
-      "when": {
-        "cup": "b",
-        "frame": "reference",
-        "topColor": "rose",
-        "topStyle": "casual"
-      }
+      "size": "j"
     },
     {
-      "species": "human",
+      "kind": "chest-insert",
+      "part": "upper-navy",
       "view": "front",
-      "slot": "upper",
-      "when": {
-        "cup": "b",
-        "frame": "reference",
-        "topColor": "teal",
-        "topStyle": "blouse-skirt"
-      }
+      "size": "k"
     },
     {
-      "species": "human",
+      "kind": "chest-insert",
+      "part": "upper-rose",
       "view": "front",
-      "slot": "upper",
-      "when": {
-        "cup": "b",
-        "frame": "reference",
-        "topColor": "teal",
-        "topStyle": "casual"
-      }
+      "size": "original"
     },
     {
-      "species": "human",
+      "kind": "chest-insert",
+      "part": "upper-rose",
       "view": "front",
-      "slot": "upper",
-      "when": {
-        "cup": "reference",
-        "frame": "average",
-        "topColor": "navy",
-        "topStyle": "blouse-skirt"
-      }
+      "size": "aa"
     },
     {
-      "species": "human",
+      "kind": "chest-insert",
+      "part": "upper-rose",
       "view": "front",
-      "slot": "upper",
-      "when": {
-        "cup": "reference",
-        "frame": "average",
-        "topColor": "navy",
-        "topStyle": "casual"
-      }
+      "size": "a"
     },
     {
-      "species": "human",
+      "kind": "chest-insert",
+      "part": "upper-rose",
       "view": "front",
-      "slot": "upper",
-      "when": {
-        "cup": "reference",
-        "frame": "average",
-        "topColor": "rose",
-        "topStyle": "blouse-skirt"
-      }
+      "size": "b"
     },
     {
-      "species": "human",
+      "kind": "chest-insert",
+      "part": "upper-rose",
       "view": "front",
-      "slot": "upper",
-      "when": {
-        "cup": "reference",
-        "frame": "average",
-        "topColor": "rose",
-        "topStyle": "casual"
-      }
+      "size": "c"
     },
     {
-      "species": "human",
+      "kind": "chest-insert",
+      "part": "upper-rose",
       "view": "front",
-      "slot": "upper",
-      "when": {
-        "cup": "reference",
-        "frame": "average",
-        "topColor": "teal",
-        "topStyle": "blouse-skirt"
-      }
+      "size": "d"
     },
     {
-      "species": "human",
+      "kind": "chest-insert",
+      "part": "upper-rose",
       "view": "front",
-      "slot": "upper",
-      "when": {
-        "cup": "reference",
-        "frame": "average",
-        "topColor": "teal",
-        "topStyle": "casual"
-      }
+      "size": "e"
     },
     {
-      "species": "human",
+      "kind": "chest-insert",
+      "part": "upper-rose",
       "view": "front",
-      "slot": "upper",
-      "when": {
-        "cup": "reference",
-        "frame": "reference",
-        "topColor": "navy",
-        "topStyle": "blouse-skirt"
-      }
+      "size": "f"
     },
     {
-      "species": "human",
+      "kind": "chest-insert",
+      "part": "upper-rose",
       "view": "front",
-      "slot": "upper",
-      "when": {
-        "cup": "reference",
-        "frame": "reference",
-        "topColor": "navy",
-        "topStyle": "casual"
-      }
+      "size": "g"
     },
     {
-      "species": "human",
+      "kind": "chest-insert",
+      "part": "upper-rose",
       "view": "front",
-      "slot": "upper",
-      "when": {
-        "cup": "reference",
-        "frame": "reference",
-        "topColor": "rose",
-        "topStyle": "blouse-skirt"
-      }
+      "size": "h"
     },
     {
-      "species": "human",
+      "kind": "chest-insert",
+      "part": "upper-rose",
       "view": "front",
-      "slot": "upper",
-      "when": {
-        "cup": "reference",
-        "frame": "reference",
-        "topColor": "rose",
-        "topStyle": "casual"
-      }
+      "size": "i"
     },
     {
-      "species": "human",
+      "kind": "chest-insert",
+      "part": "upper-rose",
       "view": "front",
-      "slot": "upper",
-      "when": {
-        "cup": "reference",
-        "frame": "reference",
-        "topColor": "teal",
-        "topStyle": "blouse-skirt"
-      }
+      "size": "j"
     },
     {
-      "species": "human",
+      "kind": "chest-insert",
+      "part": "upper-rose",
       "view": "front",
-      "slot": "upper",
-      "when": {
-        "cup": "reference",
-        "frame": "reference",
-        "topColor": "teal",
-        "topStyle": "casual"
-      }
+      "size": "k"
     }
   ]
 }
