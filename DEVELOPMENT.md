@@ -1,5 +1,9 @@
 # Persona development ledger
 
+## Atelier — EU cup calibration
+
+- Owner rejected the concept sheet's compressed AA–K range. Added explicit 2 cm circumference-difference targets with a provisional fixed 75 cm underbust, original uncalibrated, and same-scale fully clothed front/side fitting evidence requirements. I–K extend the European progression. No new size artwork or measurement verification claimed.
+
 ## 5.4.1 — Hide body frame selector
 
 - Atelier is the sole active body. Removed the redundant body frame control, retained internal reference registration and saved appearance data, and updated the browser regression test and artwork contract. Breast size remains independent.

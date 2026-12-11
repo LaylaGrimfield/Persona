@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "rig": "atelier-rig-01",
+  "status": "design-targets-not-measured-artwork",
+  "referenceUnderbustCm": 75,
+  "referenceUnderbustNote": "Provisional fixed design assumption for Atelier, not a measurement of the existing illustration.",
+  "method": "Bust circumference minus underbust circumference in 2 cm steps; AA–H follows EN 13402 convention, I–K extends the same progression; brand fit varies.",
+  "source": "https://int.triumph.com/pages/size-charts",
+  "sizes": [
+    {
+      "id": "aa",
+      "label": "AA",
+      "deltaMinCm": 10,
+      "deltaMaxCm": 12,
+      "targetDeltaCm": 11,
+      "targetBustCm": 86
+    },
+    {
+      "id": "a",
+      "label": "A",
+      "deltaMinCm": 12,
+      "deltaMaxCm": 14,
+      "targetDeltaCm": 13,
+      "targetBustCm": 88
+    },
+    {
+      "id": "b",
+      "label": "B",
+      "deltaMinCm": 14,
+      "deltaMaxCm": 16,
+      "targetDeltaCm": 15,
+      "targetBustCm": 90
+    },
+    {
+      "id": "c",
+      "label": "C",
+      "deltaMinCm": 16,
+      "deltaMaxCm": 18,
+      "targetDeltaCm": 17,
+      "targetBustCm": 92
+    },
+    {
+      "id": "d",
+      "label": "D",
+      "deltaMinCm": 18,
+      "deltaMaxCm": 20,
+      "targetDeltaCm": 19,
+      "targetBustCm": 94
+    },
+    {
+      "id": "e",
+      "label": "E",
+      "deltaMinCm": 20,
+      "deltaMaxCm": 22,
+      "targetDeltaCm": 21,
+      "targetBustCm": 96
+    },
+    {
+      "id": "f",
+      "label": "F",
+      "deltaMinCm": 22,
+      "deltaMaxCm": 24,
+      "targetDeltaCm": 23,
+      "targetBustCm": 98
+    },
+    {
+      "id": "g",
+      "label": "G",
+      "deltaMinCm": 24,
+      "deltaMaxCm": 26,
+      "targetDeltaCm": 25,
+      "targetBustCm": 100
+    },
+    {
+      "id": "h",
+      "label": "H",
+      "deltaMinCm": 26,
+      "deltaMaxCm": 28,
+      "targetDeltaCm": 27,
+      "targetBustCm": 102
+    },
+    {
+      "id": "i",
+      "label": "I",
+      "deltaMinCm": 28,
+      "deltaMaxCm": 30,
+      "targetDeltaCm": 29,
+      "targetBustCm": 104
+    },
+    {
+      "id": "j",
+      "label": "J",
+      "deltaMinCm": 30,
+      "deltaMaxCm": 32,
+      "targetDeltaCm": 31,
+      "targetBustCm": 106
+    },
+    {
+      "id": "k",
+      "label": "K",
+      "deltaMinCm": 32,
+      "deltaMaxCm": 34,
+      "targetDeltaCm": 33,
+      "targetBustCm": 108
+    }
+  ],
+  "original": "archival, uncalibrated",
+  "validation": {
+    "requiredEvidence": "Same-scale fully clothed front and side fitting references, documented circumference model or measurements from a calibrated design mannequin; front pixels alone cannot establish circumference.",
+    "fixed": "underbust, shoulder width, arms, waist, pose, scale",
+    "noRuntimeGeometryModifiers": true,
+    "distinctAuthoredGeometry": true
+  }
+}
