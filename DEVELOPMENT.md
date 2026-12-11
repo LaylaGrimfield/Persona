@@ -1,5 +1,10 @@
 # Persona development ledger
 
+## 5.3.6 — Complete published average-frame hair combinations
+
+- Created distinct short-wavy and long-straight front/rear hair shapes using tapered masks and actual original hair textures. Four colours each; all eight assembled appearance previews inspected. The manually adapted designs are less polished than individually illustrated hair; retain originals for future refinements. 16 additional raster registrations. 59/130 raw canonical obligations (71 outstanding); the 6 remaining average-frame entries are duplicate legacy internal cup registration metadata, no longer exposed as user options. All 82,944 combinations of currently published non-frame selectors resolve on average frame, before breast sizes. Legacy reference-frame migration still outstanding; no claim of universal completion.
+
+
 ## 5.3.5 — Reference facial variants
 
 - Extracted actual legacy eye/eyebrow artwork with alpha masks, mirrored the visible eye to restore fringe-hidden portions, registered to the average face in all three existing eye colours, and extracted the original smile as skin-independent lip ink. Inspected face renders in all three skin tones. Four new raster registrations; 43/130, 87 outstanding. 41,472 average-frame combinations before breast sizes, covering both existing complete hairstyles, all current colours and wardrobe choices, both eye styles and expressions. Remaining average cross-hair shapes and canonical reference body still require actual art and validation.

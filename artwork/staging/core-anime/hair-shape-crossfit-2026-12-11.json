@@ -1,0 +1,245 @@
+{
+  "method": "Short wavy tapered source masks; long straight custom tapered strand silhouettes with remapped actual hair texture, paired front/rear layer positions",
+  "variants": [
+    {
+      "slot": "rear-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "short",
+        "hairStyle": "wavy",
+        "hairColor": "golden-brown"
+      },
+      "file": "rear-hair-short-wavy-golden-brown.webp",
+      "sha": "6074eca00f22f439ce9a6c68ce9c17864b6bf931",
+      "x": 244,
+      "y": 9,
+      "width": 275,
+      "height": 264
+    },
+    {
+      "slot": "front-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "short",
+        "hairStyle": "wavy",
+        "hairColor": "golden-brown"
+      },
+      "file": "front-hair-short-wavy-golden-brown.webp",
+      "sha": "eaa205709cba301a7cd50a308fdec3ab246e1e20",
+      "x": 244,
+      "y": 9,
+      "width": 275,
+      "height": 264
+    },
+    {
+      "slot": "rear-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "long",
+        "hairStyle": "straight",
+        "hairColor": "golden-brown"
+      },
+      "file": "rear-hair-long-straight-golden-brown.webp",
+      "sha": "afdac0d0feb44c6cf80fea30012a25f0b044c6de",
+      "x": 201,
+      "y": 24,
+      "width": 366,
+      "height": 550
+    },
+    {
+      "slot": "front-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "long",
+        "hairStyle": "straight",
+        "hairColor": "golden-brown"
+      },
+      "file": "front-hair-long-straight-golden-brown.webp",
+      "sha": "4f5fadc949be6babec6d37b7ef2f3ca810054e3f",
+      "x": 261,
+      "y": 19,
+      "width": 246,
+      "height": 522
+    },
+    {
+      "slot": "rear-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "short",
+        "hairStyle": "wavy",
+        "hairColor": "brunette"
+      },
+      "file": "rear-hair-short-wavy-brunette.webp",
+      "sha": "0021a3460aaec0d361a5dda5e3dc14d7c85321c8",
+      "x": 244,
+      "y": 9,
+      "width": 275,
+      "height": 264
+    },
+    {
+      "slot": "front-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "short",
+        "hairStyle": "wavy",
+        "hairColor": "brunette"
+      },
+      "file": "front-hair-short-wavy-brunette.webp",
+      "sha": "576154f61a0de250340f7735e9f080e4931638f2",
+      "x": 244,
+      "y": 9,
+      "width": 275,
+      "height": 264
+    },
+    {
+      "slot": "rear-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "long",
+        "hairStyle": "straight",
+        "hairColor": "brunette"
+      },
+      "file": "rear-hair-long-straight-brunette.webp",
+      "sha": "26b5ab78382ede51540c06ec04015079304f9d30",
+      "x": 201,
+      "y": 24,
+      "width": 366,
+      "height": 550
+    },
+    {
+      "slot": "front-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "long",
+        "hairStyle": "straight",
+        "hairColor": "brunette"
+      },
+      "file": "front-hair-long-straight-brunette.webp",
+      "sha": "48962cebfb69c28594abb4b3ea05f834c27a228c",
+      "x": 261,
+      "y": 19,
+      "width": 246,
+      "height": 522
+    },
+    {
+      "slot": "rear-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "short",
+        "hairStyle": "wavy",
+        "hairColor": "black"
+      },
+      "file": "rear-hair-short-wavy-black.webp",
+      "sha": "4ad4b7ebf74799db193da5b9397add9f0d4b4049",
+      "x": 244,
+      "y": 9,
+      "width": 275,
+      "height": 264
+    },
+    {
+      "slot": "front-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "short",
+        "hairStyle": "wavy",
+        "hairColor": "black"
+      },
+      "file": "front-hair-short-wavy-black.webp",
+      "sha": "7c796911b47f795904e6abb0d4618263b9d6bc6d",
+      "x": 244,
+      "y": 9,
+      "width": 275,
+      "height": 264
+    },
+    {
+      "slot": "rear-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "long",
+        "hairStyle": "straight",
+        "hairColor": "black"
+      },
+      "file": "rear-hair-long-straight-black.webp",
+      "sha": "df3567280d5772691f2d1369730aa91f5cb46498",
+      "x": 201,
+      "y": 24,
+      "width": 366,
+      "height": 550
+    },
+    {
+      "slot": "front-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "long",
+        "hairStyle": "straight",
+        "hairColor": "black"
+      },
+      "file": "front-hair-long-straight-black.webp",
+      "sha": "33e2f3b608c81b8948e628ad9a8db7405a2ba191",
+      "x": 261,
+      "y": 19,
+      "width": 246,
+      "height": 522
+    },
+    {
+      "slot": "rear-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "short",
+        "hairStyle": "wavy",
+        "hairColor": "auburn"
+      },
+      "file": "rear-hair-short-wavy-auburn.webp",
+      "sha": "91867e72920eea20ba617432260778745598ecac",
+      "x": 244,
+      "y": 9,
+      "width": 275,
+      "height": 264
+    },
+    {
+      "slot": "front-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "short",
+        "hairStyle": "wavy",
+        "hairColor": "auburn"
+      },
+      "file": "front-hair-short-wavy-auburn.webp",
+      "sha": "e305a8c5ded17ee2ae64f0d0fcb037072459511b",
+      "x": 244,
+      "y": 9,
+      "width": 275,
+      "height": 264
+    },
+    {
+      "slot": "rear-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "long",
+        "hairStyle": "straight",
+        "hairColor": "auburn"
+      },
+      "file": "rear-hair-long-straight-auburn.webp",
+      "sha": "46788b598c630b034ec1bfcb92bb28da2d2fe767",
+      "x": 201,
+      "y": 24,
+      "width": 366,
+      "height": 550
+    },
+    {
+      "slot": "front-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "long",
+        "hairStyle": "straight",
+        "hairColor": "auburn"
+      },
+      "file": "front-hair-long-straight-auburn.webp",
+      "sha": "da3a084d097cfae51df95b8f11d7cd47151a585c",
+      "x": 261,
+      "y": 19,
+      "width": 246,
+      "height": 522
+    }
+  ]
+}

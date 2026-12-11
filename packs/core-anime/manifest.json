@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "persona-modular-pack",
   "id": "core-anime",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "title": "Core Anime (artwork in progress)",
   "license": "Original artwork; see artwork/PROVENANCE.md.",
   "draft": true,
@@ -1264,6 +1264,310 @@
           "y": 187,
           "width": 38,
           "height": 16
+        }
+      }
+    },
+    {
+      "id": "average-rear-hair-short-wavy-golden-brown",
+      "slot": "rear-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "short",
+        "hairStyle": "wavy",
+        "hairColor": "golden-brown"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/crossfit/rear-hair-short-wavy-golden-brown.webp",
+          "x": 244,
+          "y": 9,
+          "width": 275,
+          "height": 264
+        }
+      }
+    },
+    {
+      "id": "average-front-hair-short-wavy-golden-brown",
+      "slot": "front-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "short",
+        "hairStyle": "wavy",
+        "hairColor": "golden-brown"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/crossfit/front-hair-short-wavy-golden-brown.webp",
+          "x": 244,
+          "y": 9,
+          "width": 275,
+          "height": 264
+        }
+      }
+    },
+    {
+      "id": "average-rear-hair-long-straight-golden-brown",
+      "slot": "rear-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "long",
+        "hairStyle": "straight",
+        "hairColor": "golden-brown"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/crossfit/rear-hair-long-straight-golden-brown.webp",
+          "x": 201,
+          "y": 24,
+          "width": 366,
+          "height": 550
+        }
+      }
+    },
+    {
+      "id": "average-front-hair-long-straight-golden-brown",
+      "slot": "front-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "long",
+        "hairStyle": "straight",
+        "hairColor": "golden-brown"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/crossfit/front-hair-long-straight-golden-brown.webp",
+          "x": 261,
+          "y": 19,
+          "width": 246,
+          "height": 522
+        }
+      }
+    },
+    {
+      "id": "average-rear-hair-short-wavy-brunette",
+      "slot": "rear-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "short",
+        "hairStyle": "wavy",
+        "hairColor": "brunette"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/crossfit/rear-hair-short-wavy-brunette.webp",
+          "x": 244,
+          "y": 9,
+          "width": 275,
+          "height": 264
+        }
+      }
+    },
+    {
+      "id": "average-front-hair-short-wavy-brunette",
+      "slot": "front-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "short",
+        "hairStyle": "wavy",
+        "hairColor": "brunette"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/crossfit/front-hair-short-wavy-brunette.webp",
+          "x": 244,
+          "y": 9,
+          "width": 275,
+          "height": 264
+        }
+      }
+    },
+    {
+      "id": "average-rear-hair-long-straight-brunette",
+      "slot": "rear-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "long",
+        "hairStyle": "straight",
+        "hairColor": "brunette"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/crossfit/rear-hair-long-straight-brunette.webp",
+          "x": 201,
+          "y": 24,
+          "width": 366,
+          "height": 550
+        }
+      }
+    },
+    {
+      "id": "average-front-hair-long-straight-brunette",
+      "slot": "front-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "long",
+        "hairStyle": "straight",
+        "hairColor": "brunette"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/crossfit/front-hair-long-straight-brunette.webp",
+          "x": 261,
+          "y": 19,
+          "width": 246,
+          "height": 522
+        }
+      }
+    },
+    {
+      "id": "average-rear-hair-short-wavy-black",
+      "slot": "rear-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "short",
+        "hairStyle": "wavy",
+        "hairColor": "black"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/crossfit/rear-hair-short-wavy-black.webp",
+          "x": 244,
+          "y": 9,
+          "width": 275,
+          "height": 264
+        }
+      }
+    },
+    {
+      "id": "average-front-hair-short-wavy-black",
+      "slot": "front-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "short",
+        "hairStyle": "wavy",
+        "hairColor": "black"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/crossfit/front-hair-short-wavy-black.webp",
+          "x": 244,
+          "y": 9,
+          "width": 275,
+          "height": 264
+        }
+      }
+    },
+    {
+      "id": "average-rear-hair-long-straight-black",
+      "slot": "rear-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "long",
+        "hairStyle": "straight",
+        "hairColor": "black"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/crossfit/rear-hair-long-straight-black.webp",
+          "x": 201,
+          "y": 24,
+          "width": 366,
+          "height": 550
+        }
+      }
+    },
+    {
+      "id": "average-front-hair-long-straight-black",
+      "slot": "front-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "long",
+        "hairStyle": "straight",
+        "hairColor": "black"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/crossfit/front-hair-long-straight-black.webp",
+          "x": 261,
+          "y": 19,
+          "width": 246,
+          "height": 522
+        }
+      }
+    },
+    {
+      "id": "average-rear-hair-short-wavy-auburn",
+      "slot": "rear-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "short",
+        "hairStyle": "wavy",
+        "hairColor": "auburn"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/crossfit/rear-hair-short-wavy-auburn.webp",
+          "x": 244,
+          "y": 9,
+          "width": 275,
+          "height": 264
+        }
+      }
+    },
+    {
+      "id": "average-front-hair-short-wavy-auburn",
+      "slot": "front-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "short",
+        "hairStyle": "wavy",
+        "hairColor": "auburn"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/crossfit/front-hair-short-wavy-auburn.webp",
+          "x": 244,
+          "y": 9,
+          "width": 275,
+          "height": 264
+        }
+      }
+    },
+    {
+      "id": "average-rear-hair-long-straight-auburn",
+      "slot": "rear-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "long",
+        "hairStyle": "straight",
+        "hairColor": "auburn"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/crossfit/rear-hair-long-straight-auburn.webp",
+          "x": 201,
+          "y": 24,
+          "width": 366,
+          "height": 550
+        }
+      }
+    },
+    {
+      "id": "average-front-hair-long-straight-auburn",
+      "slot": "front-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "long",
+        "hairStyle": "straight",
+        "hairColor": "auburn"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/crossfit/front-hair-long-straight-auburn.webp",
+          "x": 261,
+          "y": 19,
+          "width": 246,
+          "height": 522
         }
       }
     }

@@ -11,8 +11,8 @@
     {
       "pack": "core-anime",
       "expected": 390,
-      "available": 43,
-      "missing": 347
+      "available": 59,
+      "missing": 331
     }
   ],
   "missing": [
@@ -365,51 +365,7 @@
         "frame": "average",
         "hairLength": "short",
         "hairStyle": "wavy",
-        "hairColor": "brunette"
-      }
-    },
-    {
-      "pack": "core-anime",
-      "view": "front",
-      "slot": "rear-hair",
-      "when": {
-        "frame": "average",
-        "hairLength": "short",
-        "hairStyle": "wavy",
-        "hairColor": "black"
-      }
-    },
-    {
-      "pack": "core-anime",
-      "view": "front",
-      "slot": "rear-hair",
-      "when": {
-        "frame": "average",
-        "hairLength": "short",
-        "hairStyle": "wavy",
         "hairColor": "blonde"
-      }
-    },
-    {
-      "pack": "core-anime",
-      "view": "front",
-      "slot": "rear-hair",
-      "when": {
-        "frame": "average",
-        "hairLength": "short",
-        "hairStyle": "wavy",
-        "hairColor": "auburn"
-      }
-    },
-    {
-      "pack": "core-anime",
-      "view": "front",
-      "slot": "rear-hair",
-      "when": {
-        "frame": "average",
-        "hairLength": "short",
-        "hairStyle": "wavy",
-        "hairColor": "golden-brown"
       }
     },
     {
@@ -530,51 +486,7 @@
         "frame": "average",
         "hairLength": "long",
         "hairStyle": "straight",
-        "hairColor": "brunette"
-      }
-    },
-    {
-      "pack": "core-anime",
-      "view": "front",
-      "slot": "rear-hair",
-      "when": {
-        "frame": "average",
-        "hairLength": "long",
-        "hairStyle": "straight",
-        "hairColor": "black"
-      }
-    },
-    {
-      "pack": "core-anime",
-      "view": "front",
-      "slot": "rear-hair",
-      "when": {
-        "frame": "average",
-        "hairLength": "long",
-        "hairStyle": "straight",
         "hairColor": "blonde"
-      }
-    },
-    {
-      "pack": "core-anime",
-      "view": "front",
-      "slot": "rear-hair",
-      "when": {
-        "frame": "average",
-        "hairLength": "long",
-        "hairStyle": "straight",
-        "hairColor": "auburn"
-      }
-    },
-    {
-      "pack": "core-anime",
-      "view": "front",
-      "slot": "rear-hair",
-      "when": {
-        "frame": "average",
-        "hairLength": "long",
-        "hairStyle": "straight",
-        "hairColor": "golden-brown"
       }
     },
     {
@@ -3183,51 +3095,7 @@
         "frame": "average",
         "hairLength": "short",
         "hairStyle": "wavy",
-        "hairColor": "brunette"
-      }
-    },
-    {
-      "pack": "core-anime",
-      "view": "front",
-      "slot": "front-hair",
-      "when": {
-        "frame": "average",
-        "hairLength": "short",
-        "hairStyle": "wavy",
-        "hairColor": "black"
-      }
-    },
-    {
-      "pack": "core-anime",
-      "view": "front",
-      "slot": "front-hair",
-      "when": {
-        "frame": "average",
-        "hairLength": "short",
-        "hairStyle": "wavy",
         "hairColor": "blonde"
-      }
-    },
-    {
-      "pack": "core-anime",
-      "view": "front",
-      "slot": "front-hair",
-      "when": {
-        "frame": "average",
-        "hairLength": "short",
-        "hairStyle": "wavy",
-        "hairColor": "auburn"
-      }
-    },
-    {
-      "pack": "core-anime",
-      "view": "front",
-      "slot": "front-hair",
-      "when": {
-        "frame": "average",
-        "hairLength": "short",
-        "hairStyle": "wavy",
-        "hairColor": "golden-brown"
       }
     },
     {
@@ -3348,51 +3216,7 @@
         "frame": "average",
         "hairLength": "long",
         "hairStyle": "straight",
-        "hairColor": "brunette"
-      }
-    },
-    {
-      "pack": "core-anime",
-      "view": "front",
-      "slot": "front-hair",
-      "when": {
-        "frame": "average",
-        "hairLength": "long",
-        "hairStyle": "straight",
-        "hairColor": "black"
-      }
-    },
-    {
-      "pack": "core-anime",
-      "view": "front",
-      "slot": "front-hair",
-      "when": {
-        "frame": "average",
-        "hairLength": "long",
-        "hairStyle": "straight",
         "hairColor": "blonde"
-      }
-    },
-    {
-      "pack": "core-anime",
-      "view": "front",
-      "slot": "front-hair",
-      "when": {
-        "frame": "average",
-        "hairLength": "long",
-        "hairStyle": "straight",
-        "hairColor": "auburn"
-      }
-    },
-    {
-      "pack": "core-anime",
-      "view": "front",
-      "slot": "front-hair",
-      "when": {
-        "frame": "average",
-        "hairLength": "long",
-        "hairStyle": "straight",
-        "hairColor": "golden-brown"
       }
     },
     {

@@ -76,7 +76,7 @@
     "front"
   ],
   "expected": 130,
-  "registered": 43,
+  "registered": 59,
   "missing": [
     {
       "species": "human",
@@ -203,94 +203,6 @@
         "footwearStyle": "casual",
         "frame": "reference",
         "shoeColor": "brown"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "front-hair",
-      "when": {
-        "frame": "average",
-        "hairColor": "auburn",
-        "hairLength": "long",
-        "hairStyle": "straight"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "front-hair",
-      "when": {
-        "frame": "average",
-        "hairColor": "auburn",
-        "hairLength": "short",
-        "hairStyle": "wavy"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "front-hair",
-      "when": {
-        "frame": "average",
-        "hairColor": "black",
-        "hairLength": "long",
-        "hairStyle": "straight"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "front-hair",
-      "when": {
-        "frame": "average",
-        "hairColor": "black",
-        "hairLength": "short",
-        "hairStyle": "wavy"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "front-hair",
-      "when": {
-        "frame": "average",
-        "hairColor": "brunette",
-        "hairLength": "long",
-        "hairStyle": "straight"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "front-hair",
-      "when": {
-        "frame": "average",
-        "hairColor": "brunette",
-        "hairLength": "short",
-        "hairStyle": "wavy"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "front-hair",
-      "when": {
-        "frame": "average",
-        "hairColor": "golden-brown",
-        "hairLength": "long",
-        "hairStyle": "straight"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "front-hair",
-      "when": {
-        "frame": "average",
-        "hairColor": "golden-brown",
-        "hairLength": "short",
-        "hairStyle": "wavy"
       }
     },
     {
@@ -545,94 +457,6 @@
       "when": {
         "expression": "reference",
         "frame": "reference"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "rear-hair",
-      "when": {
-        "frame": "average",
-        "hairColor": "auburn",
-        "hairLength": "long",
-        "hairStyle": "straight"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "rear-hair",
-      "when": {
-        "frame": "average",
-        "hairColor": "auburn",
-        "hairLength": "short",
-        "hairStyle": "wavy"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "rear-hair",
-      "when": {
-        "frame": "average",
-        "hairColor": "black",
-        "hairLength": "long",
-        "hairStyle": "straight"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "rear-hair",
-      "when": {
-        "frame": "average",
-        "hairColor": "black",
-        "hairLength": "short",
-        "hairStyle": "wavy"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "rear-hair",
-      "when": {
-        "frame": "average",
-        "hairColor": "brunette",
-        "hairLength": "long",
-        "hairStyle": "straight"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "rear-hair",
-      "when": {
-        "frame": "average",
-        "hairColor": "brunette",
-        "hairLength": "short",
-        "hairStyle": "wavy"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "rear-hair",
-      "when": {
-        "frame": "average",
-        "hairColor": "golden-brown",
-        "hairLength": "long",
-        "hairStyle": "straight"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "rear-hair",
-      "when": {
-        "frame": "average",
-        "hairColor": "golden-brown",
-        "hairLength": "short",
-        "hairStyle": "wavy"
       }
     },
     {
