@@ -1,5 +1,10 @@
 # Persona development ledger
 
+## 5.3.1 — Independent breast size
+
+- Added Original, A, B, C and D to the character editor, persisted independently of garment registration and other selections. Calibrated all four existing upper garment images (one Core Anime tee, three Atelier blouse colours) with localized chest fitting, preserving native placement, shoulders/cuffs/waist. Offline previews visually inspected for both body references. Runtime uses actual raster resampling and caches fitted images, no whole-body scaling. Validator requires every future upper raster to carry a complete fitting template. Browser tests assert four distinct rendered images on both existing references and persistence. Legacy artwork and sizes retained; universal migration remains outstanding. This is illustrative rather than physical cup measurement.
+
+
 ## Universal compatibility CI gate (#9)
 
 - Canonical rig metadata and immutable migration baseline, exact cross-fit report: 8/130 currently registered obligations, 122 outstanding. CI blocks new missing obligations and removal of already published choices. Full migration remains outstanding until --complete passes and visual checks pass. Both worker instructions point to verified permanent Drive reference PNGs and exact raster archive; #9 tracks all remaining cross-fit work.

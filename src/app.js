@@ -27,6 +27,7 @@ function characterName(id){return state.characters.find(c=>c.id===id)?.name||"Un
 function design(c){
  if(!c.modular)c.modular={packId:"",view:"front",choices:{}};
  const d=c.modular;
+ if(!d.breastSize)d.breastSize="original";
  if(!d.packId&&!Object.keys(d.choices||{}).length){const p=P.preferredDefaults(c.species);if(p){d.packId=p.id;d.choices={...p.defaults};}}
  // Migrate only fields introduced into an existing registration. Keep all old IDs.
  const old=P.get(d.packId);if(old&&d.choices){for(const k of ["eyeStyle","expression"])if(old.defaults[k]!==undefined&&!Object.hasOwn(d.choices,k))d.choices[k]=old.defaults[k];}
@@ -81,7 +82,9 @@ function renderEditor(){
  const species=P.normalizeValue(c.species),dims=P.independentDimensions(species,d.choices,P.list(),d.view,d.packId);
  parent.append(e("p","Choose each component independently. Fit pending means artwork needs registration for this combination; no unrelated selection will change.","muted small"));
  publishedField(parent,"Species",species,P.availableSpecies(),v=>applyChoice(c,"species",v));
- for(const dim of dims)publishedField(parent,dim.label,d.choices[dim.id]||"",dim.options,v=>applyChoice(c,dim.id,v));
+ publishedField(parent,"Breast size",d.breastSize,P.breastSizes,v=>{d.breastSize=v;persist();render();return true;});
+ parent.append(e("p","Illustrative sizes, not measured bra sizes. Clothing adjusts around the chest without changing other parts.","muted small"));
+ for(const dim of dims)if(dim.id!=="cup")publishedField(parent,dim.label,d.choices[dim.id]||"",dim.options,v=>applyChoice(c,dim.id,v));
  for(const p of P.list().filter(p=>P.normalizeValue(p.species||"human")===species&&P.completeDesign(p)))parent.append(btn("Load "+p.title+" preset",()=>applyDesign(c,P.completeDesign(p,{},p.defaults),species,"")));
  parent.append(btn("Randomize available parts",()=>{const candidates=P.list().filter(p=>P.normalizeValue(p.species||"human")===species&&P.completeDesign(p));if(!candidates.length){alert("No complete artwork is available for this species.");return;}const p=candidates[Math.floor(Math.random()*candidates.length)],preferred=Object.fromEntries(p.dimensions.map(x=>[x.id,x.options[Math.floor(Math.random()*x.options.length)].id]));applyDesign(c,P.completeDesign(p,{},preferred),species,"");},"primary"));
  parent.append(btn("Request new artwork on GitHub",openArtworkRequests));
@@ -105,7 +108,7 @@ async function updatePreview(){
  if(result.issues.length){status.textContent="Artwork pending: "+result.issues.length+" unresolved selection(s).";const box=e("div",undefined,"missing-list");box.append(e("h3","Missing artwork"));for(const issue of result.issues)box.append(e("p",issue));box.append(e("p","Your selections are preserved. Missing cross-fit artwork is a production gap, not an incompatible character choice. Load a complete preset only if you explicitly want to replace the entire appearance.","muted small"));box.append(btn("Request new artwork",openArtworkRequests,"primary"));full.append(box);return;}
  status.textContent="Composing "+result.parts.length+" authored raster layers…";
  try{
-  const canvas=await P.compose(p,d.choices,d.view),closeup=d.view==="front"?await P.compose(p,d.choices,"front",true):null;
+  const canvas=await P.compose(p,d.choices,d.view,false,d.breastSize),closeup=d.view==="front"?await P.compose(p,d.choices,"front",true,d.breastSize):null;
   if(seq!==previewSerial||workspace!=="studio")return;
   full.replaceChildren(canvas);if(closeup)portrait.replaceChildren(closeup);else portrait.append(e("p","Front portrait only.","empty"));
   previewCanvas=canvas;portraitCanvas=closeup;

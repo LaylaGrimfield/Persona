@@ -32,6 +32,7 @@ function validate(p,{local=false}={}){
   if(!Object.keys(a.views).length)fail("Empty image list.");
   for(const [v,r] of Object.entries(a.views)){
    if(!p.views.includes(v)||!rect(r,W,H)||typeof r.src!=="string"||r.src.length>MAX)fail("Invalid raster layer: "+a.id);
+   if(a.slot==="upper"){const fit=r.breastFit;if(!fit||![fit.center,fit.spread,fit.extent,fit.vertical].every(Number.isFinite)||fit.center<=0||fit.center>=1||fit.spread<=0||fit.spread>.5||fit.extent<=0||fit.extent>.5||fit.vertical<0||fit.vertical>.1||!["a","b","c","d"].every(k=>Number.isFinite(fit.amounts?.[k])&&Math.abs(fit.amounts[k])<=.45)||!(fit.amounts.a<fit.amounts.b&&fit.amounts.b<fit.amounts.c&&fit.amounts.c<fit.amounts.d))fail("Invalid breast-size fit template: "+a.id);}
    if(local?!/^data:image\/(?:png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(r.src):!(/^packs\/[a-zA-Z0-9_-]+\/assets\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.(png|webp)$/.test(r.src)&&r.src.startsWith("packs/"+p.id+"/assets/")))fail("Only self-contained raster artwork is accepted.");
   }
  }
@@ -56,17 +57,45 @@ function audit(p,max=100000){
  }
  return {pack:p.id,expected:total,available:total-missing.length,missing};
 }
+const BREAST_SIZES=[{id:"original",label:"Original artwork"},{id:"a",label:"A – Small"},{id:"b",label:"B – Medium"},{id:"c",label:"C – Full"},{id:"d",label:"D – Large"}];
+const fitCache=new Map();
+function fittedUpper(img,r,size){
+ if(size==="original"||!BREAST_SIZES.some(s=>s.id===size))return img;
+ const fit=r.breastFit;if(!fit)fail("Garment is missing its breast-size fitting template.");
+ const amount=fit.amounts[size];if(amount===0)return img;
+ const key=JSON.stringify([r.src,fit,size]);if(fitCache.has(key))return fitCache.get(key);
+ const canvas=document.createElement("canvas");canvas.width=r.width;canvas.height=r.height;
+ const ctx=canvas.getContext("2d",{willReadFrequently:true});ctx.drawImage(img,0,0);
+ const w=canvas.width,h=canvas.height,source=ctx.getImageData(0,0,w,h),dest=ctx.createImageData(w,h),a=source.data,b=dest.data,cx=(w-1)/2;
+ const center=fit.center*h,spread=fit.spread*h,extent=fit.extent*w;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  const u=(x-cx)/extent,dy=(y-center)/spread;
+  const gate=Math.exp(-(dy**4))*Math.max(0,1-(u/1.26)**4)**2;
+  const sx=x-amount*(x-cx)*gate,sy=y-amount*fit.vertical*h*Math.exp(-(dy**2))*Math.exp(-((u/.8)**4));
+  const ix=Math.floor(sx),iy=Math.floor(sy),fx=sx-ix,fy=sy-iy,p=(y*w+x)*4;
+  if(ix===x&&iy===y&&fx===0&&fy===0){b.set(a.subarray(p,p+4),p);continue;}
+  let alpha=0,red=0,green=0,blue=0;
+  for(let j=0;j<2;j++)for(let i=0;i<2;i++){
+   const xx=ix+i,yy=iy+j;if(xx<0||yy<0||xx>=w||yy>=h)continue;
+   const q=(yy*w+xx)*4,k=(i?fx:1-fx)*(j?fy:1-fy)*a[q+3];
+   alpha+=k;red+=a[q]*k;green+=a[q+1]*k;blue+=a[q+2]*k;
+  }
+  if(alpha>0){b[p]=red/alpha;b[p+1]=green/alpha;b[p+2]=blue/alpha;b[p+3]=alpha;}
+ }
+ ctx.putImageData(dest,0,0);fitCache.set(key,canvas);if(fitCache.size>24)fitCache.delete(fitCache.keys().next().value);return canvas;
+}
+
 const cache=new Map();
 function decoded(r){
  let result=cache.get(r.src);if(!result){result=(async()=>{const img=new Image();img.src=r.src;await img.decode();return img;})().catch(err=>{cache.delete(r.src);throw err;});cache.set(r.src,result);if(cache.size>32)cache.delete(cache.keys().next().value);}
  return result.then(img=>{if(img.naturalWidth!==r.width||img.naturalHeight!==r.height)fail("Image dimensions differ from manifest.");return img;});
 }
-async function compose(p,raw,view="front",portrait=false){
+async function compose(p,raw,view="front",portrait=false,breastSize="original"){
  const result=resolve(p,raw,view);if(result.issues.length)fail(result.issues.join("; "));
  if(portrait&&view!=="front")fail("Portrait crop is authored only for front view.");
  const box=portrait?p.canvas.portrait:[0,0,p.canvas.width,p.canvas.height],canvas=document.createElement("canvas");canvas.width=box[2];canvas.height=box[3];const ctx=canvas.getContext("2d");if(!ctx)fail("Canvas unavailable.");
  const layers=result.parts.map(a=>a.views[view]),images=await Promise.all(layers.map(decoded));
- for(let i=0;i<images.length;i++)ctx.drawImage(images[i],layers[i].x-box[0],layers[i].y-box[1]);
+ for(let i=0;i<images.length;i++)ctx.drawImage(result.parts[i].slot==="upper"?fittedUpper(images[i],layers[i],breastSize):images[i],layers[i].x-box[0],layers[i].y-box[1]);
  return canvas;
 }
 // A single public catalog; registration families stay internal. Never combine
@@ -144,5 +173,5 @@ async function init(){
 const LOG="persona-missing-artwork-v1";
 function reports(){try{const data=JSON.parse(localStorage.getItem(LOG)||"[]");return Array.isArray(data)?data:[];}catch{return [];}}
 function record(missing){if(!missing.length)return;try{const map=new Map(reports().map(r=>[JSON.stringify([r.pack,r.view,r.slot,r.when]),r]));for(const m of missing){const k=JSON.stringify([m.pack,m.view,m.slot,m.when]);map.set(k,{...m,count:(map.get(k)?.count||0)+1});}localStorage.setItem(LOG,JSON.stringify([...map.values()].slice(-2000)));}catch(e){console.warn("Missing artwork log unavailable",e);}}
-globalThis.PersonaParts={validate,selection,resolve,randomSelection,audit,compose,init,normalizeValue,catalogDimensions,speciesOptions,preferredDefaults,catalogResolve,completeDesign,bestComplete,availableSpecies,availableDimensions,independentChoice,independentDimensions,list:()=>[...packs.values()],get:k=>packs.get(k),reports,record};
+globalThis.PersonaParts={breastSizes:BREAST_SIZES,validate,selection,resolve,randomSelection,audit,compose,init,normalizeValue,catalogDimensions,speciesOptions,preferredDefaults,catalogResolve,completeDesign,bestComplete,availableSpecies,availableDimensions,independentChoice,independentDimensions,list:()=>[...packs.values()],get:k=>packs.get(k),reports,record};
 })();

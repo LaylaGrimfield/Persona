@@ -41,3 +41,8 @@ for(const p of [starter,draft]){assert.ok(!p.dimensions.some(d=>d.id==="outfit")
 const independent=P.independentChoice(starter.defaults,"frame","average");assert.equal(independent.frame,"average");for(const [key,value] of Object.entries(starter.defaults))if(key!=="frame")assert.equal(independent[key],value);
 const independentOptions=P.independentDimensions("human",starter.defaults,[starter,draft]);for(const [key,value] of [["frame","average"],["topStyle","casual"]])assert.equal(independentOptions.find(d=>d.id===key).options.find(o=>o.id===value).ready,P.catalogResolve("human",P.independentChoice(starter.defaults,key,value),"front",[starter,draft]).issues.length===0);assert.ok(independentOptions.find(d=>d.id==="hairColor").options.find(o=>o.id==="brunette").ready);
 console.log("PASS: wardrobe slots independent; legacy outfit migration; no cascading selector changes.");
+
+assert.equal(M.character({modular:{breastSize:"d"}}).modular.breastSize,"d");assert.equal(M.character({modular:{breastSize:"invalid"}}).modular.breastSize,"original");assert.equal(M.character({}).modular.breastSize,"original");
+for(const p of [starter,draft])for(const a of p.parts.filter(a=>a.slot==="upper"))for(const v of Object.values(a.views)){assert.ok(v.breastFit);assert.deepEqual(Object.keys(v.breastFit.amounts),["a","b","c","d"]);}
+const badFit=JSON.parse(JSON.stringify(draft));delete badFit.parts.find(a=>a.slot==="upper").views.front.breastFit;assert.throws(()=>P.validate(badFit),/breast-size fit template/);
+console.log("PASS: persisted independent breast sizes, mandatory per-garment fit registration.");

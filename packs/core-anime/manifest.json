@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "persona-modular-pack",
   "id": "core-anime",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "title": "Core Anime (artwork in progress)",
   "license": "Original artwork; see artwork/PROVENANCE.md.",
   "draft": true,
@@ -451,7 +451,19 @@
           "x": 207,
           "y": 255,
           "width": 354,
-          "height": 430
+          "height": 430,
+          "breastFit": {
+            "center": 0.26976744186046514,
+            "spread": 0.16279069767441862,
+            "extent": 0.3446327683615819,
+            "vertical": 0.037209302325581395,
+            "amounts": {
+              "a": -0.18,
+              "b": 0,
+              "c": 0.16,
+              "d": 0.3
+            }
+          }
         }
       }
     },
