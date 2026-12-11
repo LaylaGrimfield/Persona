@@ -1,5 +1,9 @@
 # Persona development ledger
 
+## Simplified multi-concept workflow test — issue #7
+
+- Verified owner approval of both distinct rev-01 concepts, https://github.com/LaylaGrimfield/Persona/issues/7#issuecomment-7634368884. Batch `issue7-rev01-batch02` adds one original garment source sheet for concept-01 to staging. Drive readback SHA-256 and Git blob SHA match the source. Not a registered native layer or accepted assembly; concept-02 source and all fit/colour coverage remain pending. The erroneous second output was discarded. Core Anime remains 0/249 production layers.
+
 ## Victorian gothic outfit concept review — issue #7, rev-01
 
 - Publisher transferred two original 1536 × 1024 RGB concept sheets from the private Drive handoff `issue7-rev01-batch01` into `artwork/staging/concepts/7/rev-01/`. Source SHA-256 checks passed; concept approval and modular registration/coverage remain pending. No production layers added; Core Anime stays 0/249.
