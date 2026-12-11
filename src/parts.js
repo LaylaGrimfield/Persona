@@ -1,7 +1,7 @@
 /* Persona 5: exact raster part selection and native-size composition. */
 (function(){
 "use strict";
-const ID=/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$/,VER=/^\d+\.\d+\.\d+$/,VIEWS=["front","left","right","back"],MAX=48*1024*1024,indices=new WeakMap();
+const ID=/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$/,VER=/^\d+\.\d+\.\d+$/,VIEWS=["front","side","back","left","right"],MAX=48*1024*1024,indices=new WeakMap();
 const fail=s=>{throw Error(s);},id=s=>typeof s==="string"&&ID.test(s),label=s=>typeof s==="string"&&s.length>0&&s.length<=2000;
 const unique=(a,n)=>{if(new Set(a).size!==a.length)fail("Duplicate "+n);};
 const rect=(r,w,h)=>r&&[r.x,r.y,r.width,r.height].every(Number.isInteger)&&r.x>=0&&r.y>=0&&r.width>0&&r.height>0&&r.x+r.width<=w&&r.y+r.height<=h;
@@ -12,10 +12,24 @@ function index(p){
  for(const a of p.parts)for(const v of Object.keys(a.views)){const k=assetKey(slots.get(a.slot),v,a.when);if(idx.has(k))fail("Ambiguous artwork: "+a.slot+" / "+v);idx.set(k,a);}
  indices.set(p,idx);return idx;
 }
+const WARDROBE=new Set(["upper","upper-fixed","lower","footwear","outfit","accessory-clothing"]);
+const HEX=/^#[0-9a-fA-F]{6}$/;
+function rampFor(p,chosen,m){const key=m.selector==="fixed"?"default":chosen[m.selector];return p.palettes?.[m.selector]?.[key]?.[m.material];}
+function validRamp(v){return Array.isArray(v)&&v.length===3&&v.every(c=>typeof c==="string"&&HEX.test(c));}
 function validateRaster(r,p,local){
  const W=p.canvas.width,H=p.canvas.height;
  if(!rect(r,W,H)||typeof r.src!=="string"||r.src.length>MAX)fail("Invalid raster layer.");
    if(local?!/^data:image\/(?:png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(r.src):!(/^packs\/[a-zA-Z0-9_-]+\/assets\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.(png|webp)$/.test(r.src)&&r.src.startsWith("packs/"+p.id+"/assets/")))fail("Only self-contained raster artwork is accepted.");
+ if(r.alphaSrc!==undefined)validateRaster({x:r.x,y:r.y,width:r.width,height:r.height,src:r.alphaSrc},p,local);
+ if(r.materials!==undefined){
+  if(p.materialModel!=="palette-mask-v1"||!Array.isArray(r.materials)||!r.materials.length||r.materials.length>64)fail("Invalid palette material layers.");
+  for(const m of r.materials){
+   if(!id(m.selector)||!id(m.material)||typeof m.mask!=="string")fail("Invalid material binding.");
+   validateRaster({x:r.x,y:r.y,width:r.width,height:r.height,src:m.mask},p,local);
+   const options=m.selector==="fixed"?[{id:"default"}]:p.dimensions.find(d=>d.id===m.selector)?.options;
+   if(!options?.length||options.some(o=>!validRamp(p.palettes?.[m.selector]?.[o.id]?.[m.material])))fail("Missing material palette: "+m.material);
+  }
+ }
 }
 function validate(p,{local=false}={}){
  if(!p||p.kind!=="persona-modular-pack"||p.schemaVersion!==1||!id(p.id)||!VER.test(p.version||"")||!label(p.title)||!label(p.license))fail("Invalid pack identity.");
@@ -38,9 +52,10 @@ function validate(p,{local=false}={}){
   for(const [v,r] of Object.entries(a.views)){
    if(!p.views.includes(v)||!rect(r,W,H)||typeof r.src!=="string"||r.src.length>MAX)fail("Invalid raster layer: "+a.id);
    validateRaster(r,p,local);
+   if(r.fittingBase!==undefined&&(a.slot!=="base"||r.fittingBase!==true||p.materialModel!=="palette-mask-v1"||!r.materials||!r.chestLayers))fail("Fitting preview requires a registered neutral covered base with chest layers.");
    if(r.breastFit!==undefined)fail("Geometry modifiers are prohibited: "+a.id);
    if(r.chestLayers!==undefined){
-    if(a.slot!=="upper")fail("Chest layers belong only to upper artwork.");
+    if(!["upper","base"].includes(a.slot))fail("Chest layers belong only to upper or fitting-base artwork.");
     const c=r.chestLayers;
     if(!c||!rect(c.bounds,W,H)||!c.fixed||!c.sizes||typeof c.sizes!=="object"||Array.isArray(c.sizes)||!Object.hasOwn(c.sizes,"original"))fail("Invalid independent chest registration: "+a.id);
     validateRaster(c.fixed,p,local);
@@ -60,13 +75,14 @@ function validate(p,{local=false}={}){
  indices.delete(p);index(p);if(!p.draft&&resolve(p,p.defaults).issues.length)fail("Default combination incomplete.");return p;
 }
 function selection(p,raw={}){return Object.fromEntries(p.dimensions.map(d=>[d.id,Object.hasOwn(raw,d.id)?raw[d.id]:p.defaults[d.id]]));}
-function resolve(p,raw={},view="front"){
+function resolve(p,raw={},view="front",basePreview=false){
  const chosen=selection(p,raw),issues=[],parts=[],missing=[];
  if(!p.views.includes(view))return {chosen,parts,missing,issues:["View not authored: "+view]};
  for(const d of p.dimensions)if(!d.options.some(o=>o.id===chosen[d.id]))issues.push("Unavailable "+d.label+": "+String(chosen[d.id]));
  if(issues.length)return {chosen,parts,missing,issues};
  const idx=index(p);
- for(const s of p.slots){const match=idx.get(assetKey(s,view,chosen));if(match){parts.push(match);continue;}if(s.required){issues.push("Missing artwork: "+s.label);missing.push({pack:p.id,view,slot:s.id,when:Object.fromEntries(s.requires.map(k=>[k,chosen[k]]))});}}
+ for(const s of p.slots){if(basePreview&&WARDROBE.has(s.id))continue;const match=idx.get(assetKey(s,view,chosen));if(match){parts.push(match);continue;}if(s.required){issues.push("Missing artwork: "+s.label);missing.push({pack:p.id,view,slot:s.id,when:Object.fromEntries(s.requires.map(k=>[k,chosen[k]]))});}}
+ if(basePreview&&!parts.some(a=>a.slot==="base"&&a.views[view].fittingBase===true))issues.push("Neutral fitting base not authored for this view.");
  return {chosen,parts,missing,issues};
 }
 function randomSelection(p,random=Math.random){for(let i=0;i<80;i++){const c=Object.fromEntries(p.dimensions.map(d=>[d.id,d.options[Math.floor(random()*d.options.length)].id]));if(!resolve(p,c).issues.length)return c;}return {...p.defaults};}
@@ -95,7 +111,7 @@ function chestPlan(r,size="original"){
 }
 function renderPlan(result,view,size="original"){
  let ready=true;const layers=[];
- for(const a of result.parts){const r=a.views[view];if(a.slot==="upper"){const plan=chestPlan(r,size);layers.push(...plan.layers);ready&&=plan.ready;}else layers.push(r);}
+ for(const a of result.parts){const r=a.views[view];if(a.slot==="upper"||(a.slot==="base"&&r.chestLayers)){const plan=chestPlan(r,size);layers.push(...plan.layers);ready&&=plan.ready;}else layers.push(r);}
  return {layers,ready};
 }
 
@@ -104,11 +120,25 @@ function decoded(r){
  let result=cache.get(r.src);if(!result){result=(async()=>{const img=new Image();img.src=r.src;await img.decode();return img;})().catch(err=>{cache.delete(r.src);throw err;});cache.set(r.src,result);if(cache.size>32)cache.delete(cache.keys().next().value);}
  return result.then(img=>{if(img.naturalWidth!==r.width||img.naturalHeight!==r.height)fail("Image dimensions differ from manifest.");return img;});
 }
-async function compose(p,raw,view="front",portrait=false,breastSize="original"){
- const result=resolve(p,raw,view);if(result.issues.length)fail(result.issues.join("; "));
+function palettePixel(shade,ramp){
+ const x=Math.max(0,Math.min(255,shade))/127.5,i=x>=1?1:0,t=x-i;
+ const rgb=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16));
+ const a=rgb(ramp[i]),b=rgb(ramp[i+1]);return a.map((v,k)=>Math.round(v+(b[k]-v)*t));
+}
+function imagePixels(img,w,h){const c=document.createElement("canvas");c.width=w;c.height=h;const ctx=c.getContext("2d",{willReadFrequently:true});ctx.drawImage(img,0,0);return ctx.getImageData(0,0,w,h);}
+async function materialImage(p,chosen,r){
+ const img=await decoded(r);if(!r.materials)return img;
+ const w=r.width,h=r.height,src=imagePixels(img,w,h),a=r.alphaSrc?imagePixels(await decoded({...r,src:r.alphaSrc}),w,h).data:src.data;
+ const masks=await Promise.all(r.materials.map(async m=>({ramp:rampFor(p,chosen,m),data:imagePixels(await decoded({...r,src:m.mask}),w,h).data})));
+ const c=document.createElement("canvas");c.width=w;c.height=h;const ctx=c.getContext("2d"),out=ctx.createImageData(w,h);
+ for(let i=0;i<out.data.length;i+=4){if(!a[i+3])continue;let sum=0,rr=0,g=0,b=0;for(const m of masks){const weight=m.data[i+3];if(!weight)continue;const v=palettePixel(src.data[i],m.ramp);sum+=weight;rr+=v[0]*weight;g+=v[1]*weight;b+=v[2]*weight;}if(!sum)fail("Unmapped visible material pixel: "+r.src);out.data[i]=rr/sum;out.data[i+1]=g/sum;out.data[i+2]=b/sum;out.data[i+3]=a[i+3];}
+ ctx.putImageData(out,0,0);return c;
+}
+async function compose(p,raw,view="front",portrait=false,breastSize="original",basePreview=false){
+ const result=resolve(p,raw,view,basePreview);if(result.issues.length)fail(result.issues.join("; "));
  if(portrait&&view!=="front")fail("Portrait crop is authored only for front view.");
  const box=portrait?p.canvas.portrait:[0,0,p.canvas.width,p.canvas.height],canvas=document.createElement("canvas");canvas.width=box[2];canvas.height=box[3];const ctx=canvas.getContext("2d");if(!ctx)fail("Canvas unavailable.");
- const {layers}=renderPlan(result,view,breastSize),images=await Promise.all(layers.map(decoded));
+ const {layers,ready}=renderPlan(result,view,breastSize);if(basePreview&&!ready)fail("Requested fitting-base size is not authored.");const images=await Promise.all(layers.map(r=>materialImage(p,result.chosen,r)));
  for(let i=0;i<images.length;i++)ctx.drawImage(images[i],layers[i].x-box[0],layers[i].y-box[1]);
  return canvas;
 }
@@ -132,7 +162,7 @@ function preferredDefaults(species,raw={},source=[...packs.values()]){
  const candidates=source.filter(p=>speciesOf(p)===normalizeValue(species));
  return candidates.find(p=>p.dimensions.find(d=>d.id==="frame")?.options.some(o=>o.id===raw.frame))||candidates.find(p=>!p.draft)||candidates[0]||null;
 }
-function catalogResolve(species,raw={},view="front",source=[...packs.values()],hint=""){
+function catalogResolve(species,raw={},view="front",source=[...packs.values()],hint="",basePreview=false){
  const kind=normalizeValue(species),dims=catalogDimensions(source),choices={};
  for(const [k,v] of Object.entries(raw)){if(!id(k))continue;const d=dims.find(x=>x.id===k),value=normalizeValue(v,d?.options);if(value)choices[k]=value;}
  const candidates=source.filter(p=>speciesOf(p)===kind&&p.views.includes(view)&&Object.entries(choices).every(([k,v])=>{if(k==="cup")return true;const d=p.dimensions.find(x=>x.id===k);return d?d.options.some(o=>o.id===v):v==="not-applicable";}));
@@ -145,7 +175,7 @@ function catalogResolve(species,raw={},view="front",source=[...packs.values()],h
    const fit=fits.find(a=>a.when.cup===selected.cup)||fits.find(a=>a.when.cup===p.defaults.cup)||fits[0];
    selected.cup=fit?.when.cup??(cupOptions.some(o=>o.id===selected.cup)?selected.cup:p.defaults.cup);
   }
-  return {pack:p,...resolve(p,selected,view)};
+  return {pack:p,...resolve(p,selected,view,basePreview)};
  }).sort((a,b)=>a.issues.length-b.issues.length||Number(b.pack.id===hint)-Number(a.pack.id===hint));
  if(matches.length)return matches[0];
  return {pack:null,chosen:choices,parts:[],issues:["This appearance is not registered in the active Atelier preset. Archived selections are preserved; load Atelier to switch."],missing:[{kind:"concept",pack:"catalog",view,slot:"concept",when:{species:kind||"unspecified",...choices}}]};
@@ -197,5 +227,5 @@ async function init(){
 const LOG="persona-missing-artwork-v1";
 function reports(){try{const data=JSON.parse(localStorage.getItem(LOG)||"[]");return Array.isArray(data)?data:[];}catch{return [];}}
 function record(missing){if(!missing.length)return;try{const map=new Map(reports().map(r=>[JSON.stringify([r.pack,r.view,r.slot,r.when]),r]));for(const m of missing){const k=JSON.stringify([m.pack,m.view,m.slot,m.when]);map.set(k,{...m,count:(map.get(k)?.count||0)+1});}localStorage.setItem(LOG,JSON.stringify([...map.values()].slice(-2000)));}catch(e){console.warn("Missing artwork log unavailable",e);}}
-globalThis.PersonaParts={breastSizes:BREAST_SIZES,chestOptions,chestPlan,renderPlan,validate,selection,resolve,randomSelection,audit,compose,init,normalizeValue,catalogDimensions,speciesOptions,preferredDefaults,catalogResolve,completeDesign,bestComplete,availableSpecies,availableDimensions,independentChoice,independentDimensions,list:()=>[...packs.values()],get:k=>packs.get(k),reports,record};
+globalThis.PersonaParts={palettePixel,breastSizes:BREAST_SIZES,chestOptions,chestPlan,renderPlan,validate,selection,resolve,randomSelection,audit,compose,init,normalizeValue,catalogDimensions,speciesOptions,preferredDefaults,catalogResolve,completeDesign,bestComplete,availableSpecies,availableDimensions,independentChoice,independentDimensions,list:()=>[...packs.values()],get:k=>packs.get(k),reports,record};
 })();

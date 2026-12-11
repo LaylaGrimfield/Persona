@@ -29,6 +29,12 @@ try{
  await verifySizes();assert.equal(await hair.inputValue(),"brunette");assert.equal(await page.getByRole("combobox",{name:"Top style",exact:true}).inputValue(),"blouse-skirt");
  await page.reload();await page.locator("#layer-full canvas").waitFor();assert.equal(await breast.inputValue(),"d");
  await breast.selectOption("original");await page.waitForFunction(()=>document.querySelector("#layer-png")?.disabled===false);
+ const side=page.getByRole("button",{name:"Side",exact:true}),back=page.getByRole("button",{name:"Back",exact:true}),front=page.getByRole("button",{name:"Front",exact:true}),bare=page.getByRole("button",{name:"Base model",exact:true});
+ await side.click();assert.match(await page.locator("#layer-status").textContent(),/side view not authored/);assert.equal(await page.locator("#layer-png").isDisabled(),true);
+ await back.click();assert.match(await page.locator("#layer-status").textContent(),/back view not authored/);
+ await front.click();await page.locator("#layer-full canvas").waitFor();
+ await bare.click();assert.match(await page.locator("#layer-full").textContent(),/Neutral fitting base not authored/);assert.equal(await page.locator("#layer-png").isDisabled(),true);
+ await bare.click();await page.locator("#layer-full canvas").waitFor();
  assert.equal(await page.getByRole("combobox",{name:"Body frame",exact:true}).count(),0);
  assert.equal(await page.getByRole("button",{name:/Load Core Anime/}).count(),0);
  for(const [label,value] of [["Skin tone","deep"],["Eye colour","green"],["Top colour","rose"],["Bottom colour","sage"],["Shoe colour","black"]]){const c=page.getByRole("combobox",{name:label,exact:true});await c.selectOption(value);await page.waitForFunction(()=>document.querySelector("#layer-png")?.disabled===false);assert.equal(await c.inputValue(),value);}

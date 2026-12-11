@@ -1,5 +1,9 @@
 # Persona development ledger
 
+## 5.5.0 — Three-view and palette-layer runtime infrastructure
+
+- Always expose Front, Side, Back and Base model (neutral covered fitting base) controls. Missing views or unregistered fitting base show pending and disable export; wardrobe/hair selections are preserved. Added native per-material palette ramp rendering, alpha-map support, independently authored base chest insert support and browser/unit checks. Existing front artwork remains the legacy fallback; no new registered view, base or palette artwork claimed. Hair remains independent of wardrobe; future front/rear hairstyle assets use the mandatory standard.
+
 ## Atelier — approved mandatory standard v1
 
 - Exact owner-approved visual sheet pinned in artwork/templates/atelier/v1 and Drive; machine contract, registrations and immutable legacy exceptions added. All future assets require front/side/back, AA–K matrix, independent hair and achromatic masks. CI checks new raster files. Existing artwork remains legacy; no claimed complete three-view production.

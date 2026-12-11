@@ -33,7 +33,7 @@ function design(c){
  const old=P.get(d.packId);if(old&&d.choices){for(const k of ["eyeStyle","expression"])if(old.defaults[k]!==undefined&&!Object.hasOwn(d.choices,k))d.choices[k]=old.defaults[k];}
  return d;
 }
-function currentDesign(c){const d=design(c);return P.catalogResolve(c.species,d.choices,d.view,P.list(),d.packId);}
+function currentDesign(c,basePreview=false){const d=design(c);return P.catalogResolve(c.species,d.choices,d.view,P.list(),d.packId,basePreview);}
 const REQUEST_URL="https://github.com/LaylaGrimfield/Persona/issues/new?template=artwork.yml";
 function openArtworkRequests(){window.open(REQUEST_URL,"_blank","noopener,noreferrer");}
 function applyDesign(c,plan,species,key){
@@ -79,10 +79,10 @@ function renderEditor(){
   for(const attr of c.custom){const box=e("div",undefined,"asset-box");field(box,"Field name",attr,"key",{},()=>persist());field(box,"Value",attr,"value",{type:"textarea"},()=>persist());box.append(btn("Remove field",()=>{c.custom=c.custom.filter(x=>x!==attr);persist();renderEditor();},"danger"));parent.append(box);}
   parent.append(btn("+ Custom field",()=>{c.custom.push({key:"",value:""});persist();renderEditor();}));return;
  }
- const species=P.normalizeValue(c.species),dims=P.independentDimensions(species,d.choices,P.list(),d.view,d.packId);
+ const species=P.normalizeValue(c.species),dims=P.independentDimensions(species,d.choices,P.list(),"front",d.packId);
  parent.append(e("p","Atelier is the only active preset. Choose colours independently; missing layer or size artwork is tracked in the foundation backlog.","muted small"));
  publishedField(parent,"Species",species,P.availableSpecies(),v=>applyChoice(c,"species",v));
- const current=currentDesign(c),upper=current.parts.find(a=>a.slot==="upper");
+ const current=currentDesign(c,!!d.basePreview),upper=current.parts.find(a=>a.slot===(d.basePreview?"base":"upper"));
  publishedField(parent,"Breast size",d.breastSize,P.chestOptions(P.list(),upper,d.view,d.breastSize),v=>{d.breastSize=v;persist();render();return true;});
  parent.append(e("p","Each size uses individually authored chest artwork. Pending sizes retain the original artwork preview without changing arms or other parts.","muted small"));
  for(const dim of dims)if(!["cup","frame"].includes(dim.id))publishedField(parent,dim.label,d.choices[dim.id]||"",dim.options,v=>applyChoice(c,dim.id,v));
@@ -102,20 +102,22 @@ async function updatePreview(){
  if(!c){status.textContent="Create a character to begin.";return;}
  const d=design(c);
  if(Number(c.age)<18){status.textContent="Artwork is available for adult characters. Identity and relationships remain available.";return;}
- const result=currentDesign(c),p=result.pack;
- const viewOptions=p?.views||[...new Set(P.list().flatMap(p=>p.views))];
- for(const view of viewOptions){const b=btn(view[0].toUpperCase()+view.slice(1),()=>{d.view=view;persist();updatePreview();},view===d.view?"active":"");views.append(b);}
+ const result=currentDesign(c,!!d.basePreview),p=result.pack;
+ const viewOptions=["front","side","back"];
+ for(const view of viewOptions){const b=btn(view[0].toUpperCase()+view.slice(1),()=>{d.view=view;persist();render();},view===d.view?"active":"");b.setAttribute("aria-pressed",String(view===d.view));views.append(b);}
+ const bare=btn("Base model",()=>{d.basePreview=!d.basePreview;persist();render();},d.basePreview?"active":"");bare.setAttribute("aria-pressed",String(!!d.basePreview));bare.title="Show the neutral covered fitting base without wardrobe; hairstyle remains selected";views.append(bare);
+ if(!P.list().some(p=>p.views.includes(d.view))){status.textContent="Artwork pending: "+d.view+" view not authored.";full.append(e("p","This view has no registered artwork yet. Your selections are preserved.","empty"));return;}
  try{const counts=P.list().map(coverage);$("coverage").textContent="Shared artwork catalog · "+counts.reduce((n,a)=>n+a.available,0)+" / "+counts.reduce((n,a)=>n+a.expected,0)+" authored layer variants";}catch(err){$("coverage").textContent="Shared artwork catalog";}
  if(result.issues.length){status.textContent="Artwork pending: "+result.issues.length+" unresolved selection(s).";const box=e("div",undefined,"missing-list");box.append(e("h3","Missing artwork"));for(const issue of result.issues)box.append(e("p",issue));box.append(e("p","Your selections are preserved. Missing cross-fit artwork is a production gap, not an incompatible character choice. Load Atelier explicitly if this is an archived appearance; your saved selections remain intact until you choose to replace them.","muted small"));box.append(btn("Request new artwork",openArtworkRequests,"primary"));full.append(box);return;}
  status.textContent="Composing "+result.parts.length+" authored raster layers…";
  try{
-  const canvas=await P.compose(p,result.chosen,d.view,false,d.breastSize),closeup=d.view==="front"?await P.compose(p,result.chosen,"front",true,d.breastSize):null;
+  const canvas=await P.compose(p,result.chosen,d.view,false,d.breastSize,!!d.basePreview),closeup=d.view==="front"?await P.compose(p,result.chosen,"front",true,d.breastSize,!!d.basePreview):null;
   if(seq!==previewSerial||workspace!=="studio")return;
   full.replaceChildren(canvas);if(closeup)portrait.replaceChildren(closeup);else portrait.append(e("p","Front portrait only.","empty"));
   previewCanvas=canvas;portraitCanvas=closeup;
   $("layer-png").disabled=false;$("layer-portrait-png").disabled=!closeup;
   const plan=P.renderPlan(result,d.view,d.breastSize);
-  status.textContent="Shared artwork catalog · "+plan.layers.length+" independent image layers · "+d.view+(plan.ready?"":" · Breast size "+d.breastSize+" pending: showing original artwork");
+  status.textContent=(d.basePreview?"Neutral fitting base · ":"Shared artwork catalog · ")+plan.layers.length+" independent image layers · "+d.view+(plan.ready?"":" · Breast size "+d.breastSize+" pending: showing original artwork");
  }catch(err){if(seq===previewSerial)status.textContent="Artwork could not load: "+err.message;}
 }
 function switchWorkspace(next){
