@@ -1,0 +1,15 @@
+# Artwork contract
+
+Persona 5 composes authored transparent raster parts at native size. The adult character artwork remains fully clothed and non-explicit. Atelier Starter is a demonstration of independently selected colour layers, not a production reference for alternate shapes.
+
+## Core Anime reference
+Core Anime is an independent draft family. Establish a visually coherent default assembly first. Canvas 768 x 1536, front neutral standing pose. Initial proposed landmarks: center x=384, top of hair near y=48, chin y=300, neckline y=350, shoulders y=380, waist y=675, waistband y=730, wrist y=840, knee y=1120, soles y=1488. These are design guidelines, not validated art anchors. Record frame-specific registration after visual approval, keep head/eye position consistent within each frame. Maintain common linework, lighting, silhouette, style and pose.
+
+## Slots
+Rear hair goes behind the head; base includes aligned face, neck and visible limbs, not a nude body. Draw the full face beneath the fringe. Required opaque top, trousers and footwear provide clothing coverage, with shared overlap/registration. The upper image is independently authored for the normal garment-fit category A/B/C/D; these are illustrative fit labels, not measured bra sizes. Eyes/brows and mouth fit registered facial positions. Front and rear hair must be matched. Use original artwork; colour variants may preserve shading through offline recolouring but never label identical geometry as different shapes.
+
+## Manifest
+See packs/core-anime/manifest.json and packs/atelier-starter/manifest.json. Each slot declares its exact selector dependencies in requires. Each part specifies exactly those keys in when, and views maps each authored view to {src,x,y,width,height}. Integer placement at native image size. Cropped transparent PNG or lossless WebP, one unique part per exact slot/view/selection; no URLs, no SVG. Local imports use embedded data:image/png or data:image/webp URLs and a distinct ID. A complete default is mandatory unless draft:true. Incomplete required combinations do not render. Side/back must be drawn separately, not mirrored.
+
+## Production queue
+Run node scripts/audit.cjs --write to regenerate artwork/queue.json from declared slot dependencies. The queue is the authoritative exhaustive missing-layer list, not a Cartesian product of complete characters. Complete default assembly first, then vary one dimension at a time; keep matching pairs and seams coherent. Add only actual checked raster files; validate dimensions, alpha, reference alignment and complete combination appearance. Record provenance, update manifest and queue atomically. Keep draft until complete coverage. Do not mark missing entries complete based on descriptions or fake placeholders. Run unit, raster and browser tests and check Pages deployment. A scheduled worker must wait for successful Persona 5 browser-tested deployment, produce small validated batches, and report genuine blockers. Browser missing logs stay local and exportable; the Report button lets users explicitly submit selector-only GitHub issues. No private profile telemetry or tokens in public Pages.

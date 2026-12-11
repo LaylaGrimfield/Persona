@@ -1,0 +1,16 @@
+const fs=require("node:fs"),vm=require("node:vm"),assert=require("node:assert/strict");const ctx=vm.createContext({});for(const path of ["src/model.js","src/parts.js"])vm.runInContext(fs.readFileSync(path,"utf8"),ctx);const M=ctx.PersonaModel,P=ctx.PersonaParts;
+const starter=P.validate(JSON.parse(fs.readFileSync("packs/atelier-starter/manifest.json","utf8"))),draft=P.validate(JSON.parse(fs.readFileSync("packs/core-anime/manifest.json","utf8")));
+const walk=(p,i=0,choices={})=>{if(i===p.dimensions.length){const r=P.resolve(p,choices);assert.equal(r.issues.length,0);assert.equal(r.parts.length,p.slots.length);return 1;}const d=p.dimensions[i];return d.options.reduce((n,o)=>n+walk(p,i+1,{...choices,[d.id]:o.id}),0);};
+assert.equal(walk(starter),648);assert.equal(P.audit(starter).missing.length,0);
+const missing=P.resolve(draft,draft.defaults);assert.ok(missing.missing.length>0||P.audit(draft).available>0);
+const changed=P.resolve(starter,{...starter.defaults,hairLength:"not-authored"});assert.ok(changed.issues.length);assert.equal(changed.parts.length,0);
+const short=P.resolve(draft,{...draft.defaults,hairLength:"short",hairColor:"brunette",cup:"b"});assert.ok(short.missing.some(x=>x.slot==="front-hair"&&x.when.hairLength==="short")||short.parts.some(x=>x.slot==="front-hair"));
+const bad=JSON.parse(JSON.stringify(starter));bad.parts[0].views.front.src="https://evil.example/asset.png";assert.throws(()=>P.validate(bad));
+const duplicate=JSON.parse(JSON.stringify(starter));duplicate.parts.push({...duplicate.parts[0],id:"duplicate"});assert.throws(()=>P.validate(duplicate),/Ambiguous/);
+const bounds=JSON.parse(JSON.stringify(starter));bounds.parts[0].views.front.x=-1;assert.throws(()=>P.validate(bounds));
+const old={version:1,characters:[{id:"old-a",name:"A",hairStyle:"bob",bust:18,age:30},{id:"old-b",name:"B",age:32}],assets:[],links:[{id:"link",from:"old-a",to:"old-b",type:"friend",events:[{id:"event",title:"Meeting",notes:"Original notes"}]}],active:"old-a"};
+const normalized=M.normalize(old);assert.equal(normalized.links[0].id,"link");assert.equal(normalized.links[0].events[0].notes,"Original notes");assert.equal(normalized.characters[0].hairStyle,"bob");
+normalized.characters[0].modular={packId:starter.id,view:"front",choices:{...starter.defaults,hairColor:"brunette"}};
+const round=M.normalize(JSON.parse(JSON.stringify(normalized)));assert.equal(round.characters[0].modular.choices.hairColor,"brunette");assert.equal(round.links[0].from,"old-a");
+M.removeCharacter(round,"old-b");assert.equal(round.links.length,0);new vm.Script(fs.readFileSync("src/app.js","utf8"));
+console.log("PASS: 648 raster combinations, strict selectors, draft missing assets, security validation and legacy relationship migration.");

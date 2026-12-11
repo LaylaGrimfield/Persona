@@ -18,16 +18,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node tests/smoke.cjs && node tests/avatar3d.mjs && node tests/layers.cjs && node tests/illustrated.cjs && node tests/mesh.mjs
-      - run: python3 -m unittest discover -s tests -p test_generator.py
+      - run: node tests/modular.cjs && node scripts/audit.cjs
+      - run: python3 -m pip install Pillow==11.3.0 && python3 tests/raster.py
+      - run: npm install --ignore-scripts --no-audit --no-fund --package-lock=false
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/browser.mjs
       - uses: actions/configure-pages@v5
       - name: Package only public application code
         run: |
           mkdir -p dist/src
           cp index.html style.css dist/
-          cp src/model.js src/vector-renderer.js src/app.js src/studio3d.mjs src/layer-composer.js src/illustrated-template.js src/mesh-studio.mjs dist/src/
-          mkdir -p dist/assets/packs/core-anime
-          cp assets/packs/core-anime/manifest.js dist/assets/packs/core-anime/
+          cp src/model.js src/parts.js src/app.js dist/src/
+          cp -R packs dist/
           touch dist/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:

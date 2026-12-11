@@ -1,26 +1,14 @@
-# Persona 4.2
+# Persona 5 — Modular character and story studio
 
-Anime character design and relationship atlas. The default Anime Studio uses versioned, independently replaceable art layers and runs entirely in the browser. No Blender, model import, generation backend or API key is needed for this workspace.
+[Open Persona](https://laylagrimfield.github.io/Persona/)
 
-## Illustrated template packs
+Browser-only character library, exact raster character assembly and relationship atlas. Old rendering engines and local generation service are removed from the current source tree. Character IDs, relationship timelines, lore, metadata and legacy attachments remain readable in version-1 libraries. No browser data is erased.
 
-Install a Persona illustrated-template JSON pack once in Anime Studio. The pack stays in separate browser IndexedDB storage and applies automatically to adult character previews. Six region colours can be customized without losing the source art's detail. The pack is backed up separately from character metadata; reinstall it when switching devices. Atelier 01 supports bounded live deformation of ten existing appearance parameters; other packs need their own calibration. Hairstyle, outfit design and pose remain fixed in this template. PNG exports preserve transparency. The starter vector pack remains available.
+## Use
+Atelier Starter bundles 18 real raster assets and 648 complete colour combinations: one reference silhouette and long wavy hairstyle. No manual import required. Core Anime (artwork in progress) exposes planned shape selections; missing layers are logged, and incomplete characters do not render. Front view and portrait, native-size PNG export. Local packs have a distinct ID and embedded PNG/WebP images.
 
-## Workspaces
+## Artwork production
+Read [the art contract](artwork/ART_SPEC.md), [provenance](artwork/PROVENANCE.md) and [coverage queue](artwork/queue.json). Run `node scripts/audit.cjs --write` after manifest changes. Browser reports are exportable or explicitly submitted as GitHub issues; the canonical audit doesn't require private browser logs.
 
-- Anime studio: Core Anime starter pack, front and portrait, hairstyle, eye, expression, body width and outfit choices; colour changes; SVG/transparent PNG export.
-- Relationship atlas: directed connections, roles, trust, closeness, histories and timelines.
-- Legacy illustration: previous procedural SVG renderer and its existing controls.
-- 3D (experimental): optional previous model importer and local generation adapter. See prior history in DEVELOPMENT.md.
-
-All character metadata and relationships remain in browser IndexedDB. Export the library JSON before clearing site data. Optional 3D model binaries require separate backup. No migration of existing character records is needed for the layered studio: it resolves saved parameters at render time.
-
-## Development
-
-Serve the repository with `python3 -m http.server 8080` or use GitHub Pages. Run `node tests/smoke.cjs`, `node tests/layers.cjs`, `node tests/avatar3d.mjs` and `python3 -m unittest discover -s tests -p test_generator.py`.
-
-See `docs/layer-pack.md` for the asset contract, layer order, scope and next milestones. The starter pack is a foundation, not finished professional-quality character art.
-
-## Parametric 3D lab (4.3)
-
-Experimental original clothed mesh generator, runs in the browser with Three.js from the pinned CDN. Shared proportion parameters drive rebuilt geometry, no external model or local backend. Select Parametric 3D lab. This is a geometry prototype, not a fully rigged or artist-quality character system. See DEVELOPMENT.md. Test with `node tests/mesh.mjs`.
+## Verify
+`node tests/modular.cjs && node scripts/audit.cjs`; install Pillow then `python3 tests/raster.py`; install dev dependencies and Chromium (`npm install --ignore-scripts`, `npx playwright install chromium`), then `node tests/browser.mjs`. CI tests real browser composition and relationship persistence before deployment.

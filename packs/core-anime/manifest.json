@@ -1,0 +1,338 @@
+{
+  "schemaVersion": 1,
+  "kind": "persona-modular-pack",
+  "id": "core-anime",
+  "version": "0.1.0",
+  "title": "Core Anime (artwork in progress)",
+  "license": "Original artwork; see artwork/PROVENANCE.md.",
+  "draft": true,
+  "canvas": {
+    "width": 768,
+    "height": 1536,
+    "portrait": [
+      176,
+      32,
+      416,
+      480
+    ]
+  },
+  "views": [
+    "front"
+  ],
+  "dimensions": [
+    {
+      "id": "frame",
+      "label": "Body frame",
+      "options": [
+        {
+          "id": "slim",
+          "label": "Slim"
+        },
+        {
+          "id": "average",
+          "label": "Average"
+        },
+        {
+          "id": "full-figure",
+          "label": "Full figure"
+        }
+      ]
+    },
+    {
+      "id": "cup",
+      "label": "Clothed chest fit",
+      "options": [
+        {
+          "id": "a",
+          "label": "A"
+        },
+        {
+          "id": "b",
+          "label": "B"
+        },
+        {
+          "id": "c",
+          "label": "C"
+        },
+        {
+          "id": "d",
+          "label": "D"
+        }
+      ]
+    },
+    {
+      "id": "hairLength",
+      "label": "Hair length",
+      "options": [
+        {
+          "id": "short",
+          "label": "Short"
+        },
+        {
+          "id": "medium",
+          "label": "Medium"
+        },
+        {
+          "id": "long",
+          "label": "Long"
+        }
+      ]
+    },
+    {
+      "id": "hairStyle",
+      "label": "Hair style",
+      "options": [
+        {
+          "id": "straight",
+          "label": "Straight"
+        },
+        {
+          "id": "wavy",
+          "label": "Wavy"
+        }
+      ]
+    },
+    {
+      "id": "skinTone",
+      "label": "Skin tone",
+      "options": [
+        {
+          "id": "fair",
+          "label": "Fair"
+        },
+        {
+          "id": "warm-tan",
+          "label": "Warm tan"
+        },
+        {
+          "id": "deep",
+          "label": "Deep"
+        }
+      ]
+    },
+    {
+      "id": "hairColor",
+      "label": "Hair colour",
+      "options": [
+        {
+          "id": "brunette",
+          "label": "Brunette"
+        },
+        {
+          "id": "black",
+          "label": "Black"
+        },
+        {
+          "id": "blonde",
+          "label": "Blonde"
+        },
+        {
+          "id": "auburn",
+          "label": "Auburn"
+        }
+      ]
+    },
+    {
+      "id": "eyeColor",
+      "label": "Eye colour",
+      "options": [
+        {
+          "id": "blue",
+          "label": "Blue"
+        },
+        {
+          "id": "green",
+          "label": "Green"
+        },
+        {
+          "id": "brown",
+          "label": "Brown"
+        }
+      ]
+    },
+    {
+      "id": "eyeStyle",
+      "label": "Eye style",
+      "options": [
+        {
+          "id": "soft",
+          "label": "Soft"
+        },
+        {
+          "id": "sharp",
+          "label": "Sharp"
+        }
+      ]
+    },
+    {
+      "id": "expression",
+      "label": "Expression",
+      "options": [
+        {
+          "id": "neutral",
+          "label": "Neutral"
+        },
+        {
+          "id": "smile",
+          "label": "Smile"
+        }
+      ]
+    },
+    {
+      "id": "outfit",
+      "label": "Outfit",
+      "options": [
+        {
+          "id": "casual",
+          "label": "Casual"
+        },
+        {
+          "id": "formal",
+          "label": "Formal"
+        }
+      ]
+    },
+    {
+      "id": "topColor",
+      "label": "Top colour",
+      "options": [
+        {
+          "id": "teal",
+          "label": "Teal"
+        },
+        {
+          "id": "navy",
+          "label": "Navy"
+        }
+      ]
+    },
+    {
+      "id": "bottomColor",
+      "label": "Trouser colour",
+      "options": [
+        {
+          "id": "charcoal",
+          "label": "Charcoal"
+        },
+        {
+          "id": "navy",
+          "label": "Navy"
+        }
+      ]
+    },
+    {
+      "id": "shoeColor",
+      "label": "Shoe colour",
+      "options": [
+        {
+          "id": "brown",
+          "label": "Brown"
+        },
+        {
+          "id": "black",
+          "label": "Black"
+        }
+      ]
+    }
+  ],
+  "defaults": {
+    "frame": "average",
+    "cup": "b",
+    "hairLength": "short",
+    "hairStyle": "straight",
+    "skinTone": "warm-tan",
+    "hairColor": "brunette",
+    "eyeColor": "blue",
+    "eyeStyle": "soft",
+    "expression": "neutral",
+    "outfit": "casual",
+    "topColor": "teal",
+    "bottomColor": "charcoal",
+    "shoeColor": "brown"
+  },
+  "slots": [
+    {
+      "id": "rear-hair",
+      "label": "Rear hair",
+      "requires": [
+        "frame",
+        "hairLength",
+        "hairStyle",
+        "hairColor"
+      ],
+      "required": true
+    },
+    {
+      "id": "base",
+      "label": "Aligned face, neck and visible limbs",
+      "requires": [
+        "frame",
+        "skinTone"
+      ],
+      "required": true
+    },
+    {
+      "id": "lower",
+      "label": "Opaque trousers",
+      "requires": [
+        "frame",
+        "outfit",
+        "bottomColor"
+      ],
+      "required": true
+    },
+    {
+      "id": "footwear",
+      "label": "Footwear",
+      "requires": [
+        "frame",
+        "outfit",
+        "shoeColor"
+      ],
+      "required": true
+    },
+    {
+      "id": "upper",
+      "label": "Opaque fitted top",
+      "requires": [
+        "frame",
+        "cup",
+        "outfit",
+        "topColor"
+      ],
+      "required": true
+    },
+    {
+      "id": "eyes",
+      "label": "Eyes and brows",
+      "requires": [
+        "frame",
+        "eyeColor",
+        "eyeStyle"
+      ],
+      "required": true
+    },
+    {
+      "id": "mouth",
+      "label": "Expression",
+      "requires": [
+        "frame",
+        "expression"
+      ],
+      "required": true
+    },
+    {
+      "id": "front-hair",
+      "label": "Front hair",
+      "requires": [
+        "frame",
+        "hairLength",
+        "hairStyle",
+        "hairColor"
+      ],
+      "required": true
+    }
+  ],
+  "parts": [],
+  "notes": "Independent production family. Incomplete combinations show explicit missing artwork instead of substitutes."
+}

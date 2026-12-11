@@ -12,31 +12,11 @@ const defaultSurfaceAngle=slot=>slot.includes("forearm")||slot.includes("hand")?
 const styles=["long","bob","short","bun","ponytail","braid","wavy","bald","hime","twin-tails","messy","side-part"];
 const eyeStyles=["soft","sharp","round","relaxed"];
 const expressions=["neutral","smile","confident","surprised","thoughtful","annoyed"];
-const animePresets={Classic:{animeIntensity:75,eyeStyle:"soft",eyeTilt:50,irisSize:65,lashIntensity:65,shine:70,hairVolume:55,chinSharpness:60},Adventure:{animeIntensity:85,eyeStyle:"sharp",eyeTilt:65,irisSize:55,lashIntensity:45,shine:65,hairVolume:65,chinSharpness:65},Gentle:{animeIntensity:65,eyeStyle:"round",eyeTilt:40,irisSize:70,lashIntensity:60,shine:80,hairVolume:60,chinSharpness:35},Graphic:{animeIntensity:90,eyeStyle:"relaxed",eyeTilt:60,irisSize:50,lashIntensity:80,shine:45,hairVolume:75,chinSharpness:75}};
 const frames=["feminine","neutral","masculine"];
 const cups=["AA","A","B","C","D","E","F","G","H","I","J","K"];
 const bands=Array.from({length:13},(_,i)=>String(60+i*5));
 const cupToBust=c=>Math.round(Math.max(0,cups.indexOf(c))*100/(cups.length-1));
 const bustToCup=v=>cups[Math.round(clamp(v,0,100,27)*(cups.length-1)/100)];
-// EU-style sizing midpoints, not a medical or brand-specific fit prediction.
-function bustMeasurements(c){
- const band=Number(choice(String(c.band??"75"),bands,"75")), index=clamp(c.bust,0,100,27)*(cups.length-1)/100;
- const difference=11+2*index;
- return {underbust:band,bust:Math.round((band+difference)*10)/10,difference:Math.round(difference*10)/10,cup:bustToCup(c.bust)};
-}
-const presets={
- "Balanced":{height:165,weight:62,build:50,shoulders:42,hips:55,waist:50,bust:27,band:"75"},
- "Petite":{height:153,weight:48,build:35,shoulders:32,hips:35,waist:35,bust:18,band:"65"},
- "Tall":{height:182,weight:72,build:50,shoulders:50,hips:50,waist:48,bust:27,band:"80"},
- "Athletic":{height:172,weight:68,build:74,shoulders:65,hips:48,waist:45,bust:18,band:"75"},
- "Curvy":{height:168,weight:78,build:53,shoulders:48,hips:76,waist:53,bust:45,band:"85"},
- "Full figure":{height:166,weight:100,build:65,shoulders:65,hips:85,waist:77,bust:55,band:"95"}
-};
-function generate(preset="Random"){
- const pick=a=>a[Math.floor(Math.random()*a.length)],rand=(a,b)=>Math.round(a+Math.random()*(b-a));
- const p=presets[preset]||pick(Object.values(presets));
- return character({...p,name:pick(["Avery","Mira","Nora","Sofia","Leah","Amara","Iris","Jade","Elena","Maya","Rina","Tessa","Noor","Freya","Zara","Lena"])+" "+pick(["Vale","Reed","Quinn","Stone","Hart","Wren","River","Lane","West","Rowan"]),age:rand(21,55),height:p.height+rand(-4,4),weight:p.weight+rand(-4,4),skin:pick(["#f3d4c3","#dcb099","#bd886e","#a06a4b","#774a37","#503227"]),hair:pick(["#29201d","#513325","#b38a51","#aa533b","#e0c799","#33252f"]),eyes:pick(["#586c78","#614838","#667d5a","#37302b","#8b7b51"]),hairStyle:pick(styles.filter(x=>x!=="bald")),outfit:pick(outfits),faceWidth:rand(25,75),jawWidth:rand(25,75),eyeSize:rand(30,75),noseSize:rand(30,75),lipShape:rand(30,75),top:pick(["#445d57","#74445c","#435b85","#786451","#363941"]),bottom:pick(["#252d39","#423b37","#414b4a"])});
-}
 const outfits=["casual","formal","athletic","adventure"];
 const defaults={name:"Untitled character",age:25,pronouns:"she/her",gender:"Female",ethnicity:"",species:"Human",world:"",occupation:"",height:165,weight:62,build:50,shoulders:42,hips:55,waist:50,bust:27,band:"75",support:50,legLength:50,muscleTone:50,armLength:50,frame:"feminine",faceWidth:50,jawWidth:50,noseSize:50,eyeSize:50,animeIntensity:75,eyeStyle:"soft",eyeTilt:50,irisSize:65,lashIntensity:65,shine:70,hairVolume:55,chinSharpness:60,expression:"neutral",lipShape:50,skin:"#bd886e",hair:"#39271f",eyes:"#586c78",hairStyle:"long",outfit:"casual",top:"#445d57",bottom:"#252d39",shoes:"#252525",bio:"",personality:"",relationships:"",notes:""};
 function character(raw={}){
@@ -58,6 +38,9 @@ function character(raw={}){
   for(const [key,value] of Object.entries(input.colors||{}))if(/^(0|[1-9][0-9]?)$/.test(key)&&/^#[0-9a-f]{6}$/i.test(value))colors[key]=value;
   c.avatar3d={id:input.id,name:str(input.name,"Avatar",200),expressions,colors};
  }
+ const d=raw.modular,valid=v=>typeof v==="string"&&/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$/.test(v);
+ c.modular={packId:valid(d?.packId)?d.packId:"",view:["front","left","right","back"].includes(d?.view)?d.view:"front",choices:Object.create(null)};
+ for(const [k,v] of Object.entries(d?.choices||{}).slice(0,50))if(valid(k)&&valid(v))c.modular.choices[k]=v;
  return c;
 }
 function asset(raw={}){
@@ -95,5 +78,5 @@ let dbPromise;
 function db(){return dbPromise||=new Promise((resolve,reject)=>{const req=indexedDB.open("persona-studio",1);req.onupgradeneeded=()=>req.result.createObjectStore("library");req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
 async function load(){const d=await db();return new Promise((resolve,reject)=>{const req=d.transaction("library").objectStore("library").get("state");req.onsuccess=()=>{try{resolve(req.result?normalize(req.result):initial());}catch(e){reject(e);}};req.onerror=()=>reject(req.error);});}
 async function save(state){const d=await db();return new Promise((resolve,reject)=>{const tx=d.transaction("library","readwrite");tx.objectStore("library").put(state,"state");tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||Error("Save aborted"));});}
-globalThis.PersonaModel={uid,character,asset,normalize,initial,load,save,slots,defaultSurfaceAngle,styles,eyeStyles,expressions,animePresets,relationshipTypes,relationshipStatuses,relationship,linked,addRelationship,removeCharacter,outfits,frames,cups,bands,cupToBust,bustToCup,bustMeasurements,presets,generate};
+globalThis.PersonaModel={uid,character,asset,normalize,initial,load,save,slots,defaultSurfaceAngle,styles,eyeStyles,expressions,relationshipTypes,relationshipStatuses,relationship,linked,addRelationship,removeCharacter,outfits,frames,cups,bands,cupToBust,bustToCup};
 })();

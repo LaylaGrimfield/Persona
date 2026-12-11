@@ -1,0 +1,584 @@
+{
+  "schemaVersion": 1,
+  "kind": "persona-modular-pack",
+  "id": "atelier-starter",
+  "title": "Atelier Starter",
+  "version": "1.0.0",
+  "license": "Original generated illustration from Persona Atelier, segmented and recoloured for this demonstration.",
+  "canvas": {
+    "width": 489,
+    "height": 1521,
+    "portrait": [
+      93,
+      0,
+      300,
+      355
+    ]
+  },
+  "dimensions": [
+    {
+      "id": "frame",
+      "label": "Body frame",
+      "options": [
+        {
+          "id": "reference",
+          "label": "Reference figure"
+        }
+      ]
+    },
+    {
+      "id": "cup",
+      "label": "Chest fit",
+      "options": [
+        {
+          "id": "reference",
+          "label": "Reference fit (not cup-calibrated)"
+        }
+      ]
+    },
+    {
+      "id": "hairLength",
+      "label": "Hair length",
+      "options": [
+        {
+          "id": "long",
+          "label": "Long"
+        }
+      ]
+    },
+    {
+      "id": "hairStyle",
+      "label": "Hair style",
+      "options": [
+        {
+          "id": "wavy",
+          "label": "Wavy"
+        }
+      ]
+    },
+    {
+      "id": "outfit",
+      "label": "Outfit",
+      "options": [
+        {
+          "id": "blouse-skirt",
+          "label": "Blouse and skirt"
+        }
+      ]
+    },
+    {
+      "id": "skinTone",
+      "label": "Skin tone",
+      "options": [
+        {
+          "id": "original",
+          "label": "Original"
+        },
+        {
+          "id": "warm-tan",
+          "label": "Warm Tan"
+        },
+        {
+          "id": "deep",
+          "label": "Deep"
+        }
+      ]
+    },
+    {
+      "id": "hairColor",
+      "label": "Hair colour",
+      "options": [
+        {
+          "id": "golden-brown",
+          "label": "Golden Brown"
+        },
+        {
+          "id": "brunette",
+          "label": "Brunette"
+        },
+        {
+          "id": "black",
+          "label": "Black"
+        },
+        {
+          "id": "auburn",
+          "label": "Auburn"
+        }
+      ]
+    },
+    {
+      "id": "eyeColor",
+      "label": "Eye colour",
+      "options": [
+        {
+          "id": "blue",
+          "label": "Blue"
+        },
+        {
+          "id": "green",
+          "label": "Green"
+        },
+        {
+          "id": "brown",
+          "label": "Brown"
+        }
+      ]
+    },
+    {
+      "id": "topColor",
+      "label": "Top colour",
+      "options": [
+        {
+          "id": "teal",
+          "label": "Teal"
+        },
+        {
+          "id": "navy",
+          "label": "Navy"
+        },
+        {
+          "id": "rose",
+          "label": "Rose"
+        }
+      ]
+    },
+    {
+      "id": "bottomColor",
+      "label": "Skirt colour",
+      "options": [
+        {
+          "id": "ivory",
+          "label": "Ivory"
+        },
+        {
+          "id": "charcoal",
+          "label": "Charcoal"
+        },
+        {
+          "id": "sage",
+          "label": "Sage"
+        }
+      ]
+    },
+    {
+      "id": "shoeColor",
+      "label": "Shoe colour",
+      "options": [
+        {
+          "id": "brown",
+          "label": "Brown"
+        },
+        {
+          "id": "black",
+          "label": "Black"
+        }
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "id": "base",
+      "label": "Base",
+      "required": true,
+      "requires": [
+        "skinTone",
+        "frame"
+      ]
+    },
+    {
+      "id": "hair",
+      "label": "Hair",
+      "required": true,
+      "requires": [
+        "hairColor",
+        "frame",
+        "hairLength",
+        "hairStyle"
+      ]
+    },
+    {
+      "id": "eyes",
+      "label": "Eyes",
+      "required": true,
+      "requires": [
+        "eyeColor",
+        "frame"
+      ]
+    },
+    {
+      "id": "upper",
+      "label": "Upper",
+      "required": true,
+      "requires": [
+        "topColor",
+        "frame",
+        "cup",
+        "outfit"
+      ]
+    },
+    {
+      "id": "lower",
+      "label": "Lower",
+      "required": true,
+      "requires": [
+        "bottomColor",
+        "frame",
+        "outfit"
+      ]
+    },
+    {
+      "id": "footwear",
+      "label": "Footwear",
+      "required": true,
+      "requires": [
+        "shoeColor",
+        "frame",
+        "outfit"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "id": "base-original",
+      "slot": "base",
+      "when": {
+        "skinTone": "original",
+        "frame": "reference"
+      },
+      "views": {
+        "front": {
+          "x": 12,
+          "y": 90,
+          "width": 465,
+          "height": 1383,
+          "src": "packs/atelier-starter/assets/base-original.webp"
+        }
+      }
+    },
+    {
+      "id": "base-warm-tan",
+      "slot": "base",
+      "when": {
+        "skinTone": "warm-tan",
+        "frame": "reference"
+      },
+      "views": {
+        "front": {
+          "x": 12,
+          "y": 90,
+          "width": 465,
+          "height": 1383,
+          "src": "packs/atelier-starter/assets/base-warm-tan.webp"
+        }
+      }
+    },
+    {
+      "id": "base-deep",
+      "slot": "base",
+      "when": {
+        "skinTone": "deep",
+        "frame": "reference"
+      },
+      "views": {
+        "front": {
+          "x": 12,
+          "y": 90,
+          "width": 465,
+          "height": 1383,
+          "src": "packs/atelier-starter/assets/base-deep.webp"
+        }
+      }
+    },
+    {
+      "id": "hair-golden-brown",
+      "slot": "hair",
+      "when": {
+        "hairColor": "golden-brown",
+        "frame": "reference",
+        "hairLength": "long",
+        "hairStyle": "wavy"
+      },
+      "views": {
+        "front": {
+          "x": 24,
+          "y": 5,
+          "width": 429,
+          "height": 488,
+          "src": "packs/atelier-starter/assets/hair-golden-brown.webp"
+        }
+      }
+    },
+    {
+      "id": "hair-brunette",
+      "slot": "hair",
+      "when": {
+        "hairColor": "brunette",
+        "frame": "reference",
+        "hairLength": "long",
+        "hairStyle": "wavy"
+      },
+      "views": {
+        "front": {
+          "x": 24,
+          "y": 5,
+          "width": 429,
+          "height": 488,
+          "src": "packs/atelier-starter/assets/hair-brunette.webp"
+        }
+      }
+    },
+    {
+      "id": "hair-black",
+      "slot": "hair",
+      "when": {
+        "hairColor": "black",
+        "frame": "reference",
+        "hairLength": "long",
+        "hairStyle": "wavy"
+      },
+      "views": {
+        "front": {
+          "x": 24,
+          "y": 5,
+          "width": 429,
+          "height": 488,
+          "src": "packs/atelier-starter/assets/hair-black.webp"
+        }
+      }
+    },
+    {
+      "id": "hair-auburn",
+      "slot": "hair",
+      "when": {
+        "hairColor": "auburn",
+        "frame": "reference",
+        "hairLength": "long",
+        "hairStyle": "wavy"
+      },
+      "views": {
+        "front": {
+          "x": 24,
+          "y": 5,
+          "width": 429,
+          "height": 488,
+          "src": "packs/atelier-starter/assets/hair-auburn.webp"
+        }
+      }
+    },
+    {
+      "id": "eyes-blue",
+      "slot": "eyes",
+      "when": {
+        "eyeColor": "blue",
+        "frame": "reference"
+      },
+      "views": {
+        "front": {
+          "x": 201,
+          "y": 139,
+          "width": 91,
+          "height": 27,
+          "src": "packs/atelier-starter/assets/eyes-blue.webp"
+        }
+      }
+    },
+    {
+      "id": "eyes-green",
+      "slot": "eyes",
+      "when": {
+        "eyeColor": "green",
+        "frame": "reference"
+      },
+      "views": {
+        "front": {
+          "x": 201,
+          "y": 139,
+          "width": 91,
+          "height": 27,
+          "src": "packs/atelier-starter/assets/eyes-green.webp"
+        }
+      }
+    },
+    {
+      "id": "eyes-brown",
+      "slot": "eyes",
+      "when": {
+        "eyeColor": "brown",
+        "frame": "reference"
+      },
+      "views": {
+        "front": {
+          "x": 201,
+          "y": 139,
+          "width": 91,
+          "height": 27,
+          "src": "packs/atelier-starter/assets/eyes-brown.webp"
+        }
+      }
+    },
+    {
+      "id": "upper-teal",
+      "slot": "upper",
+      "when": {
+        "topColor": "teal",
+        "frame": "reference",
+        "cup": "reference",
+        "outfit": "blouse-skirt"
+      },
+      "views": {
+        "front": {
+          "x": 34,
+          "y": 230,
+          "width": 420,
+          "height": 482,
+          "src": "packs/atelier-starter/assets/upper-teal.webp"
+        }
+      }
+    },
+    {
+      "id": "upper-navy",
+      "slot": "upper",
+      "when": {
+        "topColor": "navy",
+        "frame": "reference",
+        "cup": "reference",
+        "outfit": "blouse-skirt"
+      },
+      "views": {
+        "front": {
+          "x": 34,
+          "y": 230,
+          "width": 420,
+          "height": 482,
+          "src": "packs/atelier-starter/assets/upper-navy.webp"
+        }
+      }
+    },
+    {
+      "id": "upper-rose",
+      "slot": "upper",
+      "when": {
+        "topColor": "rose",
+        "frame": "reference",
+        "cup": "reference",
+        "outfit": "blouse-skirt"
+      },
+      "views": {
+        "front": {
+          "x": 34,
+          "y": 230,
+          "width": 420,
+          "height": 482,
+          "src": "packs/atelier-starter/assets/upper-rose.webp"
+        }
+      }
+    },
+    {
+      "id": "lower-ivory",
+      "slot": "lower",
+      "when": {
+        "bottomColor": "ivory",
+        "frame": "reference",
+        "outfit": "blouse-skirt"
+      },
+      "views": {
+        "front": {
+          "x": 45,
+          "y": 528,
+          "width": 397,
+          "height": 477,
+          "src": "packs/atelier-starter/assets/lower-ivory.webp"
+        }
+      }
+    },
+    {
+      "id": "lower-charcoal",
+      "slot": "lower",
+      "when": {
+        "bottomColor": "charcoal",
+        "frame": "reference",
+        "outfit": "blouse-skirt"
+      },
+      "views": {
+        "front": {
+          "x": 45,
+          "y": 528,
+          "width": 397,
+          "height": 477,
+          "src": "packs/atelier-starter/assets/lower-charcoal.webp"
+        }
+      }
+    },
+    {
+      "id": "lower-sage",
+      "slot": "lower",
+      "when": {
+        "bottomColor": "sage",
+        "frame": "reference",
+        "outfit": "blouse-skirt"
+      },
+      "views": {
+        "front": {
+          "x": 45,
+          "y": 528,
+          "width": 397,
+          "height": 477,
+          "src": "packs/atelier-starter/assets/lower-sage.webp"
+        }
+      }
+    },
+    {
+      "id": "footwear-brown",
+      "slot": "footwear",
+      "when": {
+        "shoeColor": "brown",
+        "frame": "reference",
+        "outfit": "blouse-skirt"
+      },
+      "views": {
+        "front": {
+          "x": 156,
+          "y": 1385,
+          "width": 175,
+          "height": 131,
+          "src": "packs/atelier-starter/assets/footwear-brown.webp"
+        }
+      }
+    },
+    {
+      "id": "footwear-black",
+      "slot": "footwear",
+      "when": {
+        "shoeColor": "black",
+        "frame": "reference",
+        "outfit": "blouse-skirt"
+      },
+      "views": {
+        "front": {
+          "x": 156,
+          "y": 1385,
+          "width": 175,
+          "height": 131,
+          "src": "packs/atelier-starter/assets/footwear-black.webp"
+        }
+      }
+    }
+  ],
+  "defaults": {
+    "frame": "reference",
+    "cup": "reference",
+    "hairLength": "long",
+    "hairStyle": "wavy",
+    "outfit": "blouse-skirt",
+    "skinTone": "original",
+    "hairColor": "golden-brown",
+    "eyeColor": "blue",
+    "topColor": "teal",
+    "bottomColor": "ivory",
+    "shoeColor": "brown"
+  },
+  "views": [
+    "front"
+  ],
+  "notes": "Demonstration: one reference silhouette and long wavy hairstyle. Distinct pre-rendered colour variants, not a cup-calibrated shape library."
+}
