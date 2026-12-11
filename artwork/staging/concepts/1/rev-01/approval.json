@@ -1,0 +1,118 @@
+{
+  "issue": 1,
+  "revision": "rev-01",
+  "concept": "concept-02",
+  "commit": "5fbfc72c1b696ea43b9da1dc77023419940923ff",
+  "path": "artwork/staging/concepts/1/rev-01/concept-02.webp",
+  "blob": "7a363929bf11ea3677f0c778ff187e1c5b6c1236",
+  "approval": "https://github.com/LaylaGrimfield/Persona/issues/1#issuecomment-7630022185",
+  "approvedBy": "LaylaGrimfield",
+  "scope": "Soft painterly reference direction; default clothed human assembly only. Alternate silhouettes and new designs require separate approval.",
+  "registration": {
+    "status": "pending visual registration",
+    "canvas": {
+      "width": 768,
+      "height": 1536,
+      "portrait": [
+        176,
+        32,
+        416,
+        480
+      ]
+    },
+    "views": [
+      "front"
+    ],
+    "defaults": {
+      "frame": "average",
+      "cup": "b",
+      "hairLength": "short",
+      "hairStyle": "straight",
+      "skinTone": "warm-tan",
+      "hairColor": "brunette",
+      "eyeColor": "blue",
+      "eyeStyle": "soft",
+      "expression": "neutral",
+      "outfit": "casual",
+      "topColor": "teal",
+      "bottomColor": "charcoal",
+      "shoeColor": "brown"
+    }
+  },
+  "coverage": [
+    {
+      "slot": "rear-hair",
+      "dependencies": [
+        "frame",
+        "hairLength",
+        "hairStyle",
+        "hairColor"
+      ],
+      "expected": 72
+    },
+    {
+      "slot": "base",
+      "dependencies": [
+        "frame",
+        "skinTone"
+      ],
+      "expected": 9
+    },
+    {
+      "slot": "lower",
+      "dependencies": [
+        "frame",
+        "outfit",
+        "bottomColor"
+      ],
+      "expected": 12
+    },
+    {
+      "slot": "footwear",
+      "dependencies": [
+        "frame",
+        "outfit",
+        "shoeColor"
+      ],
+      "expected": 12
+    },
+    {
+      "slot": "upper",
+      "dependencies": [
+        "frame",
+        "cup",
+        "outfit",
+        "topColor"
+      ],
+      "expected": 48
+    },
+    {
+      "slot": "eyes",
+      "dependencies": [
+        "frame",
+        "eyeColor",
+        "eyeStyle"
+      ],
+      "expected": 18
+    },
+    {
+      "slot": "mouth",
+      "dependencies": [
+        "frame",
+        "expression"
+      ],
+      "expected": 6
+    },
+    {
+      "slot": "front-hair",
+      "dependencies": [
+        "frame",
+        "hairLength",
+        "hairStyle",
+        "hairColor"
+      ],
+      "expected": 72
+    }
+  ],
+  "productionAccepted": 0
+}

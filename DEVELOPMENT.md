@@ -1,5 +1,10 @@
 # Persona development ledger
 
+## Core Anime reference approval — 2026-12-11
+
+- Verified direct owner approval of rev-01 concept-02 (soft painterly direction), exact source commit 5fbfc72c1b696ea43b9da1dc77023419940923ff, and successful Pages run #185. Recorded approval and slot coverage matrix in artwork/staging/concepts/1/rev-01/approval.json. Registration remains unverified; no modular layers accepted. Default assembly requires eight aligned slots before it can render. Alternate designs remain subject to separate concept approval.
+
+
 ## Core Anime reference review — issue #1, rev-01
 
 - Manual scheduled-task run verified successful Pages workflow #184 for Persona 5.2.0 and six open artwork issues. Generated two reference sheets and committed both original PNGs plus two lossless review panels. Issue #1 requires owner approval of one exact concept revision before modular production. No production assets added; Core Anime remains 0/249. Downstream issues depend on reference approval.
