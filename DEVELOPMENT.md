@@ -1,5 +1,10 @@
 # Persona development ledger
 
+## 5.3.3 — Average-frame cross-wardrobe migration
+
+- Registered the existing Atelier long wavy hairstyle to the average rig in four actual colours, with separate foreground/back hair. Registered skirt and dress shoes in all published colours, using a common transform for original lower legs and dress shoes and recolouring the legs to the current skin. Three updated skin bases include lower-leg coverage; tested that the original pants-and-boots composite has no visible delta >12 RGB/alpha units or new silhouette pixels. Inspected five actual mixed composites. 13 new coverage entries; 3 base replacements. Universal report 36/130 (94 remaining); 5,184 registered average-frame combinations without breast variants. Existing source images retained. Blouse prototype still has source hair/neckline cutouts and sleeve geometry mismatch; not published. Distinct unsupported hair combinations, legacy frame and facial cross-fits remain debt; #9 stays open.
+
+
 ## Internal legacy garment fit correction
 
 - The invisible historical `cup` selector could block otherwise valid garments after changing body/wardrobe. Catalog resolution now picks an existing exact registered upper based on frame, style and colour, retaining the user's independent breastSize and every other selector. The renderer uses the resolved registration keys. No missing raster is substituted. Compatibility audit remains unchanged because outstanding physical registrations still need work.

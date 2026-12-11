@@ -1,0 +1,237 @@
+{
+  "method": "Registered existing Atelier long wavy hair, skirt, dress shoes and visible lower legs to Core Anime average rig; original garment/boot seam maintained, paired leg/shoe transform",
+  "variants": [
+    {
+      "slot": "rear-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "long",
+        "hairStyle": "wavy",
+        "hairColor": "golden-brown"
+      },
+      "file": "rear-hair-long-wavy-golden-brown.webp",
+      "sha": "6cf6f3a29ee58a2f02fca55c0544869c888cceac",
+      "x": 174,
+      "y": 9,
+      "width": 420,
+      "height": 470
+    },
+    {
+      "slot": "front-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "long",
+        "hairStyle": "wavy",
+        "hairColor": "golden-brown"
+      },
+      "file": "front-hair-long-wavy-golden-brown.webp",
+      "sha": "5b95750a29e0dcb6d45ee00bf1c5e02e0e1f495e",
+      "x": 208,
+      "y": 9,
+      "width": 351,
+      "height": 275
+    },
+    {
+      "slot": "rear-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "long",
+        "hairStyle": "wavy",
+        "hairColor": "brunette"
+      },
+      "file": "rear-hair-long-wavy-brunette.webp",
+      "sha": "1f5938e49f36f16c8aeebd945920bb5da83936e6",
+      "x": 174,
+      "y": 9,
+      "width": 420,
+      "height": 470
+    },
+    {
+      "slot": "front-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "long",
+        "hairStyle": "wavy",
+        "hairColor": "brunette"
+      },
+      "file": "front-hair-long-wavy-brunette.webp",
+      "sha": "2ed30d4cc23179520a015497a6bd53e60000106b",
+      "x": 208,
+      "y": 9,
+      "width": 351,
+      "height": 275
+    },
+    {
+      "slot": "rear-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "long",
+        "hairStyle": "wavy",
+        "hairColor": "black"
+      },
+      "file": "rear-hair-long-wavy-black.webp",
+      "sha": "bf890583eeff5f901edfc115552590496b6d32bc",
+      "x": 174,
+      "y": 9,
+      "width": 420,
+      "height": 470
+    },
+    {
+      "slot": "front-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "long",
+        "hairStyle": "wavy",
+        "hairColor": "black"
+      },
+      "file": "front-hair-long-wavy-black.webp",
+      "sha": "806757671212f41df6e36a47a4517ea700c9ef32",
+      "x": 208,
+      "y": 9,
+      "width": 351,
+      "height": 275
+    },
+    {
+      "slot": "rear-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "long",
+        "hairStyle": "wavy",
+        "hairColor": "auburn"
+      },
+      "file": "rear-hair-long-wavy-auburn.webp",
+      "sha": "793abfde74985748184505913ce0c9959ea3242f",
+      "x": 174,
+      "y": 9,
+      "width": 420,
+      "height": 470
+    },
+    {
+      "slot": "front-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "long",
+        "hairStyle": "wavy",
+        "hairColor": "auburn"
+      },
+      "file": "front-hair-long-wavy-auburn.webp",
+      "sha": "8cbc9cc262a3ecbcb00df26cc42af5afb81d9f78",
+      "x": 208,
+      "y": 9,
+      "width": 351,
+      "height": 275
+    },
+    {
+      "slot": "base",
+      "when": {
+        "frame": "average",
+        "skinTone": "warm-tan"
+      },
+      "file": "base-with-legs-warm-tan.webp",
+      "sha": "1d3ef528ab061acfab912288cc52cca2cef20618",
+      "x": 177,
+      "y": 40,
+      "width": 414,
+      "height": 1415,
+      "replace": true
+    },
+    {
+      "slot": "base",
+      "when": {
+        "frame": "average",
+        "skinTone": "original"
+      },
+      "file": "base-with-legs-original.webp",
+      "sha": "5d9c1c7ab47aec154a3b4ead271aba56e59c3e6f",
+      "x": 177,
+      "y": 40,
+      "width": 414,
+      "height": 1415,
+      "replace": true
+    },
+    {
+      "slot": "base",
+      "when": {
+        "frame": "average",
+        "skinTone": "deep"
+      },
+      "file": "base-with-legs-deep.webp",
+      "sha": "4730a9561bfcceed6949c6ef01091ade2982dfc1",
+      "x": 177,
+      "y": 40,
+      "width": 414,
+      "height": 1415,
+      "replace": true
+    },
+    {
+      "slot": "lower",
+      "when": {
+        "frame": "average",
+        "bottomStyle": "blouse-skirt",
+        "bottomColor": "ivory"
+      },
+      "file": "lower-skirt-ivory.webp",
+      "sha": "53afa3b4bea3148f85ef7384d63c0a0d3ac9eccd",
+      "x": 207,
+      "y": 640,
+      "width": 355,
+      "height": 465
+    },
+    {
+      "slot": "lower",
+      "when": {
+        "frame": "average",
+        "bottomStyle": "blouse-skirt",
+        "bottomColor": "charcoal"
+      },
+      "file": "lower-skirt-charcoal.webp",
+      "sha": "183e280aa90e7bd1da8941b1db1f5bf868e42ab5",
+      "x": 207,
+      "y": 640,
+      "width": 355,
+      "height": 465
+    },
+    {
+      "slot": "lower",
+      "when": {
+        "frame": "average",
+        "bottomStyle": "blouse-skirt",
+        "bottomColor": "sage"
+      },
+      "file": "lower-skirt-sage.webp",
+      "sha": "7a877ea3c828e73e670a5d08631ab332b7b4642e",
+      "x": 207,
+      "y": 640,
+      "width": 355,
+      "height": 465
+    },
+    {
+      "slot": "footwear",
+      "when": {
+        "frame": "average",
+        "footwearStyle": "blouse-skirt",
+        "shoeColor": "brown"
+      },
+      "file": "footwear-dress-brown.webp",
+      "sha": "059b4af56bc3fc194eb85f69577bd3061ff31e6a",
+      "x": 266,
+      "y": 1373,
+      "width": 234,
+      "height": 122
+    },
+    {
+      "slot": "footwear",
+      "when": {
+        "frame": "average",
+        "footwearStyle": "blouse-skirt",
+        "shoeColor": "black"
+      },
+      "file": "footwear-dress-black.webp",
+      "sha": "4daa4f09fc2c77673f00c3c63655770852f8d684",
+      "x": 266,
+      "y": 1373,
+      "width": 234,
+      "height": 122
+    }
+  ]
+}

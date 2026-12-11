@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "persona-modular-pack",
   "id": "core-anime",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "title": "Core Anime (artwork in progress)",
   "license": "Original artwork; see artwork/PROVENANCE.md.",
   "draft": true,
@@ -211,6 +211,10 @@
         {
           "id": "formal",
           "label": "Formal"
+        },
+        {
+          "id": "blouse-skirt",
+          "label": "Skirt"
         }
       ]
     },
@@ -225,6 +229,10 @@
         {
           "id": "formal",
           "label": "Formal"
+        },
+        {
+          "id": "blouse-skirt",
+          "label": "Dress shoes"
         }
       ]
     },
@@ -412,11 +420,11 @@
       },
       "views": {
         "front": {
-          "src": "packs/core-anime/assets/default-rev01/base.png",
+          "src": "packs/core-anime/assets/crossfit/base-with-legs-warm-tan.webp",
           "x": 177,
           "y": 40,
           "width": 414,
-          "height": 800
+          "height": 1415
         }
       }
     },
@@ -664,11 +672,11 @@
       },
       "views": {
         "front": {
-          "src": "packs/core-anime/assets/colour-variants/base-original.webp",
+          "src": "packs/core-anime/assets/crossfit/base-with-legs-original.webp",
           "x": 177,
           "y": 40,
           "width": 414,
-          "height": 800
+          "height": 1415
         }
       }
     },
@@ -681,11 +689,11 @@
       },
       "views": {
         "front": {
-          "src": "packs/core-anime/assets/colour-variants/base-deep.webp",
+          "src": "packs/core-anime/assets/crossfit/base-with-legs-deep.webp",
           "x": 177,
           "y": 40,
           "width": 414,
-          "height": 800
+          "height": 1415
         }
       }
     },
@@ -838,6 +846,248 @@
           "y": 115,
           "width": 114,
           "height": 41
+        }
+      }
+    },
+    {
+      "id": "average-rear-hair-long-wavy-golden-brown",
+      "slot": "rear-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "long",
+        "hairStyle": "wavy",
+        "hairColor": "golden-brown"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/crossfit/rear-hair-long-wavy-golden-brown.webp",
+          "x": 174,
+          "y": 9,
+          "width": 420,
+          "height": 470
+        }
+      }
+    },
+    {
+      "id": "average-front-hair-long-wavy-golden-brown",
+      "slot": "front-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "long",
+        "hairStyle": "wavy",
+        "hairColor": "golden-brown"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/crossfit/front-hair-long-wavy-golden-brown.webp",
+          "x": 208,
+          "y": 9,
+          "width": 351,
+          "height": 275
+        }
+      }
+    },
+    {
+      "id": "average-rear-hair-long-wavy-brunette",
+      "slot": "rear-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "long",
+        "hairStyle": "wavy",
+        "hairColor": "brunette"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/crossfit/rear-hair-long-wavy-brunette.webp",
+          "x": 174,
+          "y": 9,
+          "width": 420,
+          "height": 470
+        }
+      }
+    },
+    {
+      "id": "average-front-hair-long-wavy-brunette",
+      "slot": "front-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "long",
+        "hairStyle": "wavy",
+        "hairColor": "brunette"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/crossfit/front-hair-long-wavy-brunette.webp",
+          "x": 208,
+          "y": 9,
+          "width": 351,
+          "height": 275
+        }
+      }
+    },
+    {
+      "id": "average-rear-hair-long-wavy-black",
+      "slot": "rear-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "long",
+        "hairStyle": "wavy",
+        "hairColor": "black"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/crossfit/rear-hair-long-wavy-black.webp",
+          "x": 174,
+          "y": 9,
+          "width": 420,
+          "height": 470
+        }
+      }
+    },
+    {
+      "id": "average-front-hair-long-wavy-black",
+      "slot": "front-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "long",
+        "hairStyle": "wavy",
+        "hairColor": "black"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/crossfit/front-hair-long-wavy-black.webp",
+          "x": 208,
+          "y": 9,
+          "width": 351,
+          "height": 275
+        }
+      }
+    },
+    {
+      "id": "average-rear-hair-long-wavy-auburn",
+      "slot": "rear-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "long",
+        "hairStyle": "wavy",
+        "hairColor": "auburn"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/crossfit/rear-hair-long-wavy-auburn.webp",
+          "x": 174,
+          "y": 9,
+          "width": 420,
+          "height": 470
+        }
+      }
+    },
+    {
+      "id": "average-front-hair-long-wavy-auburn",
+      "slot": "front-hair",
+      "when": {
+        "frame": "average",
+        "hairLength": "long",
+        "hairStyle": "wavy",
+        "hairColor": "auburn"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/crossfit/front-hair-long-wavy-auburn.webp",
+          "x": 208,
+          "y": 9,
+          "width": 351,
+          "height": 275
+        }
+      }
+    },
+    {
+      "id": "average-lower-skirt-ivory",
+      "slot": "lower",
+      "when": {
+        "frame": "average",
+        "bottomStyle": "blouse-skirt",
+        "bottomColor": "ivory"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/crossfit/lower-skirt-ivory.webp",
+          "x": 207,
+          "y": 640,
+          "width": 355,
+          "height": 465
+        }
+      }
+    },
+    {
+      "id": "average-lower-skirt-charcoal",
+      "slot": "lower",
+      "when": {
+        "frame": "average",
+        "bottomStyle": "blouse-skirt",
+        "bottomColor": "charcoal"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/crossfit/lower-skirt-charcoal.webp",
+          "x": 207,
+          "y": 640,
+          "width": 355,
+          "height": 465
+        }
+      }
+    },
+    {
+      "id": "average-lower-skirt-sage",
+      "slot": "lower",
+      "when": {
+        "frame": "average",
+        "bottomStyle": "blouse-skirt",
+        "bottomColor": "sage"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/crossfit/lower-skirt-sage.webp",
+          "x": 207,
+          "y": 640,
+          "width": 355,
+          "height": 465
+        }
+      }
+    },
+    {
+      "id": "average-footwear-dress-brown",
+      "slot": "footwear",
+      "when": {
+        "frame": "average",
+        "footwearStyle": "blouse-skirt",
+        "shoeColor": "brown"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/crossfit/footwear-dress-brown.webp",
+          "x": 266,
+          "y": 1373,
+          "width": 234,
+          "height": 122
+        }
+      }
+    },
+    {
+      "id": "average-footwear-dress-black",
+      "slot": "footwear",
+      "when": {
+        "frame": "average",
+        "footwearStyle": "blouse-skirt",
+        "shoeColor": "black"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/crossfit/footwear-dress-black.webp",
+          "x": 266,
+          "y": 1373,
+          "width": 234,
+          "height": 122
         }
       }
     }

@@ -10,9 +10,9 @@
     },
     {
       "pack": "core-anime",
-      "expected": 324,
-      "available": 23,
-      "missing": 301
+      "expected": 342,
+      "available": 36,
+      "missing": 306
     }
   ],
   "missing": [
@@ -585,51 +585,7 @@
         "frame": "average",
         "hairLength": "long",
         "hairStyle": "wavy",
-        "hairColor": "brunette"
-      }
-    },
-    {
-      "pack": "core-anime",
-      "view": "front",
-      "slot": "rear-hair",
-      "when": {
-        "frame": "average",
-        "hairLength": "long",
-        "hairStyle": "wavy",
-        "hairColor": "black"
-      }
-    },
-    {
-      "pack": "core-anime",
-      "view": "front",
-      "slot": "rear-hair",
-      "when": {
-        "frame": "average",
-        "hairLength": "long",
-        "hairStyle": "wavy",
         "hairColor": "blonde"
-      }
-    },
-    {
-      "pack": "core-anime",
-      "view": "front",
-      "slot": "rear-hair",
-      "when": {
-        "frame": "average",
-        "hairLength": "long",
-        "hairStyle": "wavy",
-        "hairColor": "auburn"
-      }
-    },
-    {
-      "pack": "core-anime",
-      "view": "front",
-      "slot": "rear-hair",
-      "when": {
-        "frame": "average",
-        "hairLength": "long",
-        "hairStyle": "wavy",
-        "hairColor": "golden-brown"
       }
     },
     {
@@ -1128,6 +1084,46 @@
       "view": "front",
       "slot": "lower",
       "when": {
+        "frame": "slim",
+        "bottomStyle": "blouse-skirt",
+        "bottomColor": "charcoal"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "lower",
+      "when": {
+        "frame": "slim",
+        "bottomStyle": "blouse-skirt",
+        "bottomColor": "navy"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "lower",
+      "when": {
+        "frame": "slim",
+        "bottomStyle": "blouse-skirt",
+        "bottomColor": "ivory"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "lower",
+      "when": {
+        "frame": "slim",
+        "bottomStyle": "blouse-skirt",
+        "bottomColor": "sage"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "lower",
+      "when": {
         "frame": "average",
         "bottomStyle": "casual",
         "bottomColor": "navy"
@@ -1178,6 +1174,16 @@
       "view": "front",
       "slot": "lower",
       "when": {
+        "frame": "average",
+        "bottomStyle": "blouse-skirt",
+        "bottomColor": "navy"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "lower",
+      "when": {
         "frame": "full-figure",
         "bottomStyle": "casual",
         "bottomColor": "charcoal"
@@ -1256,6 +1262,46 @@
     {
       "pack": "core-anime",
       "view": "front",
+      "slot": "lower",
+      "when": {
+        "frame": "full-figure",
+        "bottomStyle": "blouse-skirt",
+        "bottomColor": "charcoal"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "lower",
+      "when": {
+        "frame": "full-figure",
+        "bottomStyle": "blouse-skirt",
+        "bottomColor": "navy"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "lower",
+      "when": {
+        "frame": "full-figure",
+        "bottomStyle": "blouse-skirt",
+        "bottomColor": "ivory"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "lower",
+      "when": {
+        "frame": "full-figure",
+        "bottomStyle": "blouse-skirt",
+        "bottomColor": "sage"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
       "slot": "footwear",
       "when": {
         "frame": "slim",
@@ -1290,6 +1336,26 @@
       "when": {
         "frame": "slim",
         "footwearStyle": "formal",
+        "shoeColor": "black"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "footwear",
+      "when": {
+        "frame": "slim",
+        "footwearStyle": "blouse-skirt",
+        "shoeColor": "brown"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "footwear",
+      "when": {
+        "frame": "slim",
+        "footwearStyle": "blouse-skirt",
         "shoeColor": "black"
       }
     },
@@ -1350,6 +1416,26 @@
       "when": {
         "frame": "full-figure",
         "footwearStyle": "formal",
+        "shoeColor": "black"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "footwear",
+      "when": {
+        "frame": "full-figure",
+        "footwearStyle": "blouse-skirt",
+        "shoeColor": "brown"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "footwear",
+      "when": {
+        "frame": "full-figure",
+        "footwearStyle": "blouse-skirt",
         "shoeColor": "black"
       }
     },
@@ -2876,51 +2962,7 @@
         "frame": "average",
         "hairLength": "long",
         "hairStyle": "wavy",
-        "hairColor": "brunette"
-      }
-    },
-    {
-      "pack": "core-anime",
-      "view": "front",
-      "slot": "front-hair",
-      "when": {
-        "frame": "average",
-        "hairLength": "long",
-        "hairStyle": "wavy",
-        "hairColor": "black"
-      }
-    },
-    {
-      "pack": "core-anime",
-      "view": "front",
-      "slot": "front-hair",
-      "when": {
-        "frame": "average",
-        "hairLength": "long",
-        "hairStyle": "wavy",
         "hairColor": "blonde"
-      }
-    },
-    {
-      "pack": "core-anime",
-      "view": "front",
-      "slot": "front-hair",
-      "when": {
-        "frame": "average",
-        "hairLength": "long",
-        "hairStyle": "wavy",
-        "hairColor": "auburn"
-      }
-    },
-    {
-      "pack": "core-anime",
-      "view": "front",
-      "slot": "front-hair",
-      "when": {
-        "frame": "average",
-        "hairLength": "long",
-        "hairStyle": "wavy",
-        "hairColor": "golden-brown"
       }
     },
     {

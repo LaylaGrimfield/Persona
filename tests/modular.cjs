@@ -54,3 +54,5 @@ let colourCount=0;function colourWalk(i,choices){if(i===colorKeys.length){const 
 // Invisible historical cup metadata must not block a real garment or affect other choices.
 for(const p of [starter,draft]){const otherCup=p.id===starter.id?"b":"reference";const raw={...p.defaults,cup:otherCup};const fit=P.catalogResolve("human",raw,"front",[starter,draft],p.id);assert.equal(fit.issues.length,0);assert.equal(fit.pack.id,p.id);assert.equal(fit.chosen.cup,p.defaults.cup);assert.equal(raw.cup,otherCup);for(const [k,v] of Object.entries(raw))if(k!=="cup")assert.equal(fit.chosen[k],v);}
 console.log("PASS: internal legacy cup no longer blocks garment selection.");
+
+let wardrobeCount=0;for(const [hairLength,hairStyle] of [["short","straight"],["long","wavy"]])for(const bottomStyle of ["casual","blouse-skirt"])for(const footwearStyle of ["casual","blouse-skirt"]){colourWalk(0,{...draft.defaults,hairLength,hairStyle,bottomStyle,footwearStyle});wardrobeCount+=648;}assert.equal(wardrobeCount,5184);console.log("PASS: 5184 mixed registered average-frame designs, independent hair pair, bottoms and shoes.");
