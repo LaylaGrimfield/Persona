@@ -76,7 +76,7 @@
     "front"
   ],
   "expected": 130,
-  "registered": 39,
+  "registered": 43,
   "missing": [
     {
       "species": "human",
@@ -112,16 +112,6 @@
       "when": {
         "eyeColor": "blue",
         "eyeStyle": "reference",
-        "frame": "average"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "eyes",
-      "when": {
-        "eyeColor": "blue",
-        "eyeStyle": "reference",
         "frame": "reference"
       }
     },
@@ -142,16 +132,6 @@
       "when": {
         "eyeColor": "brown",
         "eyeStyle": "reference",
-        "frame": "average"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "eyes",
-      "when": {
-        "eyeColor": "brown",
-        "eyeStyle": "reference",
         "frame": "reference"
       }
     },
@@ -163,16 +143,6 @@
         "eyeColor": "brown",
         "eyeStyle": "soft",
         "frame": "reference"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "eyes",
-      "when": {
-        "eyeColor": "green",
-        "eyeStyle": "reference",
-        "frame": "average"
       }
     },
     {
@@ -566,15 +536,6 @@
       "when": {
         "expression": "neutral",
         "frame": "reference"
-      }
-    },
-    {
-      "species": "human",
-      "view": "front",
-      "slot": "mouth",
-      "when": {
-        "expression": "reference",
-        "frame": "average"
       }
     },
     {

@@ -10,9 +10,9 @@
     },
     {
       "pack": "core-anime",
-      "expected": 378,
-      "available": 39,
-      "missing": 339
+      "expected": 390,
+      "available": 43,
+      "missing": 347
     }
   ],
   "missing": [
@@ -2587,6 +2587,16 @@
       "slot": "eyes",
       "when": {
         "frame": "slim",
+        "eyeColor": "blue",
+        "eyeStyle": "reference"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "eyes",
+      "when": {
+        "frame": "slim",
         "eyeColor": "green",
         "eyeStyle": "soft"
       }
@@ -2607,6 +2617,16 @@
       "slot": "eyes",
       "when": {
         "frame": "slim",
+        "eyeColor": "green",
+        "eyeStyle": "reference"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "eyes",
+      "when": {
+        "frame": "slim",
         "eyeColor": "brown",
         "eyeStyle": "soft"
       }
@@ -2619,6 +2639,16 @@
         "frame": "slim",
         "eyeColor": "brown",
         "eyeStyle": "sharp"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "eyes",
+      "when": {
+        "frame": "slim",
+        "eyeColor": "brown",
+        "eyeStyle": "reference"
       }
     },
     {
@@ -2677,6 +2707,16 @@
       "slot": "eyes",
       "when": {
         "frame": "full-figure",
+        "eyeColor": "blue",
+        "eyeStyle": "reference"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "eyes",
+      "when": {
+        "frame": "full-figure",
         "eyeColor": "green",
         "eyeStyle": "soft"
       }
@@ -2697,6 +2737,16 @@
       "slot": "eyes",
       "when": {
         "frame": "full-figure",
+        "eyeColor": "green",
+        "eyeStyle": "reference"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "eyes",
+      "when": {
+        "frame": "full-figure",
         "eyeColor": "brown",
         "eyeStyle": "soft"
       }
@@ -2709,6 +2759,16 @@
         "frame": "full-figure",
         "eyeColor": "brown",
         "eyeStyle": "sharp"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "eyes",
+      "when": {
+        "frame": "full-figure",
+        "eyeColor": "brown",
+        "eyeStyle": "reference"
       }
     },
     {
@@ -2734,6 +2794,15 @@
       "view": "front",
       "slot": "mouth",
       "when": {
+        "frame": "slim",
+        "expression": "reference"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "mouth",
+      "when": {
         "frame": "average",
         "expression": "smile"
       }
@@ -2754,6 +2823,15 @@
       "when": {
         "frame": "full-figure",
         "expression": "smile"
+      }
+    },
+    {
+      "pack": "core-anime",
+      "view": "front",
+      "slot": "mouth",
+      "when": {
+        "frame": "full-figure",
+        "expression": "reference"
       }
     },
     {

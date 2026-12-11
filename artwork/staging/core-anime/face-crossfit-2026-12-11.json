@@ -1,0 +1,60 @@
+{
+  "method": "Alpha-masked original legacy eye and brow, mirrored visible eye, skin-independent mouth ink",
+  "variants": [
+    {
+      "slot": "eyes",
+      "when": {
+        "frame": "average",
+        "eyeColor": "blue",
+        "eyeStyle": "reference"
+      },
+      "file": "eyes-reference-blue.webp",
+      "sha": "57f4b93c966ef95cdb126bd66a8658bb2c5fc6f2",
+      "x": 322,
+      "y": 110,
+      "width": 124,
+      "height": 47
+    },
+    {
+      "slot": "eyes",
+      "when": {
+        "frame": "average",
+        "eyeColor": "green",
+        "eyeStyle": "reference"
+      },
+      "file": "eyes-reference-green.webp",
+      "sha": "c1fa2793bb1bb9635212a66c43ac9a4c7bbc61ab",
+      "x": 322,
+      "y": 110,
+      "width": 124,
+      "height": 47
+    },
+    {
+      "slot": "eyes",
+      "when": {
+        "frame": "average",
+        "eyeColor": "brown",
+        "eyeStyle": "reference"
+      },
+      "file": "eyes-reference-brown.webp",
+      "sha": "e101430e59bc96604ab01bec1d94bce39c35a898",
+      "x": 322,
+      "y": 110,
+      "width": 124,
+      "height": 47
+    },
+    {
+      "slot": "mouth",
+      "when": {
+        "frame": "average",
+        "expression": "reference"
+      },
+      "file": "mouth-reference.webp",
+      "sha": "ec6626cb4d62d8af14450f5ea513e1eb5b06acfa",
+      "x": 366,
+      "y": 187,
+      "width": 38,
+      "height": 16
+    }
+  ]
+}

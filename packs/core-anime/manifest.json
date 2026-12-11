@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "persona-modular-pack",
   "id": "core-anime",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "title": "Core Anime (artwork in progress)",
   "license": "Original artwork; see artwork/PROVENANCE.md.",
   "draft": true,
@@ -169,6 +169,10 @@
         {
           "id": "sharp",
           "label": "Sharp"
+        },
+        {
+          "id": "reference",
+          "label": "Reference illustration"
         }
       ]
     },
@@ -183,6 +187,10 @@
         {
           "id": "smile",
           "label": "Smile"
+        },
+        {
+          "id": "reference",
+          "label": "Reference smile"
         }
       ]
     },
@@ -1185,6 +1193,77 @@
               "d": 0.12
             }
           }
+        }
+      }
+    },
+    {
+      "id": "average-eyes-reference-blue",
+      "slot": "eyes",
+      "when": {
+        "frame": "average",
+        "eyeColor": "blue",
+        "eyeStyle": "reference"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/crossfit/eyes-reference-blue.webp",
+          "x": 322,
+          "y": 110,
+          "width": 124,
+          "height": 47
+        }
+      }
+    },
+    {
+      "id": "average-eyes-reference-green",
+      "slot": "eyes",
+      "when": {
+        "frame": "average",
+        "eyeColor": "green",
+        "eyeStyle": "reference"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/crossfit/eyes-reference-green.webp",
+          "x": 322,
+          "y": 110,
+          "width": 124,
+          "height": 47
+        }
+      }
+    },
+    {
+      "id": "average-eyes-reference-brown",
+      "slot": "eyes",
+      "when": {
+        "frame": "average",
+        "eyeColor": "brown",
+        "eyeStyle": "reference"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/crossfit/eyes-reference-brown.webp",
+          "x": 322,
+          "y": 110,
+          "width": 124,
+          "height": 47
+        }
+      }
+    },
+    {
+      "id": "average-mouth-reference",
+      "slot": "mouth",
+      "when": {
+        "frame": "average",
+        "expression": "reference"
+      },
+      "views": {
+        "front": {
+          "src": "packs/core-anime/assets/crossfit/mouth-reference.webp",
+          "x": 366,
+          "y": 187,
+          "width": 38,
+          "height": 16
         }
       }
     }

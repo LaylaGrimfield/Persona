@@ -1,5 +1,10 @@
 # Persona development ledger
 
+## 5.3.5 — Reference facial variants
+
+- Extracted actual legacy eye/eyebrow artwork with alpha masks, mirrored the visible eye to restore fringe-hidden portions, registered to the average face in all three existing eye colours, and extracted the original smile as skin-independent lip ink. Inspected face renders in all three skin tones. Four new raster registrations; 43/130, 87 outstanding. 41,472 average-frame combinations before breast sizes, covering both existing complete hairstyles, all current colours and wardrobe choices, both eye styles and expressions. Remaining average cross-hair shapes and canonical reference body still require actual art and validation.
+
+
 ## 5.3.4 — Registered cross-fit blouse
 
 - Reconstructed the source hair-cutout shoulder fabric, independently fitted long sleeves to average-frame arm anchors using monotonic piecewise mapping, added a skin-matched neckline patch behind the garment, and retained actual blouse texture and native garment seams. All three top colours and calibrated breastFit values included. Visually inspected four combinations. Existing T-shirt composites in all three skin tones had zero visible changed pixels above the 12-unit threshold and no new silhouette pixels. Three additional upper registrations and three base replacements. 39/130 canonical registrations, 91 outstanding; 10,368 average-frame design combinations before independent breast sizes. No claim that all legacy-frame, facial or hair geometry fits are solved.
