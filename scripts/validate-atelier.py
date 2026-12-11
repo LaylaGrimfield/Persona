@@ -27,8 +27,8 @@ for r in records["assets"]:
     with Image.open(p) as im:
         assert im.format in ("PNG","WEBP") and "A" in im.getbands() and im.size==(w,h),p
         red,green,blue,alpha=im.convert("RGBA").split()
-        assert ImageChops.multiply(ImageChops.difference(red,green),alpha).getbbox() is None,p
-        assert ImageChops.multiply(ImageChops.difference(red,blue),alpha).getbbox() is None,p
+        assert ImageChops.multiply(ImageChops.difference(red,green),alpha.point(lambda x: 255 if x else 0)).getbbox() is None,p
+        assert ImageChops.multiply(ImageChops.difference(red,blue),alpha.point(lambda x: 255 if x else 0)).getbbox() is None,p
         assert alpha.getextrema()[1]>0,p
 for p in Path("packs/atelier-starter/assets").rglob("*"):
     if not p.is_file(): continue

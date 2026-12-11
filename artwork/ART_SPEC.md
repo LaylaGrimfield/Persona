@@ -35,3 +35,5 @@ Only #10 is active. Required foundation slots: rear-hair, base, lower, footwear,
 ## Atelier editor scope
 
 Do not expose a body frame selector while Atelier is the sole supported body. Retain the fixed reference frame as internal registration metadata for existing assets and saved profiles. Breast size remains independently selectable. Do not silently rewrite archived appearances or reintroduce a frame selector until the owner explicitly authorizes additional bodies.
+
+The editor uses canonical `front`, `side`, `back` and a neutral covered Base model preview; the preview omits wardrobe only after a registered fitting base is available. See template README for runtime material bindings. Independent front/rear hairstyle geometry uses separate slots and may be any owner-approved hairstyle; no body, cup or outfit dependency except common rig registration.

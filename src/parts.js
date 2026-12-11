@@ -66,7 +66,7 @@ function validate(p,{local=false}={}){
     for(const [key,asset] of entries){
      validateRaster(asset,p,local);
      const b=c.bounds;
-     if(asset.x<b.x||asset.y<b.y||asset.x+asset.width>b.x+b.width||asset.y+asset.height>b.y+b.height||sources.has(asset.src))fail("Chest layer must use unique artwork entirely inside its chest region: "+a.id+" / "+key);
+     if(asset.x<b.x||asset.y<b.y||asset.x+asset.width>b.x+b.width||asset.y+asset.height>b.y+b.height||(sources.has(asset.src)&&!(v==="back"&&c.invariantBack===true&&typeof c.invarianceEvidence==="string"&&c.invarianceEvidence.length>0&&asset.src!==c.fixed.src&&asset.src!==r.src)))fail("Chest layer must use unique artwork entirely inside its chest region: "+a.id+" / "+key);
      sources.add(asset.src);
     }
    }

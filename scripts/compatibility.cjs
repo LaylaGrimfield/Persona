@@ -8,12 +8,19 @@ let expected=required.length,registered=expected-missing.length;
 const colourKeys=["skinTone","hairColor","eyeColor","topColor","bottomColor","shoeColor"];
 for(const key of colourKeys){expected++;const slots=p.slots.filter(s=>s.requires.includes(key)).map(s=>s.id);if(slots.length)missing.push({kind:"palette-decoupling",selector:key,slots});else registered++;}
 expected++;if(p.materialModel!=="palette-mask-v1"||!p.palettes||!Object.keys(p.palettes).length)missing.push({kind:"palette-material-model"});else registered++;
+const standard=JSON.parse(fs.readFileSync("artwork/templates/atelier/v1/standard.json","utf8"));
+for(const view of standard.views){expected++;if(p.views.includes(view)&&!P.resolve(p,p.defaults,view).issues.length)registered++;else missing.push({kind:"authored-view",view});}
+expected++;if(!p.slots.some(s=>s.id==="hair"))registered++;else missing.push({kind:"independent-hair-split"});
 const geometries=new Map();
-for(const a of p.parts.filter(a=>a.slot==="upper"))for(const [view,r] of Object.entries(a.views)){
+for(const a of p.parts.filter(a=>["upper","base"].includes(a.slot))){
  const when=Object.fromEntries(Object.entries(a.when).filter(([k])=>!colourKeys.includes(k)).sort(([a],[b])=>a.localeCompare(b)));
- const key=JSON.stringify([view,when]);if(!geometries.has(key))geometries.set(key,{view,when,entries:[]});geometries.get(key).entries.push({a,r});
+ const key=JSON.stringify([a.slot,when]);if(!geometries.has(key))geometries.set(key,{slot:a.slot,when,entries:[]});geometries.get(key).entries.push(a);
 }
-for(const {view,when,entries} of geometries.values())for(const size of sizes){expected++;const compliant=entries.length===1&&!Object.keys(entries[0].a.when).some(k=>colourKeys.includes(k))&&entries[0].r.chestLayers?.sizes&&Object.hasOwn(entries[0].r.chestLayers.sizes,size);if(compliant)registered++;else missing.push({kind:"chest-insert",view,when,size});}
+for(const {slot,when,entries} of geometries.values())for(const view of standard.views)for(const size of sizes){
+ expected++;const a=entries.length===1?entries[0]:null,r=a?.views[view];
+ const compliant=a&&!Object.keys(a.when).some(k=>colourKeys.includes(k))&&r?.materials&&(slot!=="base"||r.fittingBase===true)&&r.chestLayers?.fixed?.materials&&r.chestLayers?.sizes?.[size]?.materials;
+ if(compliant)registered++;else missing.push({kind:slot==="base"?"base-chest-insert":"chest-insert",view,when,size});
+}
 const audit=P.audit(p);for(const gap of audit.missing)missing.push({kind:"slot-registration",...gap});expected+=audit.expected;registered+=audit.available;
 const result={schemaVersion:2,scope:"atelier-foundation",rig:p.rigId,expected,registered,missing};const output=JSON.stringify(result,null,2)+"\n";
 if(process.argv.includes("--write"))fs.writeFileSync("artwork/compatibility-report.json",output);else assert.equal(fs.readFileSync("artwork/compatibility-report.json","utf8"),output,"Atelier report stale; run --write");console.log(JSON.stringify({expected,registered,missing:missing.length}));if(process.argv.includes("--complete"))assert.equal(missing.length,0,"Atelier foundation incomplete");

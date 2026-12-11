@@ -2,8 +2,8 @@
   "schemaVersion": 2,
   "scope": "atelier-foundation",
   "rig": "atelier-rig-01",
-  "expected": 47,
-  "registered": 23,
+  "expected": 116,
+  "registered": 24,
   "missing": [
     {
       "kind": "foundation-slot",
@@ -65,6 +65,329 @@
     },
     {
       "kind": "palette-material-model"
+    },
+    {
+      "kind": "authored-view",
+      "view": "side"
+    },
+    {
+      "kind": "authored-view",
+      "view": "back"
+    },
+    {
+      "kind": "independent-hair-split"
+    },
+    {
+      "kind": "base-chest-insert",
+      "view": "front",
+      "when": {
+        "frame": "reference"
+      },
+      "size": "original"
+    },
+    {
+      "kind": "base-chest-insert",
+      "view": "front",
+      "when": {
+        "frame": "reference"
+      },
+      "size": "aa"
+    },
+    {
+      "kind": "base-chest-insert",
+      "view": "front",
+      "when": {
+        "frame": "reference"
+      },
+      "size": "a"
+    },
+    {
+      "kind": "base-chest-insert",
+      "view": "front",
+      "when": {
+        "frame": "reference"
+      },
+      "size": "b"
+    },
+    {
+      "kind": "base-chest-insert",
+      "view": "front",
+      "when": {
+        "frame": "reference"
+      },
+      "size": "c"
+    },
+    {
+      "kind": "base-chest-insert",
+      "view": "front",
+      "when": {
+        "frame": "reference"
+      },
+      "size": "d"
+    },
+    {
+      "kind": "base-chest-insert",
+      "view": "front",
+      "when": {
+        "frame": "reference"
+      },
+      "size": "e"
+    },
+    {
+      "kind": "base-chest-insert",
+      "view": "front",
+      "when": {
+        "frame": "reference"
+      },
+      "size": "f"
+    },
+    {
+      "kind": "base-chest-insert",
+      "view": "front",
+      "when": {
+        "frame": "reference"
+      },
+      "size": "g"
+    },
+    {
+      "kind": "base-chest-insert",
+      "view": "front",
+      "when": {
+        "frame": "reference"
+      },
+      "size": "h"
+    },
+    {
+      "kind": "base-chest-insert",
+      "view": "front",
+      "when": {
+        "frame": "reference"
+      },
+      "size": "i"
+    },
+    {
+      "kind": "base-chest-insert",
+      "view": "front",
+      "when": {
+        "frame": "reference"
+      },
+      "size": "j"
+    },
+    {
+      "kind": "base-chest-insert",
+      "view": "front",
+      "when": {
+        "frame": "reference"
+      },
+      "size": "k"
+    },
+    {
+      "kind": "base-chest-insert",
+      "view": "side",
+      "when": {
+        "frame": "reference"
+      },
+      "size": "original"
+    },
+    {
+      "kind": "base-chest-insert",
+      "view": "side",
+      "when": {
+        "frame": "reference"
+      },
+      "size": "aa"
+    },
+    {
+      "kind": "base-chest-insert",
+      "view": "side",
+      "when": {
+        "frame": "reference"
+      },
+      "size": "a"
+    },
+    {
+      "kind": "base-chest-insert",
+      "view": "side",
+      "when": {
+        "frame": "reference"
+      },
+      "size": "b"
+    },
+    {
+      "kind": "base-chest-insert",
+      "view": "side",
+      "when": {
+        "frame": "reference"
+      },
+      "size": "c"
+    },
+    {
+      "kind": "base-chest-insert",
+      "view": "side",
+      "when": {
+        "frame": "reference"
+      },
+      "size": "d"
+    },
+    {
+      "kind": "base-chest-insert",
+      "view": "side",
+      "when": {
+        "frame": "reference"
+      },
+      "size": "e"
+    },
+    {
+      "kind": "base-chest-insert",
+      "view": "side",
+      "when": {
+        "frame": "reference"
+      },
+      "size": "f"
+    },
+    {
+      "kind": "base-chest-insert",
+      "view": "side",
+      "when": {
+        "frame": "reference"
+      },
+      "size": "g"
+    },
+    {
+      "kind": "base-chest-insert",
+      "view": "side",
+      "when": {
+        "frame": "reference"
+      },
+      "size": "h"
+    },
+    {
+      "kind": "base-chest-insert",
+      "view": "side",
+      "when": {
+        "frame": "reference"
+      },
+      "size": "i"
+    },
+    {
+      "kind": "base-chest-insert",
+      "view": "side",
+      "when": {
+        "frame": "reference"
+      },
+      "size": "j"
+    },
+    {
+      "kind": "base-chest-insert",
+      "view": "side",
+      "when": {
+        "frame": "reference"
+      },
+      "size": "k"
+    },
+    {
+      "kind": "base-chest-insert",
+      "view": "back",
+      "when": {
+        "frame": "reference"
+      },
+      "size": "original"
+    },
+    {
+      "kind": "base-chest-insert",
+      "view": "back",
+      "when": {
+        "frame": "reference"
+      },
+      "size": "aa"
+    },
+    {
+      "kind": "base-chest-insert",
+      "view": "back",
+      "when": {
+        "frame": "reference"
+      },
+      "size": "a"
+    },
+    {
+      "kind": "base-chest-insert",
+      "view": "back",
+      "when": {
+        "frame": "reference"
+      },
+      "size": "b"
+    },
+    {
+      "kind": "base-chest-insert",
+      "view": "back",
+      "when": {
+        "frame": "reference"
+      },
+      "size": "c"
+    },
+    {
+      "kind": "base-chest-insert",
+      "view": "back",
+      "when": {
+        "frame": "reference"
+      },
+      "size": "d"
+    },
+    {
+      "kind": "base-chest-insert",
+      "view": "back",
+      "when": {
+        "frame": "reference"
+      },
+      "size": "e"
+    },
+    {
+      "kind": "base-chest-insert",
+      "view": "back",
+      "when": {
+        "frame": "reference"
+      },
+      "size": "f"
+    },
+    {
+      "kind": "base-chest-insert",
+      "view": "back",
+      "when": {
+        "frame": "reference"
+      },
+      "size": "g"
+    },
+    {
+      "kind": "base-chest-insert",
+      "view": "back",
+      "when": {
+        "frame": "reference"
+      },
+      "size": "h"
+    },
+    {
+      "kind": "base-chest-insert",
+      "view": "back",
+      "when": {
+        "frame": "reference"
+      },
+      "size": "i"
+    },
+    {
+      "kind": "base-chest-insert",
+      "view": "back",
+      "when": {
+        "frame": "reference"
+      },
+      "size": "j"
+    },
+    {
+      "kind": "base-chest-insert",
+      "view": "back",
+      "when": {
+        "frame": "reference"
+      },
+      "size": "k"
     },
     {
       "kind": "chest-insert",
@@ -189,6 +512,266 @@
     {
       "kind": "chest-insert",
       "view": "front",
+      "when": {
+        "cup": "reference",
+        "frame": "reference",
+        "topStyle": "blouse-skirt"
+      },
+      "size": "k"
+    },
+    {
+      "kind": "chest-insert",
+      "view": "side",
+      "when": {
+        "cup": "reference",
+        "frame": "reference",
+        "topStyle": "blouse-skirt"
+      },
+      "size": "original"
+    },
+    {
+      "kind": "chest-insert",
+      "view": "side",
+      "when": {
+        "cup": "reference",
+        "frame": "reference",
+        "topStyle": "blouse-skirt"
+      },
+      "size": "aa"
+    },
+    {
+      "kind": "chest-insert",
+      "view": "side",
+      "when": {
+        "cup": "reference",
+        "frame": "reference",
+        "topStyle": "blouse-skirt"
+      },
+      "size": "a"
+    },
+    {
+      "kind": "chest-insert",
+      "view": "side",
+      "when": {
+        "cup": "reference",
+        "frame": "reference",
+        "topStyle": "blouse-skirt"
+      },
+      "size": "b"
+    },
+    {
+      "kind": "chest-insert",
+      "view": "side",
+      "when": {
+        "cup": "reference",
+        "frame": "reference",
+        "topStyle": "blouse-skirt"
+      },
+      "size": "c"
+    },
+    {
+      "kind": "chest-insert",
+      "view": "side",
+      "when": {
+        "cup": "reference",
+        "frame": "reference",
+        "topStyle": "blouse-skirt"
+      },
+      "size": "d"
+    },
+    {
+      "kind": "chest-insert",
+      "view": "side",
+      "when": {
+        "cup": "reference",
+        "frame": "reference",
+        "topStyle": "blouse-skirt"
+      },
+      "size": "e"
+    },
+    {
+      "kind": "chest-insert",
+      "view": "side",
+      "when": {
+        "cup": "reference",
+        "frame": "reference",
+        "topStyle": "blouse-skirt"
+      },
+      "size": "f"
+    },
+    {
+      "kind": "chest-insert",
+      "view": "side",
+      "when": {
+        "cup": "reference",
+        "frame": "reference",
+        "topStyle": "blouse-skirt"
+      },
+      "size": "g"
+    },
+    {
+      "kind": "chest-insert",
+      "view": "side",
+      "when": {
+        "cup": "reference",
+        "frame": "reference",
+        "topStyle": "blouse-skirt"
+      },
+      "size": "h"
+    },
+    {
+      "kind": "chest-insert",
+      "view": "side",
+      "when": {
+        "cup": "reference",
+        "frame": "reference",
+        "topStyle": "blouse-skirt"
+      },
+      "size": "i"
+    },
+    {
+      "kind": "chest-insert",
+      "view": "side",
+      "when": {
+        "cup": "reference",
+        "frame": "reference",
+        "topStyle": "blouse-skirt"
+      },
+      "size": "j"
+    },
+    {
+      "kind": "chest-insert",
+      "view": "side",
+      "when": {
+        "cup": "reference",
+        "frame": "reference",
+        "topStyle": "blouse-skirt"
+      },
+      "size": "k"
+    },
+    {
+      "kind": "chest-insert",
+      "view": "back",
+      "when": {
+        "cup": "reference",
+        "frame": "reference",
+        "topStyle": "blouse-skirt"
+      },
+      "size": "original"
+    },
+    {
+      "kind": "chest-insert",
+      "view": "back",
+      "when": {
+        "cup": "reference",
+        "frame": "reference",
+        "topStyle": "blouse-skirt"
+      },
+      "size": "aa"
+    },
+    {
+      "kind": "chest-insert",
+      "view": "back",
+      "when": {
+        "cup": "reference",
+        "frame": "reference",
+        "topStyle": "blouse-skirt"
+      },
+      "size": "a"
+    },
+    {
+      "kind": "chest-insert",
+      "view": "back",
+      "when": {
+        "cup": "reference",
+        "frame": "reference",
+        "topStyle": "blouse-skirt"
+      },
+      "size": "b"
+    },
+    {
+      "kind": "chest-insert",
+      "view": "back",
+      "when": {
+        "cup": "reference",
+        "frame": "reference",
+        "topStyle": "blouse-skirt"
+      },
+      "size": "c"
+    },
+    {
+      "kind": "chest-insert",
+      "view": "back",
+      "when": {
+        "cup": "reference",
+        "frame": "reference",
+        "topStyle": "blouse-skirt"
+      },
+      "size": "d"
+    },
+    {
+      "kind": "chest-insert",
+      "view": "back",
+      "when": {
+        "cup": "reference",
+        "frame": "reference",
+        "topStyle": "blouse-skirt"
+      },
+      "size": "e"
+    },
+    {
+      "kind": "chest-insert",
+      "view": "back",
+      "when": {
+        "cup": "reference",
+        "frame": "reference",
+        "topStyle": "blouse-skirt"
+      },
+      "size": "f"
+    },
+    {
+      "kind": "chest-insert",
+      "view": "back",
+      "when": {
+        "cup": "reference",
+        "frame": "reference",
+        "topStyle": "blouse-skirt"
+      },
+      "size": "g"
+    },
+    {
+      "kind": "chest-insert",
+      "view": "back",
+      "when": {
+        "cup": "reference",
+        "frame": "reference",
+        "topStyle": "blouse-skirt"
+      },
+      "size": "h"
+    },
+    {
+      "kind": "chest-insert",
+      "view": "back",
+      "when": {
+        "cup": "reference",
+        "frame": "reference",
+        "topStyle": "blouse-skirt"
+      },
+      "size": "i"
+    },
+    {
+      "kind": "chest-insert",
+      "view": "back",
+      "when": {
+        "cup": "reference",
+        "frame": "reference",
+        "topStyle": "blouse-skirt"
+      },
+      "size": "j"
+    },
+    {
+      "kind": "chest-insert",
+      "view": "back",
       "when": {
         "cup": "reference",
         "frame": "reference",
