@@ -1,5 +1,9 @@
 # Persona development ledger
 
+## Core Anime candidate recovery — 2026-12-11
+
+- Recovered seven original generated PNG candidate layers via private Drive binary transfer. Reference approval: https://github.com/LaylaGrimfield/Persona/issues/1#issuecomment-7630022185 ; source concept commit 5fbfc72c1b696ea43b9da1dc77023419940923ff. No registration or production acceptance claimed. Front hair and source references pending recovery. Core Anime remains 0/249 accepted.
+
 ## Core Anime reference approval — 2026-12-11
 
 - Verified direct owner approval of rev-01 concept-02 (soft painterly direction), exact source commit 5fbfc72c1b696ea43b9da1dc77023419940923ff, and successful Pages run #185. Recorded approval and slot coverage matrix in artwork/staging/concepts/1/rev-01/approval.json. Registration remains unverified; no modular layers accepted. Default assembly requires eight aligned slots before it can render. Alternate designs remain subject to separate concept approval.

@@ -1,0 +1,13 @@
+# Approved default assembly candidates
+
+Recovered seven original generated PNG candidate layers via private Drive binary transfer. Reference approval: https://github.com/LaylaGrimfield/Persona/issues/1#issuecomment-7630022185 ; source concept commit 5fbfc72c1b696ea43b9da1dc77023419940923ff. No registration or production acceptance claimed. Front hair and source references pending recovery. Core Anime remains 0/249 accepted.
+
+Original generated files, not registered to the 768 × 1536 target canvas. Do not publish until visual assembly, alignment and alpha validation pass.
+
+- rear-hair.png: `025a7177f1fc03e0b892aae757a7f6d75e7395b9`
+- base.png: `c4aa70f262856a852d9e50cba82bd3c27ea2bdd4`
+- lower.png: `8cf2d120121486c925de266fc4269eca269f7ebe`
+- footwear.png: `c75276f36a109649a16e01385f581a5efd33aafe`
+- upper.png: `862b4c855a73149d51404f2e66752d9044f91066`
+- eyes.png: `1da82c90b43054cc7a3e08704776042ae93fbdbb`
+- mouth.png: `bbb4902261ee3cc4d6b3e1226be1e5f30fbb5a72`
