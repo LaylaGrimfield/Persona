@@ -29,7 +29,7 @@ try{
  await verifySizes();assert.equal(await hair.inputValue(),"brunette");assert.equal(await page.getByRole("combobox",{name:"Top style",exact:true}).inputValue(),"blouse-skirt");
  await page.reload();await page.locator("#layer-full canvas").waitFor();assert.equal(await breast.inputValue(),"d");
  await breast.selectOption("original");await page.waitForFunction(()=>document.querySelector("#layer-png")?.disabled===false);
- assert.equal(await page.getByRole("combobox",{name:"Body frame",exact:true}).locator("option[value=average]").count(),0);
+ assert.equal(await page.getByRole("combobox",{name:"Body frame",exact:true}).count(),0);
  assert.equal(await page.getByRole("button",{name:/Load Core Anime/}).count(),0);
  for(const [label,value] of [["Skin tone","deep"],["Eye colour","green"],["Top colour","rose"],["Bottom colour","sage"],["Shoe colour","black"]]){const c=page.getByRole("combobox",{name:label,exact:true});await c.selectOption(value);await page.waitForFunction(()=>document.querySelector("#layer-png")?.disabled===false);assert.equal(await c.inputValue(),value);}
  await page.getByRole("combobox",{name:"Hair colour",exact:true}).selectOption("brunette");await page.waitForFunction(()=>document.querySelector("#layer-png")?.disabled===false);

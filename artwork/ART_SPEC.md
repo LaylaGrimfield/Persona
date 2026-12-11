@@ -28,3 +28,7 @@ Every outfit must support AA,A,B,C,D,E,F,G,H,I,J,K (stable IDs aa,a,b,c,d,e,f,g,
 ## Completion
 
 Only #10 is active. Required foundation slots: rear-hair, base, lower, footwear, upper, eyes, mouth, front-hair, iris. Existing six-layer reference and 648 colour combinations are the starting point, not completion. Track missing slots, palette migration, and each unique upper geometry's original and twelve cup inserts in the compatibility report. Require `node scripts/compatibility.cjs --complete`, unit/raster/browser tests, actual visual inspection of seams and fixed limbs, unchanged original reconstruction, and successful Pages deployment. Do not remove published Atelier colour choices to hide debt. Preserve browser-local character profiles and archived appearance selections. The private permanent Persona Atelier Reference Kit in Drive supersedes all previous reference kits. Actual source files and positions are defined in the Atelier manifest. Only after #10 is complete and the owner explicitly approves may expansion resume.
+
+## Atelier editor scope
+
+Do not expose a body frame selector while Atelier is the sole supported body. Retain the fixed reference frame as internal registration metadata for existing assets and saved profiles. Breast size remains independently selectable. Do not silently rewrite archived appearances or reintroduce a frame selector until the owner explicitly authorizes additional bodies.

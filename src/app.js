@@ -85,7 +85,7 @@ function renderEditor(){
  const current=currentDesign(c),upper=current.parts.find(a=>a.slot==="upper");
  publishedField(parent,"Breast size",d.breastSize,P.chestOptions(P.list(),upper,d.view,d.breastSize),v=>{d.breastSize=v;persist();render();return true;});
  parent.append(e("p","Each size uses individually authored chest artwork. Pending sizes retain the original artwork preview without changing arms or other parts.","muted small"));
- for(const dim of dims)if(dim.id!=="cup")publishedField(parent,dim.label,d.choices[dim.id]||"",dim.options,v=>applyChoice(c,dim.id,v));
+ for(const dim of dims)if(!["cup","frame"].includes(dim.id))publishedField(parent,dim.label,d.choices[dim.id]||"",dim.options,v=>applyChoice(c,dim.id,v));
  for(const p of P.list().filter(p=>P.normalizeValue(p.species||"human")===species&&P.completeDesign(p)))parent.append(btn("Load "+p.title+" preset",()=>applyDesign(c,P.completeDesign(p,{},p.defaults),species,"")));
  parent.append(btn("Randomize available parts",()=>{const candidates=P.list().filter(p=>P.normalizeValue(p.species||"human")===species&&P.completeDesign(p));if(!candidates.length){alert("No complete artwork is available for this species.");return;}const p=candidates[Math.floor(Math.random()*candidates.length)],preferred=Object.fromEntries(p.dimensions.map(x=>[x.id,x.options[Math.floor(Math.random()*x.options.length)].id]));applyDesign(c,P.completeDesign(p,{},preferred),species,"");},"primary"));
  parent.append(btn("Request new artwork on GitHub",openArtworkRequests));

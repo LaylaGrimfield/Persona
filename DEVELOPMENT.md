@@ -1,5 +1,9 @@
 # Persona development ledger
 
+## 5.4.1 — Hide body frame selector
+
+- Atelier is the sole active body. Removed the redundant body frame control, retained internal reference registration and saved appearance data, and updated the browser regression test and artwork contract. Breast size remains independent.
+
 ## Atelier — palette-first artwork requirement
 
 - Owner requires colour-neutral reusable alpha, shading and material masks for every character part, with colour exclusively supplied by independent runtime palette presets and custom overrides. One fixed blouse and thirteen chest geometries (original + AA–K) serve all three existing blouse palettes; no duplicate colour artwork. All existing colour IDs and combinations remain available. Existing coloured rasters are temporary legacy sources, not compliant production. Updated design/workflow and acceptance audit; actual material rendering, mask migration and visual verification remain pending in #10.
