@@ -11,3 +11,11 @@ Original generated files, not registered to the 768 × 1536 target canvas. Do no
 - upper.png: `862b4c855a73149d51404f2e66752d9044f91066`
 - eyes.png: `1da82c90b43054cc7a3e08704776042ae93fbdbb`
 - mouth.png: `bbb4902261ee3cc4d6b3e1226be1e5f30fbb5a72`
+
+## Recovery completed
+
+Recovered the remaining original front-hair layer, complete anchor reference and earlier garment source sheet via the private Drive bridge. All eight candidate slots and two reference/source PNGs are now staged. No registration, opacity or visual assembly acceptance claimed; Core Anime production coverage remains 0/249.
+
+- front-hair.png: `593e08a3b4a824c1eebefe8b8ac8e11baf0ac548`
+- reference.png: `a9e91d89a7e06d1b662debf1e4c37e105b71034b`
+- garment-source-sheet.png: `19703e3e772552906b627c9b2a4748e2df801cc6`

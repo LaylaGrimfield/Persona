@@ -1,5 +1,9 @@
 # Persona development ledger
 
+## Core Anime source recovery completed — 2026-12-11
+
+- Recovered the remaining original front-hair layer, complete anchor reference and earlier garment source sheet via the private Drive bridge. All eight candidate slots and two reference/source PNGs are now staged. No registration, opacity or visual assembly acceptance claimed; Core Anime production coverage remains 0/249.
+
 ## Core Anime candidate recovery — 2026-12-11
 
 - Recovered seven original generated PNG candidate layers via private Drive binary transfer. Reference approval: https://github.com/LaylaGrimfield/Persona/issues/1#issuecomment-7630022185 ; source concept commit 5fbfc72c1b696ea43b9da1dc77023419940923ff. No registration or production acceptance claimed. Front hair and source references pending recovery. Core Anime remains 0/249 accepted.
