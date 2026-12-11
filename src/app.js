@@ -26,8 +26,31 @@ function field(parent,label,obj,key,config={},changed=()=>{persist();updatePrevi
 function characterName(id){return state.characters.find(c=>c.id===id)?.name||"Unknown";}
 function design(c){
  if(!c.modular)c.modular={packId:"",view:"front",choices:{}};
- if(!c.modular.packId){const p=P.list().find(p=>!p.draft);if(p){c.modular.packId=p.id;c.modular.choices={...p.defaults};}}
- return c.modular;
+ const d=c.modular;
+ if(!d.packId&&!Object.keys(d.choices||{}).length){const p=P.preferredDefaults(c.species);if(p){d.packId=p.id;d.choices={...p.defaults};}}
+ // Migrate only fields introduced into an existing registration. Keep all old IDs.
+ const old=P.get(d.packId);if(old&&d.choices){for(const k of ["eyeStyle","expression"])if(old.defaults[k]!==undefined&&!Object.hasOwn(d.choices,k))d.choices[k]=old.defaults[k];}
+ return d;
+}
+function choiceField(parent,label,obj,key,options,changed){
+ const wrap=e("label",undefined,"field"),title=e("span",label),input=e("input"),list=e("datalist");
+ const uid="choice-"+key+"-"+M.uid();list.id=uid;input.setAttribute("list",uid);input.setAttribute("aria-label",label);input.dataset.field=key;input.maxLength=80;
+ input.value=obj[key]??"";input.placeholder="Choose or type a new value";
+ for(const o of options){const item=e("option");item.value=o.id;item.label=o.label;list.append(item);}
+ input.addEventListener("change",()=>{const v=P.normalizeValue(input.value,options);if(v)obj[key]=v;else delete obj[key];input.value=obj[key]||"";changed();});
+ wrap.append(title,input,list);parent.append(wrap);return input;
+}
+function currentDesign(c){const d=design(c);return P.catalogResolve(c.species,d.choices,d.view,P.list(),d.packId);}
+function submitArtworkRequest(){
+ const c=active();if(!c||Number(c.age)<18)return;
+ const r=currentDesign(c);if(!r.missing.length){alert("This combination has no missing artwork.");return;}
+ // Show the exact public payload before opening GitHub. No names, character IDs,
+ // dates, profile text, relationships, or private browser logs are included.
+ const request={schemaVersion:1,requests:r.missing};
+ const body="Public generic artwork request. Please create 2–3 reference concepts first for any new species or unapproved design family. Await explicit owner approval before expanding.\n\n"+JSON.stringify(request,null,2);
+ if(!confirm("Submit only these generic artwork selectors to public GitHub? Your character library is not included.\n\n"+JSON.stringify(request,null,2)))return;
+ const url="https://github.com/LaylaGrimfield/Persona/issues/new?title="+encodeURIComponent("Artwork request: "+(P.normalizeValue(c.species)||"unspecified"))+"&body="+encodeURIComponent(body);
+ if(url.length>7000){alert("Request is too large; export the missing artwork log and submit only the intended selectors.");return;}window.open(url,"_blank","noopener,noreferrer");
 }
 function list(){
  const host=$("characters"),q=$("search").value.toLowerCase();host.replaceChildren();
@@ -42,7 +65,7 @@ function renderEditor(){
  const parent=$("fields"),c=active();parent.replaceChildren();$("tabs").hidden=!c;$("character-actions").hidden=!c;
  for(const b of $("tabs").querySelectorAll("button"))b.classList.toggle("active",b.dataset.tab===tab);
  if(!c){parent.append(e("p","Create a character to begin.","empty"));return;}
- const d=design(c),p=P.get(d.packId),change=()=>{persist();list();updatePreview();};
+ const d=design(c),change=()=>{persist();list();updatePreview();};
  const f=(label,key,opts={})=>field(parent,label,c,key,opts,change);
  if(tab==="identity"){
   for(const [label,key] of [["Name","name"],["Pronouns","pronouns"],["Gender","gender"],["Ethnicity / heritage","ethnicity"],["Species","species"],["World / setting","world"],["Occupation","occupation"]])f(label,key);
@@ -54,16 +77,12 @@ function renderEditor(){
   for(const attr of c.custom){const box=e("div",undefined,"asset-box");field(box,"Field name",attr,"key",{},()=>persist());field(box,"Value",attr,"value",{type:"textarea"},()=>persist());box.append(btn("Remove field",()=>{c.custom=c.custom.filter(x=>x!==attr);persist();renderEditor();},"danger"));parent.append(box);}
   parent.append(btn("+ Custom field",()=>{c.custom.push({key:"",value:""});persist();renderEditor();}));return;
  }
- const opts=P.list().map(p=>({value:p.id,label:p.title}));
- if(d.packId&&!p)opts.unshift({value:d.packId,label:"Unavailable pack: "+d.packId});
- if(!opts.length){parent.append(e("p","No artwork packs loaded. Install a pack or check the catalog.","muted"));return;}
- field(parent,"Artwork family",d,"packId",{options:opts},()=>{const next=P.get(d.packId);d.choices=next?{...next.defaults}:{};d.view="front";persist();renderEditor();updatePreview();});
- if(!p){parent.append(e("p","This saved pack is unavailable. Choose an installed family explicitly.","muted"));return;}
- parent.append(e("p",p.notes||"Select authored artwork variants. No resizing or shape interpolation.","muted small"));
- d.choices={...P.selection(p,d.choices)};
- for(const dim of p.dimensions){const values=dim.options.map(o=>({value:o.id,label:o.label}));if(!values.some(v=>v.value===d.choices[dim.id]))values.unshift({value:d.choices[dim.id],label:"Unavailable: "+d.choices[dim.id]});field(parent,dim.label,d.choices,dim.id,{options:values},()=>{persist();updatePreview();});}
- parent.append(btn("Reset to pack defaults",()=>{d.choices={...p.defaults};persist();renderEditor();updatePreview();}));
- if(!p.draft)parent.append(btn("Randomize available parts",()=>{d.choices=P.randomSelection(p);persist();renderEditor();updatePreview();},"primary"));
+ const dims=P.catalogDimensions();
+ parent.append(e("p","Choose an existing value or type a new one. Artwork is selected automatically from the shared catalog; incompatible registration families are never mixed.","muted small"));
+ choiceField(parent,"Species",c,"species",P.speciesOptions(),change);
+ for(const dim of dims)choiceField(parent,dim.label,d.choices,dim.id,dim.options,()=>{persist();updatePreview();});
+ parent.append(btn("Use compatible defaults",()=>{const p=P.preferredDefaults(c.species,d.choices);if(!p){alert("No registered reference exists for this species yet.");return;}if(!confirm("Replace artwork selections with the compatible reference defaults?"))return;d.packId=p.id;d.choices={...p.defaults};d.view="front";persist();renderEditor();updatePreview();}));
+ parent.append(btn("Randomize available parts",()=>{const p=P.list().find(p=>!p.draft&&P.normalizeValue(p.species||"human")===P.normalizeValue(c.species));if(!p){alert("No complete artwork family exists for this species yet.");return;}d.packId=p.id;d.choices=P.randomSelection(p);d.view="front";persist();renderEditor();updatePreview();},"primary"));
  if(c.attachments?.length)parent.append(e("p",c.attachments.length+" legacy reusable assets are retained in the library backup. Pack anchors and attachment rendering are not yet authored.","muted small"));
 }
 const coverageCache=new WeakMap();
@@ -75,13 +94,13 @@ async function updatePreview(){
  full.replaceChildren();portrait.replaceChildren();views.replaceChildren();$("coverage").textContent="Artwork coverage";
  $("layer-name").textContent=c?.name||"No character selected";
  if(!c){status.textContent="Create a character to begin.";return;}
- const d=design(c),p=P.get(d.packId);
- if(!p){status.textContent="No available artwork pack. Select or install one.";return;}
- for(const view of p.views){const b=btn(view[0].toUpperCase()+view.slice(1),()=>{d.view=view;persist();updatePreview();},view===d.view?"active":"");views.append(b);}
- if(Number(c.age)<18){status.textContent="This artwork family is for adult characters. Identity and relationships remain available.";return;}
- const result=P.resolve(p,d.choices,d.view);
- try{const a=coverage(p);$("coverage").textContent=p.title+" · "+a.available+" / "+a.expected+" authored layer variants";}catch(err){$("coverage").textContent="Coverage too large for browser audit.";}
- if(result.issues.length){status.textContent="Artwork pending: "+result.issues.length+" unresolved selection(s).";P.record(result.missing);const box=e("div",undefined,"missing-list");box.append(e("h3","Missing artwork"));for(const issue of result.issues)box.append(e("p",issue));box.append(e("p","No substitute image is rendered. Choose another authored combination or keep this request in the artwork queue.","muted small"));full.append(box);return;}
+ const d=design(c);
+ if(Number(c.age)<18){status.textContent="Artwork is available for adult characters. Identity and relationships remain available.";return;}
+ const result=currentDesign(c),p=result.pack;
+ const viewOptions=p?.views||[...new Set(P.list().flatMap(p=>p.views))];
+ for(const view of viewOptions){const b=btn(view[0].toUpperCase()+view.slice(1),()=>{d.view=view;persist();updatePreview();},view===d.view?"active":"");views.append(b);}
+ try{const counts=P.list().map(coverage);$("coverage").textContent="Shared artwork catalog · "+counts.reduce((n,a)=>n+a.available,0)+" / "+counts.reduce((n,a)=>n+a.expected,0)+" authored layer variants";}catch(err){$("coverage").textContent="Shared artwork catalog";}
+ if(result.issues.length){status.textContent="Artwork pending: "+result.issues.length+" unresolved selection(s).";P.record(result.missing);const box=e("div",undefined,"missing-list");box.append(e("h3","Missing artwork"));for(const issue of result.issues)box.append(e("p",issue));box.append(e("p","Your request stays local until you explicitly submit the generic selectors to GitHub. New design families require reference concept approval before expansion.","muted small"));box.append(btn("Submit artwork request",submitArtworkRequest,"primary"));full.append(box);return;}
  status.textContent="Composing "+result.parts.length+" authored raster layers…";
  try{
   const canvas=await P.compose(p,d.choices,d.view),closeup=d.view==="front"?await P.compose(p,d.choices,"front",true):null;
@@ -89,7 +108,7 @@ async function updatePreview(){
   full.replaceChildren(canvas);if(closeup)portrait.replaceChildren(closeup);else portrait.append(e("p","Front portrait only.","empty"));
   previewCanvas=canvas;portraitCanvas=closeup;
   $("layer-png").disabled=false;$("layer-portrait-png").disabled=!closeup;
-  status.textContent=p.title+" v"+p.version+" · "+result.parts.length+" independent image layers · "+d.view;
+  status.textContent="Shared artwork catalog · "+result.parts.length+" independent image layers · "+d.view;
  }catch(err){if(seq===previewSerial)status.textContent="Artwork could not load: "+err.message;}
 }
 function switchWorkspace(next){
@@ -140,7 +159,7 @@ function newRelationship(){const c=active(),other=state.characters.find(x=>x.id!
 
 function newCharacter(random=false){
  const c=M.character({name:random?"Character "+(state.characters.length+1):"Untitled character"});
- const p=P.list().find(x=>!x.draft);if(p)c.modular={packId:p.id,view:"front",choices:random?P.randomSelection(p):{...p.defaults}};
+ const p=P.preferredDefaults(c.species);if(p)c.modular={packId:p.id,view:"front",choices:random?P.randomSelection(p):{...p.defaults}};
  state.characters.push(c);state.active=c.id;tab="appearance";persist();render();
 }
 function exportCanvas(canvas,suffix){if(!canvas)return;canvas.toBlob(blob=>{if(blob)download(nameFile(active()?.name)+"-"+suffix+".png",blob);else alert("PNG export failed.");},"image/png");}
@@ -154,10 +173,9 @@ function init(){
  document.querySelectorAll("[data-workspace]").forEach(b=>b.onclick=()=>switchWorkspace(b.dataset.workspace));
  const typePicker=$("graph-type");for(const type of ["all",...M.relationshipTypes]){const o=e("option",type==="all"?"All relationship types":type);o.value=type;typePicker.append(o);}
  typePicker.onchange=()=>{graphFilter=typePicker.value;renderRelationships();};$("graph-scope").onchange=()=>{graphScope=$("graph-scope").value;renderRelationships();};$("new-link").onclick=newRelationship;
- $("layer-import-pack").onclick=()=>$("layer-pack-file").click();$("layer-pack-file").onchange=async()=>{const input=$("layer-pack-file"),file=input.files[0];input.value="";if(!file)return;try{const p=await P.install(file),c=active();if(c)c.modular={packId:p.id,view:"front",choices:{...p.defaults}};persist();render();}catch(err){$("layer-status").textContent="Pack import failed: "+err.message;}};
  $("layer-png").onclick=()=>exportCanvas(previewCanvas,active()?.modular?.view||"front");$("layer-portrait-png").onclick=()=>exportCanvas(portraitCanvas,"portrait");
  $("missing-report").onclick=()=>download("persona-missing-artwork.json",new Blob([JSON.stringify({schemaVersion:1,requests:P.reports()},null,2)],{type:"application/json"}));
- $("report-issue").onclick=()=>{const c=active(),p=P.get(c?.modular?.packId);if(!p)return;const r=P.resolve(p,c.modular.choices,c.modular.view);if(!r.missing.length){alert("This combination has no missing layers.");return;}const url="https://github.com/LaylaGrimfield/Persona/issues/new?title="+encodeURIComponent("Missing artwork: "+p.id)+"&body="+encodeURIComponent("Artwork variant requests (no character profile data):\n\n"+JSON.stringify(r.missing,null,2));if(url.length>7000){alert("Export the missing artwork report instead.");return;}window.open(url,"_blank","noopener,noreferrer");};
+ $("report-issue").onclick=submitArtworkRequest;
  switchWorkspace("studio");
 }
 M.load().then(async s=>{state=s;const warnings=await P.init();if(warnings.length)$("pack-warnings").textContent=warnings.join(" · ");init();persist();}).catch(err=>{$("status").textContent="Library unavailable: "+err.message;document.querySelectorAll("button").forEach(b=>b.disabled=true);});

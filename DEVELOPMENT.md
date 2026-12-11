@@ -1,5 +1,13 @@
 # Persona development ledger
 
+## 5.1.0 — shared catalog and concept requests
+
+- Removed the pack selector and local pack installation from the active editor. All bundled registration families contribute to one catalog with editable text options. Existing Atelier artwork and character IDs are retained. Incompatible image coordinates are kept separate internally.
+- Custom species and unknown appearance options produce generic concept requests. Explicit GitHub issue submission is necessary because static Pages cannot write authenticated repository data. Character data remains local.
+- New designs require 2–3 committed complete concepts and owner approval before modular expansion. Existing Core Anime staging requires this review as well. Added contributor instructions for general raster artwork.
+- Shared-catalog resolver, 648 existing combinations, custom dragon request, persistence and registration-isolation tests passed in a JavaScript harness. Real-browser CI and deployment still need confirmation.
+
+
 ## Core Anime source production — 2026-12-11
 
 - Published all 11 generated PNG sources in artwork/staging/core-anime/2026-12-11-batch-01/; no private artwork gallery. Original RGBA decode passed locally, but registration and visual composition remain pending. Production count remains 0/249 until accepted artwork is verified. Updated artwork contract and provenance to require GitHub binary commits for all future scheduled production.

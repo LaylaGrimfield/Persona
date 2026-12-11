@@ -15,6 +15,7 @@ function index(p){
 function validate(p,{local=false}={}){
  if(!p||p.kind!=="persona-modular-pack"||p.schemaVersion!==1||!id(p.id)||!VER.test(p.version||"")||!label(p.title)||!label(p.license))fail("Invalid pack identity.");
  if(p.draft!==undefined&&typeof p.draft!=="boolean")fail("Invalid draft flag.");
+ if(p.species!==undefined&&!id(p.species))fail("Invalid species identifier.");
  const W=p.canvas?.width,H=p.canvas?.height;if(![W,H].every(Number.isInteger)||W<64||H<64||W>4096||H>4096||W*H>12000000)fail("Invalid canvas.");
  if(!Array.isArray(p.views)||!p.views.includes("front")||p.views.some(x=>!VIEWS.includes(x)))fail("Invalid views.");unique(p.views,"view");
  const q=p.canvas.portrait;if(!Array.isArray(q)||q.length!==4||!rect({x:q[0],y:q[1],width:q[2],height:q[3]},W,H))fail("Invalid portrait crop.");
@@ -68,17 +69,43 @@ async function compose(p,raw,view="front",portrait=false){
  for(let i=0;i<images.length;i++)ctx.drawImage(images[i],layers[i].x-box[0],layers[i].y-box[1]);
  return canvas;
 }
-const packs=new Map();let dbPromise;
-function db(){return dbPromise||=new Promise((resolve,reject)=>{const req=indexedDB.open("persona-modular-packs",1);req.onupgradeneeded=()=>req.result.createObjectStore("packs",{keyPath:"id"});req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
-async function io(mode,fn){const d=await db();return new Promise((resolve,reject)=>{const tx=d.transaction("packs",mode),req=fn(tx.objectStore("packs"));tx.oncomplete=()=>resolve(req.result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||Error("Pack operation aborted"));});}
+// A single public catalog; registration families stay internal. Never combine
+// assets with incompatible canvases or anchors, or silently ignore a selector.
+function normalizeValue(value,options=[]){
+ const raw=String(value??"").trim();if(!raw)return "";
+ const known=options.find(o=>o.id.toLowerCase()===raw.toLowerCase()||o.label.toLowerCase()===raw.toLowerCase());
+ if(known)return known.id;
+ return raw.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,80).replace(/-+$/,"");
+}
+function speciesOf(p){return normalizeValue(p.species||"human");}
+function catalogDimensions(source=[...packs.values()]){
+ const map=new Map();
+ for(const p of source)for(const d of p.dimensions){if(!map.has(d.id))map.set(d.id,{id:d.id,label:d.label,options:[]});const dest=map.get(d.id);for(const opt of d.options)if(!dest.options.some(o=>o.id===opt.id))dest.options.push({...opt});}
+ if(map.has("bottomColor"))map.get("bottomColor").label="Bottom colour";
+ return [...map.values()];
+}
+function speciesOptions(source=[...packs.values()]){return [...new Set(source.map(speciesOf))].map(id=>({id,label:id[0].toUpperCase()+id.slice(1).replaceAll("-"," ")}));}
+function preferredDefaults(species,raw={},source=[...packs.values()]){
+ const candidates=source.filter(p=>speciesOf(p)===normalizeValue(species));
+ return candidates.find(p=>p.dimensions.find(d=>d.id==="frame")?.options.some(o=>o.id===raw.frame))||candidates.find(p=>!p.draft)||candidates[0]||null;
+}
+function catalogResolve(species,raw={},view="front",source=[...packs.values()],hint=""){
+ const kind=normalizeValue(species),dims=catalogDimensions(source),choices={};
+ for(const [k,v] of Object.entries(raw)){if(!id(k))continue;const d=dims.find(x=>x.id===k),value=normalizeValue(v,d?.options);if(value)choices[k]=value;}
+ const candidates=source.filter(p=>speciesOf(p)===kind&&p.views.includes(view)&&Object.entries(choices).every(([k,v])=>{const d=p.dimensions.find(x=>x.id===k);return d?d.options.some(o=>o.id===v):v==="not-applicable";}));
+ const matches=candidates.map(p=>({pack:p,...resolve(p,choices,view)})).sort((a,b)=>a.issues.length-b.issues.length||Number(b.pack.id===hint)-Number(a.pack.id===hint));
+ if(matches.length)return matches[0];
+ return {pack:null,chosen:choices,parts:[],issues:["No compatible registered artwork for this design. A new reference concept is required."],missing:[{kind:"concept",pack:"catalog",view,slot:"concept",when:{species:kind||"unspecified",...choices}}]};
+}
+
+const packs=new Map();
 async function init(){
  const warnings=[];
  try{const response=await fetch("packs/catalog.json",{cache:"no-cache"});if(!response.ok)fail("Catalog unavailable");const c=await response.json();if(c.schemaVersion!==1||!Array.isArray(c.packs)||c.packs.length>1000)fail("Invalid catalog");for(const item of c.packs){try{if(typeof item!=="string"||!/^packs\/[a-zA-Z0-9_-]+\/manifest\.json$/.test(item))fail("Invalid catalog path");const r=await fetch(item,{cache:"no-cache"});if(!r.ok)fail("Pack unavailable: "+item);const p=validate(await r.json());if(packs.has(p.id))fail("Duplicate pack ID");packs.set(p.id,p);}catch(e){warnings.push(e.message);}}}catch(e){warnings.push(e.message);}
- try{for(const entry of await io("readonly",s=>s.getAll()))try{validate(entry.pack,{local:true});if(!packs.has(entry.pack.id))packs.set(entry.pack.id,entry.pack);else warnings.push("Imported pack conflicts with bundled ID: "+entry.pack.id);}catch(e){warnings.push(e.message);}}catch(e){warnings.push("Local packs unavailable: "+e.message);}return warnings;
+ return warnings;
 }
-async function install(file){if(!file||file.size>MAX)fail("Pack must be JSON under 48 MB.");const p=validate(JSON.parse(await file.text()),{local:true});if(packs.has(p.id))fail("Pack ID already installed.");for(const a of p.parts)for(const r of Object.values(a.views))await decoded(r);await io("readwrite",s=>s.add({id:p.id,pack:p}));packs.set(p.id,p);return p;}
 const LOG="persona-missing-artwork-v1";
 function reports(){try{const data=JSON.parse(localStorage.getItem(LOG)||"[]");return Array.isArray(data)?data:[];}catch{return [];}}
 function record(missing){if(!missing.length)return;try{const map=new Map(reports().map(r=>[JSON.stringify([r.pack,r.view,r.slot,r.when]),r]));for(const m of missing){const k=JSON.stringify([m.pack,m.view,m.slot,m.when]);map.set(k,{...m,count:(map.get(k)?.count||0)+1});}localStorage.setItem(LOG,JSON.stringify([...map.values()].slice(-2000)));}catch(e){console.warn("Missing artwork log unavailable",e);}}
-globalThis.PersonaParts={validate,selection,resolve,randomSelection,audit,compose,init,install,list:()=>[...packs.values()],get:k=>packs.get(k),reports,record};
+globalThis.PersonaParts={validate,selection,resolve,randomSelection,audit,compose,init,normalizeValue,catalogDimensions,speciesOptions,preferredDefaults,catalogResolve,list:()=>[...packs.values()],get:k=>packs.get(k),reports,record};
 })();

@@ -14,3 +14,14 @@ normalized.characters[0].modular={packId:starter.id,view:"front",choices:{...sta
 const round=M.normalize(JSON.parse(JSON.stringify(normalized)));assert.equal(round.characters[0].modular.choices.hairColor,"brunette");assert.equal(round.links[0].from,"old-a");
 M.removeCharacter(round,"old-b");assert.equal(round.links.length,0);new vm.Script(fs.readFileSync("src/app.js","utf8"));
 console.log("PASS: 648 raster combinations, strict selectors, draft missing assets, security validation and legacy relationship migration.");
+
+assert.ok(P.catalogDimensions([starter,draft]).find(d=>d.id==="frame").options.some(o=>o.id==="average"));
+assert.ok(P.catalogDimensions([starter,draft]).find(d=>d.id==="frame").options.some(o=>o.id==="reference"));
+assert.equal(P.normalizeValue("Dragon"),"dragon");assert.equal(P.normalizeValue("Warm tan",[{id:"warm-tan",label:"Warm tan"}]),"warm-tan");
+const unified=P.catalogResolve("Human",starter.defaults,"front",[starter,draft]);assert.equal(unified.pack.id,starter.id);assert.equal(unified.issues.length,0);
+const requested=P.catalogResolve("Dragon",starter.defaults,"front",[starter,draft]);assert.equal(requested.pack,null);assert.equal(requested.missing[0].kind,"concept");assert.equal(requested.missing[0].when.species,"dragon");
+const novel=P.catalogResolve("Human",{...starter.defaults,hairColor:"moonlight-silver"},"front",[starter,draft]);assert.equal(novel.pack,null);assert.equal(novel.missing[0].when.hairColor,"moonlight-silver");
+const prod=P.catalogResolve("Human",draft.defaults,"front",[starter,draft]);assert.equal(prod.pack.id,draft.id);
+const mixed=P.catalogResolve("Human",{...starter.defaults,frame:"average"},"front",[starter,draft]);assert.equal(mixed.pack,null);
+const custom=M.normalize({version:1,characters:[{id:"dragon",species:"Dragon",modular:{packId:"",choices:{hairColor:"moonlight-silver"}}}],assets:[],links:[]});assert.equal(custom.characters[0].species,"Dragon");assert.equal(custom.characters[0].modular.choices.hairColor,"moonlight-silver");
+console.log("PASS: shared catalog, registration isolation, custom species and appearance requests, library persistence.");

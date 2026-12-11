@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "kind": "persona-modular-pack",
   "id": "atelier-starter",
-  "title": "Atelier Starter",
-  "version": "1.0.0",
+  "title": "Atelier reference artwork",
+  "version": "1.1.0",
   "license": "Original generated illustration from Persona Atelier, segmented and recoloured for this demonstration.",
   "canvas": {
     "width": 489,
@@ -171,6 +171,26 @@
         {
           "id": "black",
           "label": "Black"
+        }
+      ]
+    },
+    {
+      "id": "eyeStyle",
+      "label": "Eye style",
+      "options": [
+        {
+          "id": "reference",
+          "label": "Original illustration"
+        }
+      ]
+    },
+    {
+      "id": "expression",
+      "label": "Expression",
+      "options": [
+        {
+          "id": "reference",
+          "label": "Original illustration"
         }
       ]
     }
@@ -575,10 +595,13 @@
     "eyeColor": "blue",
     "topColor": "teal",
     "bottomColor": "ivory",
-    "shoeColor": "brown"
+    "shoeColor": "brown",
+    "eyeStyle": "reference",
+    "expression": "reference"
   },
   "views": [
     "front"
   ],
-  "notes": "Demonstration: one reference silhouette and long wavy hairstyle. Distinct pre-rendered colour variants, not a cup-calibrated shape library."
+  "notes": "Demonstration: one reference silhouette and long wavy hairstyle. Distinct pre-rendered colour variants, not a cup-calibrated shape library.",
+  "species": "human"
 }
