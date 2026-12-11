@@ -1,5 +1,9 @@
 # Persona development ledger
 
+## Victorian gothic outfit concept review — issue #7, rev-01
+
+- Publisher transferred two original 1536 × 1024 RGB concept sheets from the private Drive handoff `issue7-rev01-batch01` into `artwork/staging/concepts/7/rev-01/`. Source SHA-256 checks passed; concept approval and modular registration/coverage remain pending. No production layers added; Core Anime stays 0/249.
+
 ## Core Anime source recovery completed — 2026-12-11
 
 - Recovered the remaining original front-hair layer, complete anchor reference and earlier garment source sheet via the private Drive bridge. All eight candidate slots and two reference/source PNGs are now staged. No registration, opacity or visual assembly acceptance claimed; Core Anime production coverage remains 0/249.
