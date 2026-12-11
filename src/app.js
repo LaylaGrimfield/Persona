@@ -82,8 +82,9 @@ function renderEditor(){
  const species=P.normalizeValue(c.species),dims=P.independentDimensions(species,d.choices,P.list(),d.view,d.packId);
  parent.append(e("p","Choose each component independently. Fit pending means artwork needs registration for this combination; no unrelated selection will change.","muted small"));
  publishedField(parent,"Species",species,P.availableSpecies(),v=>applyChoice(c,"species",v));
- publishedField(parent,"Breast size",d.breastSize,P.breastSizes,v=>{d.breastSize=v;persist();render();return true;});
- parent.append(e("p","Illustrative sizes, not measured bra sizes. Clothing adjusts around the chest without changing other parts.","muted small"));
+ const current=currentDesign(c),upper=current.parts.find(a=>a.slot==="upper");
+ publishedField(parent,"Breast size",d.breastSize,P.chestOptions(P.list(),upper,d.view,d.breastSize),v=>{d.breastSize=v;persist();render();return true;});
+ parent.append(e("p","Each size uses individually authored chest artwork. Pending sizes retain the original artwork preview without changing arms or other parts.","muted small"));
  for(const dim of dims)if(dim.id!=="cup")publishedField(parent,dim.label,d.choices[dim.id]||"",dim.options,v=>applyChoice(c,dim.id,v));
  for(const p of P.list().filter(p=>P.normalizeValue(p.species||"human")===species&&P.completeDesign(p)))parent.append(btn("Load "+p.title+" preset",()=>applyDesign(c,P.completeDesign(p,{},p.defaults),species,"")));
  parent.append(btn("Randomize available parts",()=>{const candidates=P.list().filter(p=>P.normalizeValue(p.species||"human")===species&&P.completeDesign(p));if(!candidates.length){alert("No complete artwork is available for this species.");return;}const p=candidates[Math.floor(Math.random()*candidates.length)],preferred=Object.fromEntries(p.dimensions.map(x=>[x.id,x.options[Math.floor(Math.random()*x.options.length)].id]));applyDesign(c,P.completeDesign(p,{},preferred),species,"");},"primary"));
@@ -113,7 +114,8 @@ async function updatePreview(){
   full.replaceChildren(canvas);if(closeup)portrait.replaceChildren(closeup);else portrait.append(e("p","Front portrait only.","empty"));
   previewCanvas=canvas;portraitCanvas=closeup;
   $("layer-png").disabled=false;$("layer-portrait-png").disabled=!closeup;
-  status.textContent="Shared artwork catalog · "+result.parts.length+" independent image layers · "+d.view;
+  const plan=P.renderPlan(result,d.view,d.breastSize);
+  status.textContent="Shared artwork catalog · "+plan.layers.length+" independent image layers · "+d.view+(plan.ready?"":" · Breast size "+d.breastSize+" pending: showing original artwork");
  }catch(err){if(seq===previewSerial)status.textContent="Artwork could not load: "+err.message;}
 }
 function switchWorkspace(next){

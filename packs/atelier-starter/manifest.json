@@ -471,19 +471,7 @@
           "y": 230,
           "width": 420,
           "height": 482,
-          "src": "packs/atelier-starter/assets/upper-teal.webp",
-          "breastFit": {
-            "center": 0.34854771784232363,
-            "spread": 0.17219917012448133,
-            "extent": 0.34523809523809523,
-            "vertical": 0.03319502074688797,
-            "amounts": {
-              "a": -0.32,
-              "b": -0.2,
-              "c": -0.08,
-              "d": 0.11
-            }
-          }
+          "src": "packs/atelier-starter/assets/upper-teal.webp"
         }
       }
     },
@@ -502,19 +490,7 @@
           "y": 230,
           "width": 420,
           "height": 482,
-          "src": "packs/atelier-starter/assets/upper-navy.webp",
-          "breastFit": {
-            "center": 0.34854771784232363,
-            "spread": 0.17219917012448133,
-            "extent": 0.34523809523809523,
-            "vertical": 0.03319502074688797,
-            "amounts": {
-              "a": -0.32,
-              "b": -0.2,
-              "c": -0.08,
-              "d": 0.11
-            }
-          }
+          "src": "packs/atelier-starter/assets/upper-navy.webp"
         }
       }
     },
@@ -533,19 +509,7 @@
           "y": 230,
           "width": 420,
           "height": 482,
-          "src": "packs/atelier-starter/assets/upper-rose.webp",
-          "breastFit": {
-            "center": 0.34854771784232363,
-            "spread": 0.17219917012448133,
-            "extent": 0.34523809523809523,
-            "vertical": 0.03319502074688797,
-            "amounts": {
-              "a": -0.32,
-              "b": -0.2,
-              "c": -0.08,
-              "d": 0.11
-            }
-          }
+          "src": "packs/atelier-starter/assets/upper-rose.webp"
         }
       }
     },

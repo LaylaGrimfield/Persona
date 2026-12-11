@@ -42,10 +42,22 @@ const independent=P.independentChoice(starter.defaults,"frame","average");assert
 const independentOptions=P.independentDimensions("human",starter.defaults,[starter,draft]);for(const [key,value] of [["frame","average"],["topStyle","casual"]])assert.equal(independentOptions.find(d=>d.id===key).options.find(o=>o.id===value).ready,P.catalogResolve("human",P.independentChoice(starter.defaults,key,value),"front",[starter,draft]).issues.length===0);assert.ok(independentOptions.find(d=>d.id==="hairColor").options.find(o=>o.id==="brunette").ready);
 console.log("PASS: wardrobe slots independent; legacy outfit migration; no cascading selector changes.");
 
-assert.equal(M.character({modular:{breastSize:"d"}}).modular.breastSize,"d");assert.equal(M.character({modular:{breastSize:"invalid"}}).modular.breastSize,"original");assert.equal(M.character({}).modular.breastSize,"original");
-for(const p of [starter,draft])for(const a of p.parts.filter(a=>a.slot==="upper"))for(const v of Object.values(a.views)){assert.ok(v.breastFit);assert.deepEqual(Object.keys(v.breastFit.amounts),["a","b","c","d"]);}
-const badFit=JSON.parse(JSON.stringify(draft));delete badFit.parts.find(a=>a.slot==="upper").views.front.breastFit;assert.throws(()=>P.validate(badFit),/breast-size fit template/);
-console.log("PASS: persisted independent breast sizes, mandatory per-garment fit registration.");
+assert.equal(M.character({modular:{breastSize:"d"}}).modular.breastSize,"d");
+assert.equal(M.character({modular:{breastSize:"custom-full"}}).modular.breastSize,"custom-full");
+assert.equal(M.character({modular:{breastSize:"bad size!"}}).modular.breastSize,"original");
+assert.equal(M.character({}).modular.breastSize,"original");
+for(const p of [starter,draft])for(const a of p.parts.filter(a=>a.slot==="upper"))for(const v of Object.values(a.views)){assert.ok(!v.breastFit);assert.equal(P.chestPlan(v,"original").ready,true);}
+const fixture=JSON.parse(JSON.stringify(draft)),r=fixture.parts.find(a=>a.slot==="upper").views.front;
+const image=(name,x,y,width,height)=>({src:"packs/core-anime/assets/test/"+name+".png",x,y,width,height});
+r.chestLayers={bounds:{x:300,y:340,width:168,height:150},fixed:image("fixed",r.x,r.y,r.width,r.height),sizes:{original:{...image("original",300,340,168,150),label:"Original"}, "custom-full":{...image("custom-full",300,340,168,150),label:"Custom full"}}};
+P.validate(fixture);
+const r0=P.resolve(fixture,fixture.defaults),p0=P.renderPlan(r0,"front","original"),p1=P.renderPlan(r0,"front","custom-full");
+assert.equal(p1.ready,true);assert.equal(p1.layers.length,p0.layers.length);assert.equal(p0.layers.filter((x,i)=>x!==p1.layers[i]).length,1);
+assert.equal(P.renderPlan(r0,"front","a").ready,false);assert.deepEqual(P.renderPlan(r0,"front","a").layers,p0.layers);
+assert.equal(P.chestOptions([fixture],r0.parts.find(a=>a.slot==="upper")).find(o=>o.id==="custom-full").ready,true);
+const invalid=JSON.parse(JSON.stringify(fixture));invalid.parts.find(a=>a.slot==="upper").views.front.chestLayers.sizes["custom-full"].x=0;assert.throws(()=>P.validate(invalid),/chest region/);
+const warped=JSON.parse(JSON.stringify(draft));warped.parts.find(a=>a.slot==="upper").views.front.breastFit={};assert.throws(()=>P.validate(warped),/Geometry modifiers/);
+console.log("PASS: independent custom chest selections, fixed layers, exact native-size variants, pending fallback, no geometry modifiers.");
 
 // All currently published colour choices are independently usable on the registered average frame.
 const colorKeys=["skinTone","hairColor","eyeColor","topColor","bottomColor","shoeColor"],colorValues=[["original","warm-tan","deep"],["golden-brown","brunette","black","auburn"],["blue","green","brown"],["teal","navy","rose"],["charcoal","ivory","sage"],["brown","black"]];

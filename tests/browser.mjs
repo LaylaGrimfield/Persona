@@ -16,9 +16,18 @@ try{
  assert.notEqual(await page.locator("#layer-full canvas").evaluate(c=>c.toDataURL()),original);
  assert.equal(await page.getByRole("combobox",{name:"Hair colour",exact:true}).inputValue(),"brunette");
  const breast=page.getByRole("combobox",{name:"Breast size",exact:true});
- const fits=new Set();
- for(const size of ["a","b","c","d"]){await breast.selectOption(size);await page.waitForFunction(()=>document.querySelector("#layer-png")?.disabled===false);fits.add(await page.locator("#layer-full canvas").evaluate(c=>c.toDataURL()));assert.equal(await hair.inputValue(),"brunette");assert.equal(await page.getByRole("combobox",{name:"Top style",exact:true}).inputValue(),"blouse-skirt");}
- assert.equal(fits.size,4);await page.reload();await page.locator("#layer-full canvas").waitFor();assert.equal(await breast.inputValue(),"d");
+ async function verifySizes(){
+  await breast.selectOption("original");await page.waitForFunction(()=>document.querySelector("#layer-png")?.disabled===false);
+  const original=await page.locator("#layer-full canvas").evaluate(c=>c.toDataURL());
+  for(const size of ["a","b","c","d"]){
+   const pending=(await breast.locator('option[value='+size+']').textContent()).includes("fit pending");
+   await breast.selectOption(size);await page.waitForFunction(()=>document.querySelector("#layer-png")?.disabled===false);
+   const preview=await page.locator("#layer-full canvas").evaluate(c=>c.toDataURL());
+   if(pending){assert.equal(preview,original);assert.match(await page.locator("#layer-status").textContent(),/pending: showing original artwork/);}else{assert.doesNotMatch(await page.locator("#layer-status").textContent(),/pending: showing original artwork/);}
+  }
+ }
+ await verifySizes();assert.equal(await hair.inputValue(),"brunette");assert.equal(await page.getByRole("combobox",{name:"Top style",exact:true}).inputValue(),"blouse-skirt");
+ await page.reload();await page.locator("#layer-full canvas").waitFor();assert.equal(await breast.inputValue(),"d");
  await breast.selectOption("original");await page.waitForFunction(()=>document.querySelector("#layer-png")?.disabled===false);
  const species=page.getByRole("combobox",{name:"Species",exact:true});
  assert.equal(await species.locator("option[value=dragon]").count(),0);
@@ -45,12 +54,12 @@ try{
  assert.equal(await page.getByRole("combobox",{name:"Top style",exact:true}).inputValue(),"casual");assert.equal(await page.getByRole("combobox",{name:"Hair colour",exact:true}).inputValue(),"black");
  await page.getByRole("combobox",{name:"Top style",exact:true}).selectOption("blouse-skirt");await page.waitForFunction(()=>document.querySelector("#layer-png")?.disabled===false);
  assert.equal(await page.getByRole("combobox",{name:"Top colour",exact:true}).inputValue(),"rose");
- const blouseFits=new Set();for(const size of ["a","b","c","d"]){await breast.selectOption(size);await page.waitForFunction(()=>document.querySelector("#layer-png")?.disabled===false);blouseFits.add(await page.locator("#layer-full canvas").evaluate(c=>c.toDataURL()));}assert.equal(blouseFits.size,4);
+ await verifySizes();
  await page.getByRole("combobox",{name:"Top style",exact:true}).selectOption("casual");await page.waitForFunction(()=>document.querySelector("#layer-png")?.disabled===false);
  for(const [label,value] of [["Eye style","reference"],["Expression","reference"]]){const previous=await page.locator("#layer-full canvas").evaluate(c=>c.toDataURL());await page.getByRole("combobox",{name:label,exact:true}).selectOption(value);await page.waitForFunction(()=>document.querySelector("#layer-png")?.disabled===false);assert.notEqual(await page.locator("#layer-full canvas").evaluate(c=>c.toDataURL()),previous);}
  for(const [label,value] of [["Hair style","straight"],["Hair length","short"],["Hair style","wavy"],["Hair length","long"]]){const previous=await page.locator("#layer-full canvas").evaluate(c=>c.toDataURL());await page.getByRole("combobox",{name:label,exact:true}).selectOption(value);await page.waitForFunction(()=>document.querySelector("#layer-png")?.disabled===false);assert.notEqual(await page.locator("#layer-full canvas").evaluate(c=>c.toDataURL()),previous);}
  assert.equal(await page.getByRole("combobox",{name:"Hair colour",exact:true}).inputValue(),"black");
- const coreFits=new Set();for(const size of ["a","b","c","d"]){await breast.selectOption(size);await page.waitForFunction(()=>document.querySelector("#layer-png")?.disabled===false);coreFits.add(await page.locator("#layer-full canvas").evaluate(c=>c.toDataURL()));assert.equal(await page.getByRole("combobox",{name:"Body frame",exact:true}).inputValue(),"average");assert.equal(await page.getByRole("combobox",{name:"Top style",exact:true}).inputValue(),"casual");}assert.equal(coreFits.size,4);
+ await verifySizes();assert.equal(await page.getByRole("combobox",{name:"Body frame",exact:true}).inputValue(),"average");assert.equal(await page.getByRole("combobox",{name:"Top style",exact:true}).inputValue(),"casual");
  await page.reload();await page.waitForFunction(()=>document.querySelector("#layer-full canvas")?.width===768);assert.equal(await breast.inputValue(),"d");await breast.selectOption("original");await page.waitForFunction(()=>document.querySelector("#layer-png")?.disabled===false);
  assert.equal(await page.getByRole("combobox",{name:"Body frame",exact:true}).inputValue(),"average");
  page.once("dialog",d=>d.accept());

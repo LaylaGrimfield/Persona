@@ -1,5 +1,9 @@
 # Persona development ledger
 
+## 5.3.7 — Native chest layer migration infrastructure
+
+- Removed the runtime upper-garment warp and its manifest calibration fields; native-size chest insert selection and fixed upper artwork are supported, including custom saved size IDs. Pending sizes are clearly labeled and display the unchanged original until authored replacements exist. Added schema checks, synthetic layer-plan regression tests, raster split checks and browser pending behavior tests. Existing production images are not yet split; no additional authored size assets or deployment acceptance claimed. Full art migration must track all upper variants and pass visual checks. Updated artwork worker contract; do not resume fitting modifiers.
+
 ## 5.3.6 — Complete published average-frame hair combinations
 
 - Created distinct short-wavy and long-straight front/rear hair shapes using tapered masks and actual original hair textures. Four colours each; all eight assembled appearance previews inspected. The manually adapted designs are less polished than individually illustrated hair; retain originals for future refinements. 16 additional raster registrations. 59/130 raw canonical obligations (71 outstanding); the 6 remaining average-frame entries are duplicate legacy internal cup registration metadata, no longer exposed as user options. All 82,944 combinations of currently published non-frame selectors resolve on average frame, before breast sizes. Legacy reference-frame migration still outstanding; no claim of universal completion.

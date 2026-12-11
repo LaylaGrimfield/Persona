@@ -8,3 +8,5 @@ Persona uses ordinary transparent PNG and lossless WebP files. The public catalo
 4. The unified editor reads all published manifests automatically. Unverified candidates belong in artwork/staging/ until their alignment and complete appearance have been reviewed.
 
 Do not upload private character libraries, notes or personal data. Automated production remains fully clothed and non-explicit. The project does not add a nude-body-specific production workflow.
+
+For new or migrated upper garments follow the independent chestLayers contract in ART_SPEC.md. Preserve fixed sleeves and torso across size changes; do not generate fit variants using geometry modifiers. Test exact original reconstruction and separately authored sizes.
