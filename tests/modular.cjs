@@ -28,3 +28,5 @@ const skirts=p.parts.filter(a=>a.slot==="lower");assert.equal(skirts.length,1);a
 for(const c of ["ivory","charcoal","sage"]){const selected=P.resolve(p,{...p.defaults,bottomColor:c});assert.equal(selected.issues.length,0);assert.equal(selected.chosen.bottomColor,c);assert.deepEqual(selected.parts,P.resolve(p,p.defaults).parts);}
 assert.deepEqual(Array.from(P.independentDimensions("human",p.defaults,[p]).find(d=>d.id==="bottomColor").options,o=>o.id),["ivory","charcoal","sage"]);
 assert.equal(skirts[0].views.front.materials[0].selector,"bottomColor");console.log("PASS: skirt uses one geometry and three independent palettes.");
+
+const underlap=p.parts.find(a=>a.id==="leg-underlap-reference");assert.ok(underlap);assert.equal(p.slots[0].id,"leg-underlap");assert.ok(!p.slots[0].required);assert.equal(underlap.views.front.materials[0].selector,"skinTone");for(const tone of ["original","warm-tan","deep"])assert.ok(p.palettes.skinTone[tone]["leg-underlap"]);console.log("PASS: optional leg underlap uses shared geometry and independent skin palettes.");

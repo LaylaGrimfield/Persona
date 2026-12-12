@@ -3,7 +3,7 @@
   "kind": "persona-modular-pack",
   "id": "atelier-starter",
   "title": "Atelier",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "license": "Original generated illustration from Persona Atelier, segmented and recoloured for this demonstration.",
   "canvas": {
     "width": 489,
@@ -217,6 +217,14 @@
   ],
   "slots": [
     {
+      "id": "leg-underlap",
+      "label": "Leg underlap repair",
+      "required": false,
+      "requires": [
+        "frame"
+      ]
+    },
+    {
       "id": "base",
       "label": "Base",
       "required": true,
@@ -285,6 +293,29 @@
     }
   ],
   "parts": [
+    {
+      "id": "leg-underlap-reference",
+      "slot": "leg-underlap",
+      "when": {
+        "frame": "reference"
+      },
+      "views": {
+        "front": {
+          "x": 148,
+          "y": 982,
+          "width": 194,
+          "height": 33,
+          "src": "packs/atelier-starter/assets/leg-underlap-front/leg-underlap-shade.png",
+          "materials": [
+            {
+              "selector": "skinTone",
+              "material": "leg-underlap",
+              "mask": "packs/atelier-starter/assets/leg-underlap-front/leg-underlap-mask.png"
+            }
+          ]
+        }
+      }
+    },
     {
       "id": "base-original",
       "slot": "base",
@@ -679,6 +710,29 @@
           "#1a0700",
           "#a4aea2",
           "#ffeddc"
+        ]
+      }
+    },
+    "skinTone": {
+      "original": {
+        "leg-underlap": [
+          "#27130e",
+          "#984b2f",
+          "#f4a98c"
+        ]
+      },
+      "warm-tan": {
+        "leg-underlap": [
+          "#200f0c",
+          "#7d3c1f",
+          "#c9866e"
+        ]
+      },
+      "deep": {
+        "leg-underlap": [
+          "#150908",
+          "#522408",
+          "#845045"
         ]
       }
     }

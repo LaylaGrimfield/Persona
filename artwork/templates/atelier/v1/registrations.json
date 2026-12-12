@@ -105,6 +105,29 @@
       "width": 397,
       "height": 477,
       "materialKey": "fabric"
+    },
+    {
+      "path": "packs/atelier-starter/assets/leg-underlap-front/leg-underlap-shade.png",
+      "role": "shade",
+      "view": "front",
+      "slot": "leg-underlap",
+      "geometryId": "leg-underlap-reference",
+      "x": 148,
+      "y": 982,
+      "width": 194,
+      "height": 33
+    },
+    {
+      "path": "packs/atelier-starter/assets/leg-underlap-front/leg-underlap-mask.png",
+      "role": "material",
+      "view": "front",
+      "slot": "leg-underlap",
+      "geometryId": "leg-underlap-reference",
+      "x": 148,
+      "y": 982,
+      "width": 194,
+      "height": 33,
+      "materialKey": "leg-underlap"
     }
   ]
 }

@@ -1,5 +1,9 @@
 # Persona development ledger
 
+## Front skirt hem regression repair (#19)
+
+- Restored three damaged fabric edge segments with neutral hem ink and added a palette-driven 194×33 leg underlap at (148,982) beneath the immutable legacy body. This repairs transparency gaps revealed by removing foreign pixels from the skirt, preserving actual separation between the legs. Three skin palettes and all three skirt palettes remain independent. Tested all nine combinations in browser regression; the temporary underlap must be retired when the complete hair-free fitting base replaces the legacy cutout. No extra foundation coverage claimed.
+
 ## 5.6.1 — expanded full-body viewer
 
 - Full-body preview now has a touch-sized Expand button opening the current rendered character in a viewport-filling native dialog on phones and large overlay on desktop. Preserves native pixels/aspect ratio and current appearance; close or Escape restores compact editing. Added mobile browser regression tests for size, pixels and selection persistence.

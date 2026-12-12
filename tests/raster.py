@@ -116,6 +116,20 @@ for colour in ('ivory','charcoal','sage'):
   t=r/127.5;k=int(t>=1);f=t-k
   rgb=[int(v+(w-v)*f+0.5) for v,w in zip(ramps[k],ramps[k+1])]
   err+=a*sum(abs(v-w) for v,w in zip(rgb,(R,G,B)));weight+=3*a
- assert changed==1381
+ assert changed==1268
  assert err/weight<3.5,(colour,err/weight)
 print('PASS: independent skirt fabric retains source shape outside traced waistband/hem contamination and all three palettes.')
+
+# Regression: skirt hem must overlap both legs, without bridging the genuine gap between them.
+under=next(a for a in p['parts'] if a['id']=='leg-underlap-reference')['views']['front']
+us=Image.open(under['src']).convert('RGBA');um=Image.open(under['materials'][0]['mask']).convert('RGBA')
+assert us.size==um.size==(194,33)
+assert us.getchannel('A').tobytes()==um.getchannel('A').tobytes()
+assert all(r==g==b for r,g,b,a in us.getdata())
+for tone in ('original','warm-tan','deep'):
+ body=Image.open('packs/atelier-starter/assets/base-'+tone+'.webp').convert('RGBA')
+ out=Image.new('RGBA',(489,1521));out.alpha_composite(us,(148,982));out.alpha_composite(body,(12,90));out.alpha_composite(ss,(45,528))
+ for x,y in [(225,995),(230,997),(276,998),(290,999),(315,990),(320,992)]:
+  assert out.getpixel((x,y))[3]>=250,(tone,x,y)
+ assert out.getpixel((245,1008))[3]==0,'Leg separation must remain transparent'
+print('PASS: hem-to-leg overlap is opaque at former gaps for all skin tones; leg separation retained.')
