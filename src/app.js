@@ -117,7 +117,7 @@ async function updatePreview(){
   previewCanvas=canvas;portraitCanvas=closeup;
   $("layer-png").disabled=false;$("layer-portrait-png").disabled=!closeup;$("expand-full-body").disabled=false;
   const plan=P.renderPlan(result,d.view,d.breastSize);
-  status.textContent=(d.basePreview?"Neutral fitting base · ":"Shared artwork catalog · ")+plan.layers.length+" independent image layers · "+d.view+(plan.ready?"":" · Breast size "+d.breastSize+" pending: showing original artwork");
+  status.textContent=(d.basePreview?"Neutral fitting base · ":"Shared artwork catalog · ")+plan.layers.length+" independent image layers · "+d.view+(plan.ready?(result.parts.find(a=>a.slot==="upper")?.views[d.view]?.chestLayers?.sizes?.[d.breastSize]?.fitStatus==="provisional-front-visual"?" · Visual size preview — not calibrated":""):" · Breast size "+d.breastSize+" pending: showing original artwork");
  }catch(err){if(seq===previewSerial)status.textContent="Artwork could not load: "+err.message;}
 }
 function switchWorkspace(next){

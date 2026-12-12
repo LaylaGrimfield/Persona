@@ -1,5 +1,9 @@
 # Persona development ledger
 
+## Atelier — fixed blouse and front size previews (#18, #51–63)
+
+- Single repaired blouse and fixed garment layer, original exact split and twelve independently authored visual chest inserts. All sizes share one mask with the same outer alpha and fixed arms/shoulders/waist; cloth volume cues vary inside the authored chest region. All three top colour palettes remain available. Front visual previews are not measured geometry; #52–63 remain open for calibrated artwork, and compatibility audit excludes them. No base/side/back coverage claimed. Original and fixed layer registered on main. Tests verify distinct images, source split, fixed pixels and real selection rendering.
+
 ## Front skirt hem regression repair (#19)
 
 - Restored three damaged fabric edge segments with neutral hem ink and added a palette-driven 194×33 leg underlap at (148,982) beneath the immutable legacy body. This repairs transparency gaps revealed by removing foreign pixels from the skirt, preserving actual separation between the legs. Three skin palettes and all three skirt palettes remain independent. Tested all nine combinations in browser regression; the temporary underlap must be retired when the complete hair-free fitting base replaces the legacy cutout. No extra foundation coverage claimed.

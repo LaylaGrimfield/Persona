@@ -18,7 +18,7 @@ for(const a of p.parts.filter(a=>["upper","base"].includes(a.slot))){
 }
 for(const {slot,when,entries} of geometries.values())for(const view of standard.views)for(const size of sizes){
  expected++;const a=entries.length===1?entries[0]:null,r=a?.views[view];
- const compliant=a&&!Object.keys(a.when).some(k=>colourKeys.includes(k))&&r?.materials&&(slot!=="base"||r.fittingBase===true)&&r.chestLayers?.fixed?.materials&&r.chestLayers?.sizes?.[size]?.materials;
+ const compliant=a&&!Object.keys(a.when).some(k=>colourKeys.includes(k))&&r?.materials&&(slot!=="base"||r.fittingBase===true)&&r.chestLayers?.fixed?.materials&&r.chestLayers?.sizes?.[size]?.materials&&r.chestLayers.sizes[size].fitStatus!=="provisional-front-visual";
  if(compliant)registered++;else missing.push({kind:slot==="base"?"base-chest-insert":"chest-insert",view,when,size});
 }
 const audit=P.audit(p);for(const gap of audit.missing)missing.push({kind:"slot-registration",...gap});expected+=audit.expected;registered+=audit.available;

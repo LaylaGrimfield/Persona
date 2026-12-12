@@ -23,7 +23,7 @@ try{
    const pending=(await breast.locator('option[value='+size+']').textContent()).includes("fit pending");
    await breast.selectOption(size);await page.waitForFunction(()=>document.querySelector("#layer-png")?.disabled===false);
    const preview=await page.locator("#layer-full canvas").evaluate(c=>c.toDataURL());
-   if(pending){assert.equal(preview,original);assert.match(await page.locator("#layer-status").textContent(),/pending: showing original artwork/);}else{assert.doesNotMatch(await page.locator("#layer-status").textContent(),/pending: showing original artwork/);}
+   if(pending){assert.equal(preview,original);assert.match(await page.locator("#layer-status").textContent(),/pending: showing original artwork/);}else{assert.doesNotMatch(await page.locator("#layer-status").textContent(),/pending: showing original artwork/);assert.notEqual(preview,original);assert.match(await page.locator("#layer-status").textContent(),/Visual size preview/);}
   }
  }
  await verifySizes();assert.equal(await hair.inputValue(),"brunette");assert.equal(await page.getByRole("combobox",{name:"Top style",exact:true}).inputValue(),"blouse-skirt");

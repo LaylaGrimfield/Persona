@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "scope": "atelier-foundation",
   "rig": "atelier-rig-01",
-  "expected": 112,
+  "expected": 110,
   "registered": 25,
   "missing": [
     {
@@ -29,13 +29,6 @@
       "selector": "hairColor",
       "slots": [
         "hair"
-      ]
-    },
-    {
-      "kind": "palette-decoupling",
-      "selector": "topColor",
-      "slots": [
-        "upper"
       ]
     },
     {
@@ -360,16 +353,6 @@
         "frame": "reference"
       },
       "size": "k"
-    },
-    {
-      "kind": "chest-insert",
-      "view": "front",
-      "when": {
-        "cup": "reference",
-        "frame": "reference",
-        "topStyle": "blouse-skirt"
-      },
-      "size": "original"
     },
     {
       "kind": "chest-insert",

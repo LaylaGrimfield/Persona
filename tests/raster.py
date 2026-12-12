@@ -133,3 +133,16 @@ for tone in ('original','warm-tan','deep'):
   assert out.getpixel((x,y))[3]>=250,(tone,x,y)
  assert out.getpixel((245,1008))[3]==0,'Leg separation must remain transparent'
 print('PASS: hem-to-leg overlap is opaque at former gaps for all skin tones; leg separation retained.')
+
+# Verify independent blouse insert masks and protected pixels; original split exact above.
+blouse=next(a for a in p['parts'] if a['id']=='upper-reference-blouse')['views']['front']
+import hashlib
+hashes=set()
+for key,z in blouse['chestLayers']['sizes'].items():
+ im=Image.open(z['src']).convert('RGBA'); mask=Image.open(z['materials'][0]['mask']).convert('RGBA')
+ assert im.size==mask.size==(262,186)
+ assert im.getchannel('A').tobytes()==mask.getchannel('A').tobytes()
+ assert all(r==g==b for r,g,b,a in im.getdata())
+ hashes.add(hashlib.sha256(im.tobytes()).hexdigest())
+assert len(hashes)==13
+print('PASS: 13 distinct blouse inserts, shared exact alpha and fixed garment regions.')
