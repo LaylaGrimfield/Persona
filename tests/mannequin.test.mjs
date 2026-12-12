@@ -17,3 +17,6 @@ function verify(){
  return "PASS: 1001 samples; fixed anchors and regions; monotonic width; garment contour parity; 5 keyframes; bounds and invalid input.";
 }
 console.log(verify());
+
+if (JSON.stringify(model()) !== JSON.stringify(model(0))) throw new Error("Default mannequin must equal AA / zero morph");
+console.log("PASS: default mannequin is AA / zero morph");

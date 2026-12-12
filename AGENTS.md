@@ -13,3 +13,5 @@ Read [design constraints](docs/design-constraints.md), [asset contract](docs/ass
 - Preserve licenses and provenance; do not publish restricted source/reference images. Never commit secrets.
 
 - Option A (Balanced Modular Base) is the approved visual concept, not final mannequin approval. Follow [VTuber-ready architecture](docs/vtuber-architecture.md): preserve rig-ready part boundaries, hidden coverage, stable motion bindings and separate identity/performance parameters. A layered PSD is an authoring handoff, not a fully rigged VTuber avatar. Do not claim external export until verified.
+
+- Canonical neutral chest is nearly flat (EU AA reference, zero morph), overriding the chest shown in concept A. Larger cup options are additive independent morphs. Preserve masks and rig compatibility at neutral and all larger supported cups; never bake a larger minimum into the base.

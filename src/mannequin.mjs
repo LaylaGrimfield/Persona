@@ -121,7 +121,8 @@ export const anchors={
     772
   ]
 };
-export function model(size=50){
+export const NEUTRAL_CHEST_MORPH=0;
+export function model(size=NEUTRAL_CHEST_MORPH){
  if(!Number.isFinite(size))throw new Error("Nonfinite chest size");
  const t=Math.max(0,Math.min(100,size)), a=chestKeys[Math.min(3,Math.floor(t/25))], b=chestKeys[Math.min(4,Math.floor(t/25)+1)], f=(t-a.t)/25;
  const lerp=k=>a[k]+(b[k]-a[k])*f, w=lerp("width"), bulge=lerp("bulge"), drop=lerp("drop");

@@ -25,3 +25,5 @@ Read [mandatory design constraints](docs/design-constraints.md), [asset contract
 ## Approved visual direction and VTuber goal
 
 Option A, Balanced Modular Base, is approved as the visual concept; the production mannequin still requires validation and approval. Persona targets parametric VTuber model creation with reusable rig-ready 2.5D components, in addition to static illustration. See [VTuber-ready architecture](docs/vtuber-architecture.md) for milestones and export limitations.
+
+The neutral mannequin defaults to the EU AA artistic reference (zero chest morph). Larger sizes are optional independent deformations; the Option A concept's illustrated chest is superseded by this correction.
