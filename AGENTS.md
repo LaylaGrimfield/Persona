@@ -11,3 +11,5 @@ Read [design constraints](docs/design-constraints.md), [asset contract](docs/ass
 - AI-assisted work is explicitly requested by the user or undertaken by contributors on tracked requests; no scheduled/idle asset creation, publishing, or backlog filling. Keep existing artwork automations paused. No finished character art until the mannequin is approved.
 - Do not claim compatibility without evidence. Validate across all supported body shapes, cup sizes and views, and test combinations with existing assets. Missing support blocks production acceptance; do not silently distort or declare permanent exceptions. Track unfinished work in issues.
 - Preserve licenses and provenance; do not publish restricted source/reference images. Never commit secrets.
+
+- Option A (Balanced Modular Base) is the approved visual concept, not final mannequin approval. Follow [VTuber-ready architecture](docs/vtuber-architecture.md): preserve rig-ready part boundaries, hidden coverage, stable motion bindings and separate identity/performance parameters. A layered PSD is an authoring handoff, not a fully rigged VTuber avatar. Do not claim external export until verified.

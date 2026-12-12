@@ -27,3 +27,6 @@ Provide canonical reference templates, full canvas/view coordinates, region/anch
 Track every requested change in GitHub Issues. Do not create speculative artwork lists or scheduled artwork generators/publishers. Contributors can claim discrete issues and submit reviewed assets. The user can request actual generation in chat. First classify the requested work and create only the minimal missing artwork issues. Existing assets, recolors, presets and code-only changes are implementation issues, not artwork requests. Do not commit finished character artwork until canonical mannequin approval.
 
 See [asset contract](asset-contract.md) and [contribution workflow](../CONTRIBUTING.md).
+
+## 9. VTuber-ready design
+Option A (Balanced Modular Base) is the selected visual concept. Persona must support eventual parametric creation of rigged VTuber avatars, not merely static compositions. Canonical components preserve independent motion, occlusion, hidden coverage, shared deformation and motion bindings, with persistent design parameters separate from runtime tracking/animation. Follow [VTuber architecture](vtuber-architecture.md). Native model and layered authoring output precede verified external runtime export. No new artwork automation or speculative asset backlog.

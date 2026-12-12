@@ -21,3 +21,7 @@ The versioned recipe generator derives reproducible parameter values from a seed
 Quality is an acceptance gate; expandability is the core functionality. Persona uses a humanoid-only canonical mannequin, independently reusable assets, mask-first skin-tight garments and data-defined extensions. Species are compositions of material and attachment components. AI or humans can author missing assets on demand; no idle artwork generation is authorized.
 
 Read [mandatory design constraints](docs/design-constraints.md), [asset contract](docs/asset-contract.md), [contributor workflow](CONTRIBUTING.md), and [agent instructions](AGENTS.md). Use GitHub Issues for all requested changes; create individual artwork issues only for genuinely missing reusable source components. These documents describe target behavior, not completed runtime features.
+
+## Approved visual direction and VTuber goal
+
+Option A, Balanced Modular Base, is approved as the visual concept; the production mannequin still requires validation and approval. Persona targets parametric VTuber model creation with reusable rig-ready 2.5D components, in addition to static illustration. See [VTuber-ready architecture](docs/vtuber-architecture.md) for milestones and export limitations.
