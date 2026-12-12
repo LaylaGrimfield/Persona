@@ -1,0 +1,26 @@
+# Mannequin foundation contract (draft v0.1)
+
+## Canonical coordinates
+Front-view viewBox 0 0 600 850, origin upper left, centerline x=300, units are normalized design units rather than centimeters. The preview crops unused horizontal canvas for readability. All assets use the full canonical coordinate system, never individually cropped coordinates. Anchor names use screen-left/right for now; anatomical naming will be finalized before multi-view authoring. IDs and topology become immutable only after approval. 
+
+## Regions
+- head, neck/shoulders, left and right arms, legs, lower torso, localized chest region.
+- The front torso outline is a continuous closed path; the chest panel shares the exact side curves with that outline. It joins invariant axilla and underbust endpoints. Reference keys change width, control-point bulge and lower curvature independently of all other regions.
+- Future morphs (height, waist, hips, limbs, facial geometry) need their own declared region and propagation rules. Shared anchors may only change for explicitly authorized parameters; test all combinations before approval.
+- Future skin/material rendering must share the same color pipeline and edge/occlusion rules. No arbitrary PNG stretching.
+
+## Asset contract proposal
+Every authored asset declares: schemaVersion, canonicalMannequinVersion, viewId, assetId, regionIds, requiredAnchorIds, drawOrder, occlusionMask, supportedParameterRanges, referenceKeys and deformationBinding. Each reference key must preserve topology and boundary anchors. Unavailable combinations must be flagged as unsupported rather than silently distorted. Production artwork must conform to approved front, side and rear views; those views do not yet exist.
+
+## Garment fitting
+The current test garment is exactly the same torso path with a different material. Future clothes require topology-aware deformation fields, seam/hem anchors, clearance and occlusion policies. Matching the test contour does not establish support for arbitrary garments. Extreme sizes may require authored reference artwork and interpolation of mesh and shading.
+
+## Approval gates
+1. Approve neutral front proportions, silhouette and anchor placement in the mannequin lab.
+2. Validate minimum, intermediate and maximum chest silhouettes; no displacement outside the declared region.
+3. Implement side/rear geometry, consistent cross-view landmark mapping, mesh topology and reference-size artwork contract.
+4. Implement asset validator and real garment bindings; exercise multi-parameter combinations.
+5. Obtain approval for the canonical mannequin and only then author and commit character artwork.
+
+## Verification
+`node tests/mannequin.test.mjs`: 1001 chest parameter samples; invariant coordinate and unaffected path checks, monotonic width, contour parity, exact keyframes, clamping, nonfinite rejection. Browser visual QA and collision/occlusion validation remain pending.

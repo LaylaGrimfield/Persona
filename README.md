@@ -1,17 +1,11 @@
 # Persona
 
-Parametric 3D anime character designer and generator.
+Parametric 2.5D anime character designer. The project is restarting with an expandable neutral mannequin, not finished character artwork. Legacy raster layers and artwork automations remain retired and paused; no Misu assets are bundled.
 
-## Direction
+## Mannequin lab v0.1
 
-Persona is restarting as a real-time 3D character creation application. The previous 2D layer compositor and artwork-generation pipeline are retired. Character geometry, materials, rigging and accessories will be driven by a shared parameter system; the same character must work from every camera angle.
+Run `python3 -m http.server 8080` from the repository root, then open http://localhost:8080. No dependencies or build step. Run `node tests/mannequin.test.mjs` for geometry contract tests.
 
-## Initial foundation
+The front-view mannequin is a geometric prototype, not approved proportions or production art. Chest size is a continuous 0–100 control interpolated between five independently specified geometric reference shapes. It does not scale the torso raster. The arms, legs, head, neck/shoulder segments, waist, hips and attachment coordinates remain unchanged. The fitted garment toggle demonstrates contour reuse, not general garment fitting.
 
-- Evaluate the user-supplied Misu Blender model locally: topology, rig, shape keys, UVs, textures, material setup and licensing.
-- Establish a canonical mesh and rig, then build independent, composable body and facial morphs.
-- Define compatible hair, clothing and accessory attachment and deformation rules.
-- Build a real-time viewport, parameter controls, preset serialization and deterministic character generation.
-- Validate morph combinations and outfit fitting before expanding the asset library.
-
-The Misu model is not bundled until its redistribution and modification terms are verified. No legacy 2D assets or automation are required.
+See [foundation contract](docs/mannequin-contract.md) for extension and approval requirements. Do not commit any finished character or garment artwork until the mannequin is approved. No new artwork automation is authorized.
