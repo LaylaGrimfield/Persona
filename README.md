@@ -30,3 +30,6 @@ The neutral mannequin defaults to the EU AA artistic reference (zero chest morph
 
 ## Layer inspector
 Open `/inspector.html` from the local server. Inspect 18 independent procedural render regions, solo/hide/export individual full-canvas SVGs, compare chest morphs and test a material override. Matte non-explicit technical mannequin only, with provisional head proportions; the existing shared source curves are clipped into inspection regions, not final independently articulated artwork. Front view only. Run `node tests/layers.test.mjs`. User review is tracked in #119.
+
+## GitHub Pages deployment
+The site is deployed from `main` by `.github/workflows/pages.yml` after the three Node test suites pass. Set repository Settings → Pages → Build and deployment → Source to GitHub Actions. Only the static runtime pages, modules and optional asset directory are staged. The deployed `version.txt` contains the exact commit SHA. Manual reruns are available in Actions. This deployment is separate from artwork production; no scheduled artwork jobs are enabled.
