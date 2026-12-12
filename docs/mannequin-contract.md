@@ -24,3 +24,9 @@ The current test garment is exactly the same torso path with a different materia
 
 ## Verification
 `node tests/mannequin.test.mjs`: 1001 chest parameter samples; invariant coordinate and unaffected path checks, monotonic width, contour parity, exact keyframes, clamping, nonfinite rejection. Browser visual QA and collision/occlusion validation remain pending.
+
+## Cup semantics and scalable generation
+
+Initial artistic reference labels: AA, A, B, C, D, E, F, G, H, I, J, K, L. The five geometric keys correspond to AA/C/F/I/L; intermediate labels and fine adjustment are interpolated. No claim of actual bra fit. Physical cup classification needs a separate underbust/bust measurement model and a documented sizing convention. Larger ranges can be introduced through versioned approved reference shapes rather than unlimited extrapolation.
+
+A character recipe records schema version, mannequin version, seed, index and canonical parameter values. Each random parameter has a stable independently keyed stream, so adding a new parameter need not change existing ones. Production recipes must also lock asset catalog version and asset IDs, palettes and constraints. The target is open-ended on-demand generation with compatible body, face, eyes, hair, species features, apparel and accessories. Distinct indices are reproducible, not a guarantee of visibly unique characters. Reject or resample incompatible combinations; never silently stretch an unbound asset. A future quality gate must validate geometry, collisions, seams, occlusion, shading, cross-view identity and stylistic coherence. No final character artwork until mannequin approval.

@@ -9,3 +9,9 @@ Run `python3 -m http.server 8080` from the repository root, then open http://loc
 The front-view mannequin is a geometric prototype, not approved proportions or production art. Chest size is a continuous 0–100 control interpolated between five independently specified geometric reference shapes. It does not scale the torso raster. The arms, legs, head, neck/shoulder segments, waist, hips and attachment coordinates remain unchanged. The fitted garment toggle demonstrates contour reuse, not general garment fitting.
 
 See [foundation contract](docs/mannequin-contract.md) for extension and approval requirements. Do not commit any finished character or garment artwork until the mannequin is approved. No new artwork automation is authorized.
+
+## Cup controls and procedural generation
+
+The lab includes EU-style cup labels AA through L and a continuous fine adjustment. These are provisional artistic anchors, not physical bra measurements. A future measurement model must independently represent underbust/band size and bust circumference; do not infer them from front-view width alone.
+
+The versioned recipe generator derives reproducible parameter values from a seed and an index. The lab can preview and export up to 1000 recipes per batch, and subsequent batches can start at any valid index. Only the chest morph is implemented, so these are not finished or guaranteed unique anime characters. Run `node tests/recipes.test.mjs` to test 10,000 indexed recipes.
