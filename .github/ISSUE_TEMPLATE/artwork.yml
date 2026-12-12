@@ -1,5 +1,5 @@
 name: Persona feature request
-description: Request anything you want added or changed in Persona.
+description: Request a feature or artwork; implementation is tracked in linked asset issues.
 body:
   - type: textarea
     id: request
@@ -11,4 +11,4 @@ body:
       required: true
   - type: markdown
     attributes:
-      value: "For new visual designs, review the concepts posted here and reply Approve all, Approve 1 and 2, or describe changes. Everything else is handled automatically."
+      value: "This issue is the parent request. After approval, each required asset/view/size is tracked in its own linked issue. An asset is complete only when implemented, visible in Persona and verified after deployment. For new visual designs, review concepts and reply Approve all, Approve 1 and 2, or describe changes. Do not include private character data."
