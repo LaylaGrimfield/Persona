@@ -33,3 +33,6 @@ Open `/inspector.html` from the local server. Inspect 18 independent procedural 
 
 ## GitHub Pages deployment
 The site is deployed from `main` by `.github/workflows/pages.yml` after the three Node test suites pass. Set repository Settings → Pages → Build and deployment → Source to GitHub Actions. Only the static runtime pages, modules and optional asset directory are staged. The deployed `version.txt` contains the exact commit SHA. Manual reruns are available in Actions. This deployment is separate from artwork production; no scheduled artwork jobs are enabled.
+
+## Option A visual studio
+The home page is now the responsive anime-style vector studio (front-view, review candidate). Its original redraw follows the approved Option A concept sheets with a matte outfit surface, 35 independently inspectable parts, face components, palette controls and isolated chest morph. The previous lab is preserved at `lab.html`, and the old region inspector at `technical-inspector.html`. `inspector.html` opens the new studio Layers tab. Run `node tests/anime-art.test.mjs`. Actual animation, side/rear art and visually approved anatomy remain outstanding; the new vector artwork is provisional and not claimed to be an exact pixel reproduction of the concept art. See #121.

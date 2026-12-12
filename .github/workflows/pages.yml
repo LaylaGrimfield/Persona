@@ -25,10 +25,11 @@ jobs:
           node tests/mannequin.test.mjs
           node tests/recipes.test.mjs
           node tests/layers.test.mjs
+          node tests/anime-art.test.mjs
       - name: Stage static website
         run: |
           mkdir -p _site/src
-          cp index.html inspector.html _site/
+          cp index.html inspector.html lab.html technical-inspector.html _site/
           cp src/*.mjs _site/src/
           if [ -d assets ]; then cp -R assets _site/assets; fi
           touch _site/.nojekyll
