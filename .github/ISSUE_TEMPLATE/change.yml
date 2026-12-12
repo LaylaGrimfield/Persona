@@ -1,0 +1,37 @@
+name: Change request
+description: Feature, binding, preset, recolor, bug or design request
+title: "[Change] "
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Requested outcome
+      description: Describe the user request and reference related issues.
+    validations:
+      required: true
+  - type: dropdown
+    id: classification
+    attributes:
+      label: Primary implementation type
+      options:
+        - Reuse / palette / preset
+        - Procedural mask / material / surface coverage
+        - Binding / engine / anchor / validation
+        - Design / bug / documentation
+        - Mixed request (triage missing artwork separately)
+    validations:
+      required: true
+  - type: textarea
+    id: reuse
+    attributes:
+      label: Reuse assessment and modular breakdown
+      description: List existing assets, masks and bindings; justify any missing components and link focused artwork issues only when necessary.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria and validation
+      description: State supported views, parameters, fit and visual evidence as applicable.
+    validations:
+      required: true

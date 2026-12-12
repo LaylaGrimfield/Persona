@@ -1,0 +1,33 @@
+# Extensible asset interface (normative requirements, implementation pending)
+
+## Classification: reuse before drawing
+1. Existing component with different parameters/palette? Recipe or preset only.
+2. Same body surface? Reuse shared geometry; existing/procedural coverage mask or material override first.
+3. New nonprocedural surface detail? Standalone mask/texture only, not a new base or complete character.
+4. Existing asset needs fitting or new anchor? Binding/engine issue; author new artwork only if geometry/art genuinely cannot be reused.
+5. New silhouette, feature shape or necessary independent reference shape? New minimal authored component. Split mixed requests; group related work in a parent issue.
+
+| Request | Expected representation |
+|---|---|
+| Red version of an existing top | Palette override |
+| Tight leggings | Leg surface coverage mask + material |
+| Skin-tight top in EU cup L | Existing chest deformation + shared mask |
+| Frilled dress | Surface mask for fitted bodice + separate frill/skirt geometry |
+| Dragon scale skin | Shared surface texture + mask/material channels |
+| New dragon horns | Independent attachment geometry if absent |
+| Angel wings | Independent paired back attachments if no reusable wings exist |
+| Dragon species | Preset referencing skin, horns, ears, tail, claws and optional wings |
+| Recolor wings | Palette override; no new art |
+
+## Proposed data model
+Each reusable component must have stable asset ID, asset/schema version, license/provenance, canonical mannequin version, category ID, slot/region bindings, view mappings, attachment IDs, palette/material channels, coverage and occlusion masks where applicable, draw-order constraints, dependencies, supported parameter domain, deformation binding and reference shape keys if required. Each type declares only relevant fields. Canonical geometry is shared; source textures/masks use canonical surface coordinates, not arbitrary independently cropped images. Separate left/right assets when independent control is useful; symmetric pairs may share mirrored source with distinct instance bindings.
+
+Use data-defined kinds for surface material, coverage mask, overlay, attached geometry, deformable geometry, procedural generator and recipe/preset. Category/slot registration must support future types. Store explicit render primitives and versioned capability requirements; never execute arbitrary code from an asset package. Recipes reference existing assets and parameter values; do not embed a flattened body. A pack includes metadata and references; it does not own copies of shared pieces.
+
+## Reference pack for humans and AI
+Export approved front/side/rear neutral references, parameter extremes, matching landmarks, full coordinate guides, named masks and deformation mesh references, layer/occlusion ordering, line/shading and color guidance, import examples, schema and machine-readable diagnostics. Do not use prototype sketches as production geometry. New concept approval should show representative assembled examples; examples are not canonical components.
+
+## Validation and release gate
+Structural checks: version, IDs, license, paths, views, dimensions/coordinates, declared slots/anchors, required channels, dependencies, allowed primitives, masks and topology. Geometric checks: shared seams, anchors, correct parameter propagation, invariant unrelated regions, surface/garment alignment, no clipping or collisions in supported combinations. Visual review: anime anatomy, consistent shading/linework, transparent edges, identity across views and representative minimum/default/maximum/interacting morphs. Test every relevant parameter range and compatibility rule; use deterministic coverage and representative cross-combination review with boundary/property tests. Do not mark an asset complete while fit issues remain. Same-slot alternatives are mutually exclusive by definition, not arbitrary incompatibility. Unknown/new primitives require tracked engine work before publication.
+
+These are requirements for a future importer/validator; the current SVG front-view prototype does not implement these capabilities yet.

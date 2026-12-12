@@ -15,3 +15,9 @@ See [foundation contract](docs/mannequin-contract.md) for extension and approval
 The lab includes EU-style cup labels AA through L and a continuous fine adjustment. These are provisional artistic anchors, not physical bra measurements. A future measurement model must independently represent underbust/band size and bust circumference; do not infer them from front-view width alone.
 
 The versioned recipe generator derives reproducible parameter values from a seed and an index. The lab can preview and export up to 1000 recipes per batch, and subsequent batches can start at any valid index. Only the chest morph is implemented, so these are not finished or guaranteed unique anime characters. Run `node tests/recipes.test.mjs` to test 10,000 indexed recipes.
+
+## Governing design and contributions
+
+Quality is an acceptance gate; expandability is the core functionality. Persona uses a humanoid-only canonical mannequin, independently reusable assets, mask-first skin-tight garments and data-defined extensions. Species are compositions of material and attachment components. AI or humans can author missing assets on demand; no idle artwork generation is authorized.
+
+Read [mandatory design constraints](docs/design-constraints.md), [asset contract](docs/asset-contract.md), [contributor workflow](CONTRIBUTING.md), and [agent instructions](AGENTS.md). Use GitHub Issues for all requested changes; create individual artwork issues only for genuinely missing reusable source components. These documents describe target behavior, not completed runtime features.

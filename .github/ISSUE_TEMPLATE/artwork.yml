@@ -1,0 +1,53 @@
+name: Missing artwork component
+description: A genuinely missing independent geometry, reference shape, mask or texture
+title: "[Artwork] "
+body:
+  - type: input
+    id: parent
+    attributes:
+      label: Parent change issue
+      description: Link the requested outcome or tracking issue.
+    validations:
+      required: true
+  - type: textarea
+    id: missing
+    attributes:
+      label: Minimal missing component and reuse assessment
+      description: Explain why existing art, palette, procedural masks or binding changes cannot deliver this component.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Required source type
+      options:
+        - Independent silhouette / attachment geometry
+        - Independent deformable geometry / required reference shape
+        - Nonprocedural surface mask / texture only
+    validations:
+      required: true
+  - type: textarea
+    id: spec
+    attributes:
+      label: Asset contract and concept
+      description: Region/slot, anchors, views, parameters, palette channels, style reference, dependencies and provenance. Link approval if applicable.
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: Validation and completion evidence
+      description: Specify parameter ranges, cross-view fit, occlusion, visual quality and required test evidence.
+    validations:
+      required: true
+  - type: checkboxes
+    id: gate
+    attributes:
+      label: Artwork eligibility
+      options:
+        - label: Reuse-first assessment confirms genuinely missing source art; this is not a recolor, duplicate body sprite or skin-tight garment base.
+          required: true
+        - label: Components remain independently reusable; no optional parts baked together.
+          required: true
+        - label: Production publication is blocked until canonical mannequin approval and compatibility validation.
+          required: true
