@@ -1,9 +1,17 @@
-# Persona — Atelier foundation
+# Persona
 
-[Open Persona](https://laylagrimfield.github.io/Persona/)
+Parametric 3D anime character designer and generator.
 
-Browser-local character library, layered artwork editor and relationship atlas. Atelier is the sole active preset. New bodies and artwork designs are paused until the existing preset is perfectly modular, including AA–K for every outfit geometry. All character layers must be colour-neutral reusable alpha/shading/material maps; independent palette presets supply all colours at render time. No colour-specific duplicate artwork. Other artwork is archived and not shipped. Existing profiles, relationships and saved choices remain intact; explicitly load Atelier to switch from an archived appearance.
+## Direction
 
-Read [artwork contract](artwork/ART_SPEC.md), [workflow](artwork/REQUESTS.md), [foundation issue #10](https://github.com/LaylaGrimfield/Persona/issues/10) and [coverage](artwork/compatibility-report.json). Verify with `node tests/modular.cjs && node scripts/audit.cjs && node scripts/compatibility.cjs`, `python3 tests/raster.py` and `node tests/browser.mjs`. `node scripts/compatibility.cjs --complete` is the acceptance gate, not expected to pass until actual layers exist.
+Persona is restarting as a real-time 3D character creation application. The previous 2D layer compositor and artwork-generation pipeline are retired. Character geometry, materials, rigging and accessories will be driven by a shared parameter system; the same character must work from every camera angle.
 
-**Mandatory standard:** [Atelier approved v1](artwork/templates/atelier/v1/README.md). Front, side, back; 12 cup sizes; independent hairstyles and palette-neutral masks. Existing front preview is legacy migration debt.
+## Initial foundation
+
+- Evaluate the user-supplied Misu Blender model locally: topology, rig, shape keys, UVs, textures, material setup and licensing.
+- Establish a canonical mesh and rig, then build independent, composable body and facial morphs.
+- Define compatible hair, clothing and accessory attachment and deformation rules.
+- Build a real-time viewport, parameter controls, preset serialization and deterministic character generation.
+- Validate morph combinations and outfit fitting before expanding the asset library.
+
+The Misu model is not bundled until its redistribution and modification terms are verified. No legacy 2D assets or automation are required.
