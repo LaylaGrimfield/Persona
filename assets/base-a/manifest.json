@@ -1,0 +1,125 @@
+{
+  "schema": "persona-raster-review-v1",
+  "title": "Base A · extracted source illustration",
+  "width": 340,
+  "height": 1220,
+  "source": "persona_base_a_system_concept_sheet.png",
+  "sourceSha256": "3acf88e9242caf005091664f084cf4d0540b0403bfb16650a3f49bcc77293d4f",
+  "sourceCrop": [
+    60,
+    195,
+    230,
+    805
+  ],
+  "status": "review-only; illustrated chest not verified AA; no hidden joint pixels or rig; front only",
+  "layers": [
+    {
+      "id": "head",
+      "label": "Head (face included)",
+      "file": "head.png",
+      "gitBlob": "d3f601d809624805a5a1d1ae80df38eecef8c7c6"
+    },
+    {
+      "id": "neck",
+      "label": "Neck",
+      "file": "neck.png",
+      "gitBlob": "4851f57247b9b146df4965d01955136796bc95e1"
+    },
+    {
+      "id": "shoulders",
+      "label": "Shoulders",
+      "file": "shoulders.png",
+      "gitBlob": "45ab6b4c58f96cfdf75cffe4e2bd1b1bf9d85809"
+    },
+    {
+      "id": "chest",
+      "label": "Chest",
+      "file": "chest.png",
+      "gitBlob": "ee0d4574b9e1ddeb047e749e7e84e97e553a4359"
+    },
+    {
+      "id": "abdomen",
+      "label": "Abdomen",
+      "file": "abdomen.png",
+      "gitBlob": "e49e59d20a94c3022c7ed5d49d89538470c85fc9"
+    },
+    {
+      "id": "pelvis",
+      "label": "Pelvis",
+      "file": "pelvis.png",
+      "gitBlob": "448e76b56dc9a4d7ecea6c4bbb69a12c8cb55540"
+    },
+    {
+      "id": "upper-arm-l",
+      "label": "Left upper arm",
+      "file": "upper-arm-l.png",
+      "gitBlob": "9f8e96b164af22ee3c887025a89f8f9c254e163d"
+    },
+    {
+      "id": "upper-arm-r",
+      "label": "Right upper arm",
+      "file": "upper-arm-r.png",
+      "gitBlob": "d05ab9422f4d34b28c5e89c8e2efbde768367b9e"
+    },
+    {
+      "id": "forearm-l",
+      "label": "Left forearm",
+      "file": "forearm-l.png",
+      "gitBlob": "4de416b72541badba49f2bcacb150e48901e316b"
+    },
+    {
+      "id": "forearm-r",
+      "label": "Right forearm",
+      "file": "forearm-r.png",
+      "gitBlob": "09a170189dbe11773ea9b3ac2b36251f185eb663"
+    },
+    {
+      "id": "hand-l",
+      "label": "Left hand",
+      "file": "hand-l.png",
+      "gitBlob": "293c0dfb738d135856ed61ca5d048c39580d200d"
+    },
+    {
+      "id": "hand-r",
+      "label": "Right hand",
+      "file": "hand-r.png",
+      "gitBlob": "6ef922be6d54745508dee301e7bce83b5cfd1f5c"
+    },
+    {
+      "id": "thigh-l",
+      "label": "Left thigh",
+      "file": "thigh-l.png",
+      "gitBlob": "8a632e9f70e51c27147e1faf128d9d00d02398df"
+    },
+    {
+      "id": "thigh-r",
+      "label": "Right thigh",
+      "file": "thigh-r.png",
+      "gitBlob": "f84a5a5ea687c349cfaedd4aa5f0e49ff5fc1587"
+    },
+    {
+      "id": "shin-l",
+      "label": "Left lower leg",
+      "file": "shin-l.png",
+      "gitBlob": "3bc5eb3a2fc120e4ef29a3447e39f645ccdf270c"
+    },
+    {
+      "id": "shin-r",
+      "label": "Right lower leg",
+      "file": "shin-r.png",
+      "gitBlob": "09dce9485674dde159a05bba446b0db0236cacd0"
+    },
+    {
+      "id": "foot-l",
+      "label": "Left foot",
+      "file": "foot-l.png",
+      "gitBlob": "62e660e237c542694cf23163585fa9d24cefe6fa"
+    },
+    {
+      "id": "foot-r",
+      "label": "Right foot",
+      "file": "foot-r.png",
+      "gitBlob": "02c43a79dadae15ccd1361af9fa74bf6ee165936"
+    }
+  ]
+}

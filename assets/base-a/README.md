@@ -1,0 +1,2 @@
+# Base A raster review
+Actual visible illustration pixels from the updated approved Base A design sheet, crop (60,195,230,805), enlarged 2x with Lanczos, manually separated by region masks. No new drawn artwork. PNGs have a shared 340×1220 review canvas and no hidden overlap; not final canonical art, no AA calibration, face feature separation, animation or side/back views. Source SHA-256 in manifest. Original AI-generated concept artwork for Persona. Issue #122.
