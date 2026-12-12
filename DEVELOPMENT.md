@@ -1,5 +1,9 @@
 # Persona development ledger
 
+## Atelier — independent front skirt (#19, request #10)
+
+- Registered a single native 397 × 477 skirt shade and fabric mask, at (45,528), preserving existing ivory, charcoal and sage choices and all 648 combinations. Original three WEBPs retained. Removed captured blouse/skin at the curved waistband and hem only (1,381 alpha changes; all other source alpha retained); no geometry deformation. Alpha-weighted RGB MAE 1.32, 2.52, 1.61/255 for ivory, charcoal and sage. Isolated comparison visually inspected; adds tests for palette fidelity, geometry invariance, actual interface selection and PNG export. No new size/view claims.
+
 ## Atelier — independent front iris geometry (#10)
 
 - Source eye sprite partitioned into 128 fixed near-neutral ink/catchlight pixels and 682 iris pixels, with separate pigment (555 pixels) and reflection (127 pixels) material maps. All three archived eye colour sprites have identical alpha; exact source coverage and native position preserved. Shared geometry fitted to blue, green and brown palettes; visible-pixel RGB MAE 5.65, 5.35 and 5.87/255 respectively; comparison inspected. No new eye shape claimed: eyelid/face structure remains in the legacy base and must be reconstructed for a fully hair-free face. Added manifest registrations, selection checks, raster fidelity tests and browser colour isolation. No side/back or cup cells claimed.

@@ -96,3 +96,26 @@ for colour in ('blue','green','brown'):
   err+=S[3]*sum(abs(x-y) for x,y in zip(rgb,S[:3]));weight+=3*S[3]
  assert err/weight<7, (colour,err/weight)
 print('PASS: iris split preserves source alpha and three original palettes.')
+
+# Skirt: trim captured blouse/skin only at waistband and hem; retain all other source alpha.
+skirt=next(a for a in p['parts'] if a['id']=='lower-reference-skirt')['views']['front']
+ss=Image.open(skirt['src']).convert('RGBA');sm=Image.open(skirt['materials'][0]['mask']).convert('RGBA')
+assert ss.size==sm.size==(397,477)
+assert ss.getchannel('A').tobytes()==sm.getchannel('A').tobytes()
+for colour in ('ivory','charcoal','sage'):
+ original=Image.open('packs/atelier-starter/assets/lower-'+colour+'.webp').convert('RGBA')
+ ramps=[tuple(bytes.fromhex(c[1:])) for c in p['palettes']['bottomColor'][colour]['fabric']]
+ err=weight=changed=0
+ for i,((r,g,b,a),(R,G,B,A)) in enumerate(zip(ss.getdata(),original.getdata())):
+  x,y=i%397,i//397
+  assert r==g==b and a<=A
+  if a!=A:
+   changed+=1
+   assert (y<14 and 119<=x<=276) or (y>450 and (176<=x<=190 or 217<=x<=265 or 269<=x<=281)),(x,y)
+  if not a: continue
+  t=r/127.5;k=int(t>=1);f=t-k
+  rgb=[int(v+(w-v)*f+0.5) for v,w in zip(ramps[k],ramps[k+1])]
+  err+=a*sum(abs(v-w) for v,w in zip(rgb,(R,G,B)));weight+=3*a
+ assert changed==1381
+ assert err/weight<3.5,(colour,err/weight)
+print('PASS: independent skirt fabric retains source shape outside traced waistband/hem contamination and all three palettes.')

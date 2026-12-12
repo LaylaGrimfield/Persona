@@ -4,8 +4,8 @@
   "packs": [
     {
       "pack": "atelier-starter",
-      "expected": 16,
-      "available": 16,
+      "expected": 14,
+      "available": 14,
       "missing": 0
     }
   ],

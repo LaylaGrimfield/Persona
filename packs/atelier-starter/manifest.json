@@ -3,7 +3,7 @@
   "kind": "persona-modular-pack",
   "id": "atelier-starter",
   "title": "Atelier",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "license": "Original generated illustration from Persona Atelier, segmented and recoloured for this demonstration.",
   "canvas": {
     "width": 489,
@@ -270,7 +270,6 @@
       "label": "Lower",
       "required": true,
       "requires": [
-        "bottomColor",
         "frame",
         "bottomStyle"
       ]
@@ -471,10 +470,9 @@
       }
     },
     {
-      "id": "lower-ivory",
+      "id": "lower-reference-skirt",
       "slot": "lower",
       "when": {
-        "bottomColor": "ivory",
         "frame": "reference",
         "bottomStyle": "blouse-skirt"
       },
@@ -484,43 +482,14 @@
           "y": 528,
           "width": 397,
           "height": 477,
-          "src": "packs/atelier-starter/assets/lower-ivory.webp"
-        }
-      }
-    },
-    {
-      "id": "lower-charcoal",
-      "slot": "lower",
-      "when": {
-        "bottomColor": "charcoal",
-        "frame": "reference",
-        "bottomStyle": "blouse-skirt"
-      },
-      "views": {
-        "front": {
-          "x": 45,
-          "y": 528,
-          "width": 397,
-          "height": 477,
-          "src": "packs/atelier-starter/assets/lower-charcoal.webp"
-        }
-      }
-    },
-    {
-      "id": "lower-sage",
-      "slot": "lower",
-      "when": {
-        "bottomColor": "sage",
-        "frame": "reference",
-        "bottomStyle": "blouse-skirt"
-      },
-      "views": {
-        "front": {
-          "x": 45,
-          "y": 528,
-          "width": 397,
-          "height": 477,
-          "src": "packs/atelier-starter/assets/lower-sage.webp"
+          "src": "packs/atelier-starter/assets/skirt-front/skirt-shade.png",
+          "materials": [
+            {
+              "selector": "bottomColor",
+              "material": "fabric",
+              "mask": "packs/atelier-starter/assets/skirt-front/skirt-fabric-mask.png"
+            }
+          ]
         }
       }
     },
@@ -687,6 +656,29 @@
           "#020909",
           "#605c70",
           "#d1e0e4"
+        ]
+      }
+    },
+    "bottomColor": {
+      "ivory": {
+        "fabric": [
+          "#260800",
+          "#e5cbba",
+          "#fff5e5"
+        ]
+      },
+      "charcoal": {
+        "fabric": [
+          "#0d0700",
+          "#585064",
+          "#ffd5c5"
+        ]
+      },
+      "sage": {
+        "fabric": [
+          "#1a0700",
+          "#a4aea2",
+          "#ffeddc"
         ]
       }
     }

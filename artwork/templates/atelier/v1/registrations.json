@@ -82,6 +82,29 @@
       "width": 91,
       "height": 27,
       "materialKey": "iris-reflection"
+    },
+    {
+      "path": "packs/atelier-starter/assets/skirt-front/skirt-shade.png",
+      "role": "shade",
+      "view": "front",
+      "slot": "lower",
+      "geometryId": "lower-reference-skirt",
+      "x": 45,
+      "y": 528,
+      "width": 397,
+      "height": 477
+    },
+    {
+      "path": "packs/atelier-starter/assets/skirt-front/skirt-fabric-mask.png",
+      "role": "material",
+      "view": "front",
+      "slot": "lower",
+      "geometryId": "lower-reference-skirt",
+      "x": 45,
+      "y": 528,
+      "width": 397,
+      "height": 477,
+      "materialKey": "fabric"
     }
   ]
 }

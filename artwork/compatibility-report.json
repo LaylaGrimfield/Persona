@@ -2,8 +2,8 @@
   "schemaVersion": 2,
   "scope": "atelier-foundation",
   "rig": "atelier-rig-01",
-  "expected": 114,
-  "registered": 26,
+  "expected": 112,
+  "registered": 25,
   "missing": [
     {
       "kind": "foundation-slot",
@@ -36,13 +36,6 @@
       "selector": "topColor",
       "slots": [
         "upper"
-      ]
-    },
-    {
-      "kind": "palette-decoupling",
-      "selector": "bottomColor",
-      "slots": [
-        "lower"
       ]
     },
     {

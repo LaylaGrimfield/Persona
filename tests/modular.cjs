@@ -23,3 +23,8 @@ for(const c of ["blue","green","brown"]){const selected=P.resolve(p,{...p.defaul
 assert.deepEqual(Array.from(P.independentDimensions("human",p.defaults,[p]).find(d=>d.id==="eyeColor").options,o=>o.id),["blue","green","brown"]);
 assert.equal(iris.views.front.materials.length,2);
 console.log("PASS: fixed eye overlay and separate iris geometry; three independent palettes retained.");
+
+const skirts=p.parts.filter(a=>a.slot==="lower");assert.equal(skirts.length,1);assert.equal(skirts[0].id,"lower-reference-skirt");assert.ok(!p.slots.find(s=>s.id==="lower").requires.includes("bottomColor"));
+for(const c of ["ivory","charcoal","sage"]){const selected=P.resolve(p,{...p.defaults,bottomColor:c});assert.equal(selected.issues.length,0);assert.equal(selected.chosen.bottomColor,c);assert.deepEqual(selected.parts,P.resolve(p,p.defaults).parts);}
+assert.deepEqual(Array.from(P.independentDimensions("human",p.defaults,[p]).find(d=>d.id==="bottomColor").options,o=>o.id),["ivory","charcoal","sage"]);
+assert.equal(skirts[0].views.front.materials[0].selector,"bottomColor");console.log("PASS: skirt uses one geometry and three independent palettes.");
