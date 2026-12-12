@@ -16,3 +16,10 @@ assert.deepEqual(Array.from(P.independentDimensions("human",p.defaults,[p]).find
 assert.equal(shoePart[0].views.front.materials[0].selector,"shoeColor");
 assert.notDeepEqual(Array.from(P.palettePixel(128,p.palettes.shoeColor.brown.leather)),Array.from(P.palettePixel(128,p.palettes.shoeColor.black.leather)));
 console.log("PASS: footwear uses one geometry, two independent palettes and unchanged selection options.");
+
+const iris=p.parts.find(a=>a.slot==="iris");assert.ok(iris);assert.equal(p.parts.filter(a=>a.slot==="iris").length,1);assert.equal(p.parts.filter(a=>a.slot==="eyes").length,1);
+assert.ok(!p.slots.some(s=>s.requires.includes("eyeColor")));
+for(const c of ["blue","green","brown"]){const selected=P.resolve(p,{...p.defaults,eyeColor:c});assert.equal(selected.issues.length,0);assert.equal(selected.chosen.eyeColor,c);assert.deepEqual(selected.parts,P.resolve(p,p.defaults).parts);}
+assert.deepEqual(Array.from(P.independentDimensions("human",p.defaults,[p]).find(d=>d.id==="eyeColor").options,o=>o.id),["blue","green","brown"]);
+assert.equal(iris.views.front.materials.length,2);
+console.log("PASS: fixed eye overlay and separate iris geometry; three independent palettes retained.");

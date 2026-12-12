@@ -3,7 +3,7 @@
   "kind": "persona-modular-pack",
   "id": "atelier-starter",
   "title": "Atelier",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "license": "Original generated illustration from Persona Atelier, segmented and recoloured for this demonstration.",
   "canvas": {
     "width": 489,
@@ -241,8 +241,17 @@
       "label": "Eyes",
       "required": true,
       "requires": [
-        "eyeColor",
-        "frame"
+        "frame",
+        "eyeStyle"
+      ]
+    },
+    {
+      "id": "iris",
+      "label": "Iris",
+      "required": true,
+      "requires": [
+        "frame",
+        "eyeStyle"
       ]
     },
     {
@@ -405,57 +414,6 @@
       }
     },
     {
-      "id": "eyes-blue",
-      "slot": "eyes",
-      "when": {
-        "eyeColor": "blue",
-        "frame": "reference"
-      },
-      "views": {
-        "front": {
-          "x": 201,
-          "y": 139,
-          "width": 91,
-          "height": 27,
-          "src": "packs/atelier-starter/assets/eyes-blue.webp"
-        }
-      }
-    },
-    {
-      "id": "eyes-green",
-      "slot": "eyes",
-      "when": {
-        "eyeColor": "green",
-        "frame": "reference"
-      },
-      "views": {
-        "front": {
-          "x": 201,
-          "y": 139,
-          "width": 91,
-          "height": 27,
-          "src": "packs/atelier-starter/assets/eyes-green.webp"
-        }
-      }
-    },
-    {
-      "id": "eyes-brown",
-      "slot": "eyes",
-      "when": {
-        "eyeColor": "brown",
-        "frame": "reference"
-      },
-      "views": {
-        "front": {
-          "x": 201,
-          "y": 139,
-          "width": 91,
-          "height": 27,
-          "src": "packs/atelier-starter/assets/eyes-brown.webp"
-        }
-      }
-    },
-    {
       "id": "upper-teal",
       "slot": "upper",
       "when": {
@@ -589,6 +547,59 @@
           ]
         }
       }
+    },
+    {
+      "id": "eyes-reference-fixed",
+      "slot": "eyes",
+      "when": {
+        "frame": "reference",
+        "eyeStyle": "reference"
+      },
+      "views": {
+        "front": {
+          "x": 201,
+          "y": 139,
+          "width": 91,
+          "height": 27,
+          "src": "packs/atelier-starter/assets/eyes-front/eye-fixed-shade.png",
+          "materials": [
+            {
+              "selector": "fixed",
+              "material": "eye-ink-light",
+              "mask": "packs/atelier-starter/assets/eyes-front/eye-fixed-mask.png"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "iris-reference",
+      "slot": "iris",
+      "when": {
+        "frame": "reference",
+        "eyeStyle": "reference"
+      },
+      "views": {
+        "front": {
+          "x": 201,
+          "y": 139,
+          "width": 91,
+          "height": 27,
+          "src": "packs/atelier-starter/assets/eyes-front/iris-shade.png",
+          "materials": [
+            {
+              "selector": "eyeColor",
+              "material": "iris-pigment",
+              "mask": "packs/atelier-starter/assets/eyes-front/iris-pigment-mask.png"
+            },
+            {
+              "selector": "eyeColor",
+              "material": "iris-reflection",
+              "mask": "packs/atelier-starter/assets/eyes-front/iris-reflection-mask.png"
+            }
+          ]
+        }
+      }
     }
   ],
   "defaults": {
@@ -611,7 +622,7 @@
   "views": [
     "front"
   ],
-  "notes": "Sole active reference, 489 × 1521 native canvas; front footwear uses independent palettes; remaining foundation and size migration pending.",
+  "notes": "Sole active reference, 489 × 1521 native canvas; front footwear and iris use independent palettes; fixed eye overlay retains source near-neutral pixels; full face/base and other view/size migrations pending.",
   "species": "human",
   "rigId": "atelier-rig-01",
   "materialModel": "palette-mask-v1",
@@ -629,6 +640,53 @@
           "#020003",
           "#342f3b",
           "#f1e8e3"
+        ]
+      }
+    },
+    "fixed": {
+      "default": {
+        "eye-ink-light": [
+          "#040002",
+          "#96815d",
+          "#fffffd"
+        ]
+      }
+    },
+    "eyeColor": {
+      "blue": {
+        "iris-pigment": [
+          "#080b19",
+          "#588aa7",
+          "#eaf5f0"
+        ],
+        "iris-reflection": [
+          "#040e29",
+          "#2384bb",
+          "#bde7f0"
+        ]
+      },
+      "green": {
+        "iris-pigment": [
+          "#090c0f",
+          "#5f9475",
+          "#ebf5ea"
+        ],
+        "iris-reflection": [
+          "#041018",
+          "#2b8d92",
+          "#bfe9ea"
+        ]
+      },
+      "brown": {
+        "iris-pigment": [
+          "#140607",
+          "#8f614a",
+          "#ecf5e5"
+        ],
+        "iris-reflection": [
+          "#020909",
+          "#605c70",
+          "#d1e0e4"
         ]
       }
     }

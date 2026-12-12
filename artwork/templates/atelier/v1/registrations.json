@@ -24,6 +24,64 @@
       "y": 1385,
       "width": 175,
       "height": 131
+    },
+    {
+      "path": "packs/atelier-starter/assets/eyes-front/eye-fixed-shade.png",
+      "role": "shade",
+      "view": "front",
+      "slot": "eyes",
+      "geometryId": "eyes-reference-fixed",
+      "x": 201,
+      "y": 139,
+      "width": 91,
+      "height": 27
+    },
+    {
+      "path": "packs/atelier-starter/assets/eyes-front/eye-fixed-mask.png",
+      "role": "material",
+      "view": "front",
+      "slot": "eyes",
+      "geometryId": "eyes-reference-fixed",
+      "x": 201,
+      "y": 139,
+      "width": 91,
+      "height": 27,
+      "materialKey": "eye-ink-light"
+    },
+    {
+      "path": "packs/atelier-starter/assets/eyes-front/iris-shade.png",
+      "role": "shade",
+      "view": "front",
+      "slot": "iris",
+      "geometryId": "iris-reference",
+      "x": 201,
+      "y": 139,
+      "width": 91,
+      "height": 27
+    },
+    {
+      "path": "packs/atelier-starter/assets/eyes-front/iris-pigment-mask.png",
+      "role": "material",
+      "view": "front",
+      "slot": "iris",
+      "geometryId": "iris-reference",
+      "x": 201,
+      "y": 139,
+      "width": 91,
+      "height": 27,
+      "materialKey": "iris-pigment"
+    },
+    {
+      "path": "packs/atelier-starter/assets/eyes-front/iris-reflection-mask.png",
+      "role": "material",
+      "view": "front",
+      "slot": "iris",
+      "geometryId": "iris-reference",
+      "x": 201,
+      "y": 139,
+      "width": 91,
+      "height": 27,
+      "materialKey": "iris-reflection"
     }
   ]
 }

@@ -68,3 +68,31 @@ for colour in ('brown','black'):
   weight+=3*a
  assert err/weight<4, (colour,err/weight)
 print('PASS: shared footwear shade/mask preserves alpha and both archival palettes.')
+
+# Shared eye and iris geometry: disjoint source alpha, material coverage and palette fidelity.
+p=json.loads(Path('packs/atelier-starter/manifest.json').read_text())
+eye=next(a for a in p['parts'] if a['id']=='eyes-reference-fixed')['views']['front']
+iris=next(a for a in p['parts'] if a['id']=='iris-reference')['views']['front']
+es=Image.open(eye['src']).convert('RGBA')
+rs=Image.open(iris['src']).convert('RGBA')
+em=Image.open(eye['materials'][0]['mask']).convert('RGBA')
+masks=[Image.open(m['mask']).convert('RGBA') for m in iris['materials']]
+assert all(im.size==(91,27) for im in [es,rs,em,*masks])
+assert es.getchannel('A').tobytes()==em.getchannel('A').tobytes()
+for colour in ('blue','green','brown'):
+ source=Image.open('packs/atelier-starter/assets/eyes-'+colour+'.webp').convert('RGBA')
+ err=weight=0
+ fixedRamp=[tuple(bytes.fromhex(c[1:])) for c in p['palettes']['fixed']['default']['eye-ink-light']]
+ irisRamps=[[tuple(bytes.fromhex(c[1:])) for c in p['palettes']['eyeColor'][colour][m['material']]] for m in iris['materials']]
+ for E,R,M1,M2,S in zip(es.getdata(),rs.getdata(),masks[0].getdata(),masks[1].getdata(),source.getdata()):
+  assert E[0]==E[1]==E[2] and R[0]==R[1]==R[2]
+  assert not (E[3] and R[3])
+  assert E[3]+R[3]==S[3] and M1[3]+M2[3]==R[3]
+  assert not(M1[3] and M2[3])
+  if not S[3]: continue
+  shade,ramp=(E[0],fixedRamp) if E[3] else (R[0],irisRamps[0 if M1[3] else 1])
+  t=shade/127.5;i=int(t>=1);f=t-i
+  rgb=[int(x+(y-x)*f+0.5) for x,y in zip(ramp[i],ramp[i+1])]
+  err+=S[3]*sum(abs(x-y) for x,y in zip(rgb,S[:3]));weight+=3*S[3]
+ assert err/weight<7, (colour,err/weight)
+print('PASS: iris split preserves source alpha and three original palettes.')

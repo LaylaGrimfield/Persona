@@ -2,8 +2,8 @@
   "schemaVersion": 2,
   "scope": "atelier-foundation",
   "rig": "atelier-rig-01",
-  "expected": 115,
-  "registered": 25,
+  "expected": 114,
+  "registered": 26,
   "missing": [
     {
       "kind": "foundation-slot",
@@ -18,10 +18,6 @@
       "slot": "front-hair"
     },
     {
-      "kind": "foundation-slot",
-      "slot": "iris"
-    },
-    {
       "kind": "palette-decoupling",
       "selector": "skinTone",
       "slots": [
@@ -33,13 +29,6 @@
       "selector": "hairColor",
       "slots": [
         "hair"
-      ]
-    },
-    {
-      "kind": "palette-decoupling",
-      "selector": "eyeColor",
-      "slots": [
-        "eyes"
       ]
     },
     {

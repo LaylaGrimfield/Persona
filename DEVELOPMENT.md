@@ -1,5 +1,9 @@
 # Persona development ledger
 
+## Atelier — independent front iris geometry (#10)
+
+- Source eye sprite partitioned into 128 fixed near-neutral ink/catchlight pixels and 682 iris pixels, with separate pigment (555 pixels) and reflection (127 pixels) material maps. All three archived eye colour sprites have identical alpha; exact source coverage and native position preserved. Shared geometry fitted to blue, green and brown palettes; visible-pixel RGB MAE 5.65, 5.35 and 5.87/255 respectively; comparison inspected. No new eye shape claimed: eyelid/face structure remains in the legacy base and must be reconstructed for a fully hair-free face. Added manifest registrations, selection checks, raster fidelity tests and browser colour isolation. No side/back or cup cells claimed.
+
 ## Atelier — front footwear palette migration and hair cleanup (#10)
 
 - First runtime palette-migrated geometry: one neutral native shoe shade and leather mask serve both brown and black. Exact source alpha retained, no registration or selection changes; alpha-weighted RGB mean absolute errors 2.77/255 brown and 2.44/255 black against legacy art, visually compared. Slight highlight colour differences remain; original sources retained. Added source-fidelity, shared-geometry, and browser isolation checks. Front hair r02 removes identified background/foreign source pixels and remains staged pending reconstruction. No new view or cup coverage claimed.
