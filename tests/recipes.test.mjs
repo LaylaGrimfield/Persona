@@ -1,9 +1,42 @@
-import {EU_CUPS,cupToMorph,morphToCup,recipeAt} from "../src/recipes.mjs";
-function verifyRecipes(){const assert=(x,s)=>{if(!x)throw Error(s)};
- for(const c of EU_CUPS)assert(morphToCup(cupToMorph(c))===c,"cup round trip");
- const vals=new Set(),a=recipeAt("persona",0);for(let i=0;i<10000;i++){const r=recipeAt("persona",i);assert(r.index===i&&r.parameters.chestMorph>=0&&r.parameters.chestMorph<=100,"recipe range");assert(r.display.euCup===morphToCup(r.parameters.chestMorph),"cup mismatch");assert(JSON.stringify(r)===JSON.stringify(recipeAt("persona",i)),"determinism");vals.add(r.parameters.chestMorph)}
- assert(vals.size>5000,"variation failure");assert(JSON.stringify(a)===JSON.stringify(recipeAt("persona",0)),"unstable recipe");
- for(const [seed,index] of [["",-1],["x",-1],["x",1.5]]){let failed=false;try{recipeAt(seed,index)}catch{failed=true}assert(failed,"invalid recipe accepted")}
- return {samples:10000,distinctChestValues:vals.size,cupLabels:EU_CUPS.length};
+import assert from "node:assert/strict";
+import { EU_CUPS, cupToMorph, morphToCup, recipeAt } from "../src/recipes.mjs";
+
+const cups = ["AA", "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"];
+assert.deepEqual(EU_CUPS, cups);
+for (const [index, cup] of cups.entries()) {
+  const morph = index * 100 / 12;
+  assert.equal(cupToMorph(cup), morph);
+  assert.equal(morphToCup(morph), cup);
 }
-console.log("PASS",verifyRecipes());
+
+// The AA default must not change previously generated v1 chest values (#118).
+for (const [seed, index, chestMorph, euCup] of [
+  ["persona", 0, 6.18, "A"],
+  ["persona", 17, 3.83, "AA"],
+  ["persona", 22, 96.73, "L"],
+  ["other", 0, 34.64, "D"],
+]) {
+  const recipe = recipeAt(seed, index);
+  assert.equal(recipe.schemaVersion, 1);
+  assert.equal(recipe.mannequinVersion, "front-v0.1");
+  assert.equal(recipe.seed, seed);
+  assert.equal(recipe.parameters.chestMorph, chestMorph);
+  assert.equal(recipe.display.euCup, euCup);
+}
+
+const values = new Set();
+for (let i = 0; i < 10000; i++) {
+  const recipe = recipeAt("persona", i);
+  const { chestMorph } = recipe.parameters;
+  assert.equal(recipe.index, i);
+  assert.ok(chestMorph >= 0 && chestMorph <= 100);
+  assert.equal(recipe.display.euCup, morphToCup(chestMorph));
+  assert.deepEqual(recipe, recipeAt("persona", i));
+  values.add(chestMorph);
+}
+assert.ok(values.size > 5000, "Insufficient recipe variation");
+for (const [seed, index] of [["", 0], ["x", -1], ["x", 1.5]]) {
+  assert.throws(() => recipeAt(seed, index), RangeError);
+}
+
+console.log("PASS", { samples: 10000, distinctChestValues: values.size, cupLabels: EU_CUPS.length });

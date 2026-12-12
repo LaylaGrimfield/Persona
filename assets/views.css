@@ -1,0 +1,50 @@
+.views, .views label, #view, .limbs, .limbs label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.views, .limbs {
+  margin-top: 10px;
+  font-size: 13px;
+  gap: 8px 18px;
+}
+#view { margin-right: auto; gap: 4px }
+#view button[aria-pressed=true] {
+  background: var(--ribbon);
+  color: white;
+  border-color: var(--teal);
+  box-shadow: inset 0 -2px var(--mint);
+}
+#tint {
+  cursor: pointer;
+  padding: 1px;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  background: white;
+  width: 44px;
+  height: 34px;
+}
+.limbs label { cursor: pointer; gap: 5px; min-height: 32px }
+.limbs input { accent-color: var(--teal); margin: 0; width: 16px; height: 16px }
+.tile.omitted { opacity: .48 }
+#tools input:disabled { opacity: .5; cursor: default }
+
+@media (min-width: 1160px) {
+  main { display: grid; grid-template-columns: 1fr auto; column-gap: 24px }
+  .title, .workspace, aside { grid-column: 1 / -1 }
+  .limbs { padding-left: 24px; border-left: 1px solid var(--edge) }
+}
+@media (max-width: 700px) {
+  .views, .limbs { gap: 6px 12px; font-size: 12px; justify-content: space-between }
+  #view { width: 100%; display: grid; grid-template-columns: repeat(4, 1fr) }
+  .views button, .views select { min-height: 40px; padding: 4px 9px }
+  .limbs { display: grid; grid-template-columns: repeat(4, auto); gap: 2px 6px }
+  .limbs strong { grid-column: 1 / -1 }
+}
+@media (max-width: 360px) {
+  .limbs { font-size: 11px }
+  .limbs label { gap: 3px }
+}
+
+#sheet { white-space: nowrap; flex-shrink: 0 }

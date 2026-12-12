@@ -1,0 +1,23 @@
+# Persona Base A visual reference
+
+Use the six owner-supplied sheets alongside the [design lock](design-constraints.md#design-lock). The revised Base A sheet governs appearance. The modular preview governs inspection. The other sheets explain selection, reuse and expansion.
+
+## Mannequin
+
+**Candidate A — Balanced Modular Base** records the selection in #117. Aim for an adult feminine anime silhouette, roughly 7½ heads tall, with moderate leg length, a balanced torso and stable shoulder and hip landmarks. The selection scores, slider ranges and illustrated B setting are historical examples.
+
+**Persona Base A — Balanced Modular Base** supersedes the earlier outfit and chest. Follow #118 even where the illustration suggests more volume. Start nearly flat at EU AA, morph **0**. Keep the stance upright, feet together, arms slightly clear of the torso and hands relaxed. Use a bare scalp, calm forward gaze, fine contours and soft shading. The pale gray, high-neck, long-sleeved matte suit follows the body through shared coverage and tint. Leave the head and hands exposed. Match height, landmarks, colors and identity in the [four neutral views](mannequin-contract.md#anatomical-identity). Check the profile silhouettes independently for mirrored details or swapped limbs.
+
+## Inspection
+
+**Persona Base A — Modular Asset Preview** places the assembled figure beside separated, labeled parts. Use pale blue panels, thin teal outlines, dark teal section ribbons, mint highlights, italic serif display type and readable sans-serif controls. Keep the assembled view visible while browsing on a phone. Preserve the selected component and visibility when switching views.
+
+Group the scalp, neck, shoulders, chest, abdomen and pelvis together. Pair upper arms, forearms, hands, thighs, lower legs and feet with distinct left and right controls. Give eyes, brows, mouth, ears and facial overlays independent layers in the masters. Show visibility, solo, restore, detail inspection and region highlighting. Keep inspection marks out of transparent exports.
+
+For [#122](https://github.com/LaylaGrimfield/Persona/issues/122#issuecomment-7658896303), inspect each master at native resolution and assembled. Check registration, edge halos, shading continuity and hidden overlap at joints. Compare assembled front and back at the same scale. In each profile, inspect the far limb separately so occlusion cannot hide a missing part. Test tint and coverage across seams. The [18 reference cutouts](../assets/base-a/README.md) have a merged face, unverified chest and no hidden overlap. Keep those limitations visible until reviewed masters replace them.
+
+## Expansion
+
+- **Expandable Mannequin Foundation** maps hair and horns to the head, clothing to inner, main and outer layers, and materials to shared surfaces. Preserve one humanoid foundation across proportions.
+- **Wing Expansion Pack** uses paired upper-back anchors near the shoulder blades. Angel, bat, mechanical and fairy wings share fitting rules. Check outfit clearance through deformation and motion.
+- **Dragon Species Pack** combines scale and marking overlays with independently selectable horns, ears, claws, a lower-back tail and optional wings. Emerald, Crimson, Obsidian and Pale Frost are palette presets. These examples describe future [asset compatibility](asset-contract.md).

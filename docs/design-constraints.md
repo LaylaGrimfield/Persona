@@ -1,12 +1,28 @@
 # Persona product constitution
 
-Status: approved design direction, normative for new work. Runtime implementation is in progress.
+## Design lock
+
+Follow these owner decisions when creating or reviewing assets. The [six reference sheets](visual-reference.md) define the look and inspection workflow. Where a sheet conflicts with a later decision, apply the correction below. Record any further change with its owner approval, affected assets and regression checks.
+
+- [#116](https://github.com/LaylaGrimfield/Persona/issues/116) establishes one extensible humanoid foundation, the smallest independently reusable parts, and fitted clothing through shared surfaces and masks.
+- [#117](https://github.com/LaylaGrimfield/Persona/issues/117) selects **Option A — Balanced Modular Base**. Preserve the adult feminine 2.5D anime silhouette, balanced proportions, relaxed stance, neutral expression and independent motion regions. Approximately 7½ heads is an artistic guide. Exact geometry, topology, measurements and production artwork await approval.
+- [#118](https://github.com/LaylaGrimfield/Persona/issues/118) sets the nearly flat **EU AA neutral at chest morph 0**, overriding illustrated volume. Use the revised gray matte suit. Larger sizes require independent additive changes from neutral. Keep the thorax, shoulders, arms and unrelated anchors invariant. Preserve existing explicit v1 recipe values and AA–L diagnostic mappings.
+
+## Phase 1
+
+The [owner's update to #122](https://github.com/LaylaGrimfield/Persona/issues/122#issuecomment-7658896303) supersedes extraction with registered transparent masters. The subsequent owner request extends the front review to **front, back, left profile and right profile**. Create and review modular assets for the same neutral character in all four views. Keep AA at zero throughout this review. Validate additive keys before offering other sizes on the new artwork.
+
+1. Reuse the tracked work for head and scalp, ears and iris (#123–125), hands and feet (#126–127), neck through pelvis (#128–132), limb segments (#133–136) and facial details (#137–142). Preserve separate facial features and hidden coverage at joins.
+2. Keep anatomical identity across views. Verify that a missing left arm stays missing and the right arm stays present when turning. Follow the [view convention](mannequin-contract.md#anatomical-identity) for every paired part.
+3. Review shared tint and coverage across seams, mobile inspection, solo and restore, native pixels and transparent exports. Check each view assembled and each component in isolation. Record missing coverage, fit failures and approval status.
+
+**Review remains open.** Keep new assets separate from the [18 extracted front cutouts](../assets/base-a/README.md) and diagnostic SVGs. Neither the old pixels nor a successful render establishes anatomy, motion, rig or production approval.
 
 ## 1. Product and scope
 Persona is an expandable parametric 2.5D anime character designer and procedural generator. Quality is non-negotiable; expandability is the primary architectural objective. The user must be able to turn an idea, written concept, sketch or reference image into reusable compatible assets through AI-assisted or manual authoring. Generated characters are assembled from validated components and reproducible recipes, not a finite gallery of full character illustrations. Canonical source remains modular even if exported images are flattened.
 
 ## 2. Humanoid foundation
-All supported body shapes remain humanoid, with a shared anatomical region/landmark contract and consistent front, side and rear views. Body proportions and localized shape parameters can vary without replacing unrelated parts. Retain EU cup labels and independent chest deformation; add band/underbust sizing and measurement semantics when validated. Chest changes must not distort arms, shoulders or unrelated regions. Preserve deterministic character recipes and catalog versioning. The geometric mannequin is not approved production artwork.
+All supported body shapes remain humanoid, with a shared anatomical region/landmark contract and consistent front, back and both profile views. Body proportions and localized shape parameters can vary without replacing unrelated parts. Retain EU cup labels and independent chest deformation. Add band/underbust sizing and measurement semantics when validated. Chest changes must not distort arms, shoulders or unrelated regions. Preserve deterministic character recipes and catalog versioning. The geometric mannequin is not approved production artwork.
 
 ## 3. Open-ended extension
 The engine must discover asset categories, slots, parameters, attachment definitions and render/deformation bindings from versioned data contracts. Do not hardcode a finite species or accessory list. New attachment types must be possible without rewriting the compositor; when an anchor or primitive is absent, add a reusable engine extension first. Standard anchors include anatomical head, face, back/shoulder blades, lower back, limbs and surface regions. Attachments may add silhouettes (wings, horns, tails, fins, ears, claws) while core anatomy remains humanoid. Attachment transforms follow relevant body parameters and view mapping. Define occupancy, order, occlusion, cutouts, clearance and conflicts declaratively; a real overlap requires a compatible resolution, not silent clipping.
@@ -30,6 +46,3 @@ See [asset contract](asset-contract.md) and [contribution workflow](../CONTRIBUT
 
 ## 9. VTuber-ready design
 Option A (Balanced Modular Base) is the selected visual concept. Persona must support eventual parametric creation of rigged VTuber avatars, not merely static compositions. Canonical components preserve independent motion, occlusion, hidden coverage, shared deformation and motion bindings, with persistent design parameters separate from runtime tracking/animation. Follow [VTuber architecture](vtuber-architecture.md). Native model and layered authoring output precede verified external runtime export. No new artwork automation or speculative asset backlog.
-
-## Neutral chest baseline (user correction, #118)
-Option A remains the approved visual direction except for its illustrated chest size. Canonical source anatomy for the adult humanoid mannequin must be nearly flat-chested, using EU AA as the neutral artistic reference and zero chest morph. Larger cup sizes are independent, additive shape deltas relative to this baseline, not a mandatory breast layer or subtraction from a larger baked-in chest. Keep thorax, shoulders, arms and other unrelated regions invariant for chest-only edits. Surface masks, textures, attachments and rig bindings must work at AA and across larger supported sizes; no base or garment duplication per cup. The prototype uses its existing AA geometry as the default; exact front/side/rear anatomy and real EU measurement calibration remain unapproved. Do not equate zero morph with a physically measured zero bust or with a literal bra fitting. Existing explicit recipe morph values and cup mappings remain unchanged.

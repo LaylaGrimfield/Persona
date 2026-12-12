@@ -1,15 +1,123 @@
-const $=id=>document.getElementById(id);
-const base=new URL("../assets/base-a/",import.meta.url);
-let layers=[],visible=new Set(),previous=null,manifest=null;
-const controls=new Map(),images=new Map();
-function render(){for(const layer of layers){const id=layer.id,show=visible.has(id);images.get(id).hidden=!show;controls.get(id).checked=show;}$("status").textContent=visible.size+" / "+layers.length+" raster layers visible";$("restore").disabled=previous===null;}
-function button(text,label,action){const b=document.createElement("button");b.textContent=text;b.setAttribute("aria-label",label);b.onclick=action;return b;}
-function setup(m){manifest=m;layers=m.layers;visible=new Set(layers.map(l=>l.id));previous=null;
-for(const layer of layers){const id=layer.id,url=new URL(layer.file,base).href;const im=new Image();im.src=url;im.alt="";im.draggable=false;im.dataset.part=id;images.set(id,im);$("art").append(im);
-const row=document.createElement("div");row.className="part";const label=document.createElement("label"),c=document.createElement("input");c.type="checkbox";c.checked=true;c.onchange=()=>{previous=null;c.checked?visible.add(id):visible.delete(id);render()};controls.set(id,c);label.append(c,document.createTextNode(layer.label));
-const solo=button("Solo","Solo "+layer.label,()=>{if(previous===null)previous=new Set(visible);visible=new Set([id]);render()});
-const a=document.createElement("a");a.href=url;a.download=layer.file;a.textContent="PNG";a.setAttribute("aria-label","Download "+layer.label);row.append(label,solo,a);$("parts").append(row);}
-return Promise.all([...images.values()].map(im=>im.decode())).then(()=>{for(const id of ["all","none","export"])$(id).disabled=false;render();});}
-$("all").onclick=()=>{visible=new Set(layers.map(l=>l.id));previous=null;render()};$("none").onclick=()=>{visible.clear();previous=null;render()};$("restore").onclick=()=>{if(previous!==null){visible=previous;previous=null;render()}};$("checker").onchange=()=>{$("canvas").classList.toggle("checker",$("checker").checked)};
-$("export").onclick=()=>{const c=document.createElement("canvas");c.width=manifest.width;c.height=manifest.height;const ctx=c.getContext("2d");for(const l of layers)if(visible.has(l.id))ctx.drawImage(images.get(l.id),0,0);c.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="persona-base-a-visible.png";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)},"image/png")};
-try{const r=await fetch(new URL("manifest.json",base));if(!r.ok)throw Error("Manifest HTTP "+r.status);const m=await r.json();if(m.schema!=="persona-raster-review-v1"||!Array.isArray(m.layers))throw Error("Unexpected manifest");await setup(m)}catch(e){$("status").textContent="Artwork could not load: "+e.message;}
+import { validateReference } from "./raster-reference.mjs";
+
+const $ = id => document.getElementById(id);
+const base = new URL("../assets/base-a/", import.meta.url);
+
+async function loadReference() {
+  const response = await fetch(new URL("manifest.json", base));
+  if (!response.ok) throw new Error("Manifest HTTP " + response.status);
+  const manifest = await response.json();
+  validateReference(manifest);
+
+  // Decode off-screen so a missing part never looks like a complete review.
+  const layers = await Promise.all(manifest.layers.map(async layer => {
+    const image = new Image();
+    image.alt = "";
+    image.draggable = false;
+    image.dataset.part = layer.id;
+    image.src = new URL(layer.file, base).href;
+    try {
+      await image.decode();
+    } catch {
+      throw new Error("Could not read " + layer.file);
+    }
+    if (image.naturalWidth !== manifest.width || image.naturalHeight !== manifest.height) {
+      throw new Error("Wrong canvas size for " + layer.file);
+    }
+    return { ...layer, image };
+  }));
+  return { ...manifest, layers };
+}
+
+function exportVisible({ width, height, layers }) {
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const context = canvas.getContext("2d");
+  for (const { image } of layers) {
+    if (!image.hidden) context.drawImage(image, 0, 0);
+  }
+  canvas.toBlob(blob => {
+    if (!blob) {
+      $("status").textContent = "PNG export failed. Try again.";
+      return;
+    }
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "persona-base-a-reference.png";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 2000);
+  }, "image/png");
+}
+
+function setup(reference) {
+  const { layers } = reference;
+  const ids = layers.map(layer => layer.id);
+  const checks = new Map();
+  let visible = new Set(ids);
+  let previous = null;
+
+  function render() {
+    for (const { id, image } of layers) {
+      image.hidden = !visible.has(id);
+      checks.get(id).checked = visible.has(id);
+    }
+    $("status").textContent = visible.size + " / " + layers.length + " layers visible";
+    $("restore").disabled = previous === null;
+    $("export").disabled = visible.size === 0;
+  }
+
+  function show(selection) {
+    visible = new Set(selection);
+    previous = null;
+    render();
+  }
+
+  for (const { id, label, file, image } of layers) {
+    $("art").append(image);
+    const row = document.createElement("div");
+    row.className = "part";
+    const name = document.createElement("label");
+    const check = document.createElement("input");
+    check.type = "checkbox";
+    check.onchange = () => {
+      previous = null;
+      if (check.checked) visible.add(id);
+      else visible.delete(id);
+      render();
+    };
+    checks.set(id, check);
+    name.append(check, label);
+
+    const solo = document.createElement("button");
+    solo.textContent = "Solo";
+    solo.setAttribute("aria-label", "Solo " + label);
+    solo.onclick = () => {
+      previous ??= visible;
+      visible = new Set([id]);
+      render();
+    };
+
+    const download = document.createElement("a");
+    download.href = image.src;
+    download.download = file;
+    download.textContent = "PNG";
+    download.setAttribute("aria-label", "Download " + label);
+    row.append(name, solo, download);
+    $("parts").append(row);
+  }
+
+  $("all").onclick = () => show(ids);
+  $("none").onclick = () => show([]);
+  $("restore").onclick = () => show(previous);
+  $("checker").onchange = () => $("canvas").classList.toggle("checker", $("checker").checked);
+  $("export").onclick = () => exportVisible(reference);
+  for (const id of ["all", "none", "checker"]) $(id).disabled = false;
+  render();
+}
+
+try {
+  setup(await loadReference());
+} catch (error) {
+  $("status").textContent = "Artwork could not load. " + error.message;
+}

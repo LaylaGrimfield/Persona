@@ -1,0 +1,418 @@
+:root {
+  color-scheme: light;
+  --ink: #14343d;
+  --teal: #006a62;
+  --mint: #16c9b2;
+  --edge: #88b9bb;
+  --line: #c1d9e0;
+  --muted: #45646f;
+  --ribbon: linear-gradient(175deg, #347674, #10464b 58%, #077e73);
+  --paper: linear-gradient(145deg, #f8fcff, #ebf3fa 72%, #f6ffff);
+  --display: Georgia, "Times New Roman", serif;
+  font: 14px/1.35 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  background: #e8f1f8;
+}
+
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    linear-gradient(130deg, transparent 20%, #7ae2db24 20% 23%, #f9ffffa8 23% 24%, transparent 24% 26%, #62ccc820 26% 27%, transparent 27%) top / 100% 145px no-repeat,
+    linear-gradient(115deg, #f8fcff 0%, #dfecf5 51%, #effafa);
+}
+
+header, main { width: min(96%, 1510px); margin-inline: auto }
+header, nav, .title, h2, .toolbar, .actions, .selection, aside, dialog form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+header, .title, dialog form { justify-content: space-between }
+header { padding: 12px 0 }
+h1, h2, h3, p, dl, dd { margin: 0 }
+h1, h2, .brand, aside strong { font: bold italic 20px/1.1 var(--display) }
+h3 { font-size: 15px }
+a { color: var(--teal); text-underline-offset: 3px }
+button, select, .actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 5px 12px;
+  border: 1px solid var(--edge);
+  border-radius: 7px;
+  background: linear-gradient(#fff, #ebf6f7);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+button:hover:enabled, .actions a:hover { border-color: var(--teal); background: #d7f6f1 }
+button:disabled, fieldset:disabled a { opacity: .53; cursor: default }
+button.primary { background: var(--ribbon); border-color: var(--teal); color: white }
+button.primary:hover:enabled { background: #00756c }
+:focus-visible { outline: 3px solid #0066bb; outline-offset: 2px }
+[hidden] { display: none !important }
+.icons { position: absolute; width: 0; height: 0 }
+svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+
+/* Slanted wordmark, navigation and section ribbons from the Base A sheet. */
+.brand { color: #11343c; font-size: 44px; line-height: .9; letter-spacing: -2px }
+.brand span { position: relative; top: -.8em; margin-left: 4px; color: var(--mint); font-size: .45em }
+.brand span::before {
+  content: "";
+  position: absolute;
+  right: -17px;
+  top: 9px;
+  width: 44px;
+  height: 18px;
+  border-top: 3px solid #20d2b9;
+  border-right: 7px solid #20d2b9;
+  border-radius: 50%;
+  transform: rotate(-17deg);
+}
+.brand small {
+  display: block;
+  margin-top: 6px;
+  font: bold 10px/1.2 Arial, sans-serif;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+nav { gap: 1px; margin-right: 5px }
+nav a {
+  position: relative;
+  isolation: isolate;
+  padding: 12px clamp(12px, 1.5vw, 26px);
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 13px;
+  white-space: nowrap;
+}
+nav a::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 2px;
+  transform: skew(-16deg);
+  border-radius: 6px;
+  background: linear-gradient(140deg, #496570, #273e48);
+}
+nav a:hover::before, nav a[aria-current]::before {
+  background: linear-gradient(140deg, #064547, #008273);
+  box-shadow: inset 0 -3px var(--mint), 0 3px 9px #0dd5bb40;
+}
+.title {
+  background: linear-gradient(90deg, #82ddd0, #cee3ef99 65%, #e8f5f8);
+  border-radius: 10px;
+}
+h1 {
+  position: relative;
+  isolation: isolate;
+  padding: 6px 40px 6px 22px;
+  font-size: clamp(20px, 2.25vw, 33px);
+  color: white;
+}
+h1::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(115deg, #0ad3b5 3%, #16565c 3.2%, #395864 63%, #153b43);
+  clip-path: polygon(18px 0, 100% 0, calc(100% - 23px) 100%, 0 100%);
+}
+h1::after {
+  content: "";
+  position: absolute;
+  left: 100%;
+  bottom: 0;
+  width: 54px;
+  height: 58%;
+  transform: skew(-33deg);
+  background: repeating-linear-gradient(90deg, #31bfae 0 8px, transparent 8px 13px);
+}
+.badge { color: var(--teal); font-weight: bold; padding: 0 14px; font-size: 13px }
+
+/* Keep artwork on a common baseline, never stretching the registration canvas. */
+.workspace {
+  display: grid;
+  min-width: 0;
+  grid-template-areas: "base parts tools" "base parts info";
+  grid-template-columns: minmax(177px, 1fr) minmax(0, 3.3fr) minmax(254px, 1.42fr);
+  gap: 12px;
+  margin-block: 12px;
+}
+.panel {
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  box-shadow: inset 0 0 0 2px #ffffff90, 0 3px 10px #2650650c;
+  border-radius: 14px;
+  min-width: 0;
+  padding: 11px;
+}
+h2 {
+  width: fit-content;
+  max-width: calc(100% + 10px);
+  margin: -8px 0 0 -8px;
+  padding: 6px 21px 6px 11px;
+  background: var(--ribbon);
+  color: white;
+  border-radius: 11px 0;
+  clip-path: polygon(0 0,100% 0,calc(100% - 15px) 100%,0 100%);
+  box-shadow: inset 0 -2px #2eb8a498;
+  font-size: clamp(16px, 1.42vw, 21px);
+}
+.stage, .assets { display: flex; flex-direction: column; gap: 8px }
+.stage { grid-area: base; background: radial-gradient(ellipse at 50% 40%, white, #dceaf6 92%) }
+#canvas { position: relative; flex: 1; min-height: 0; border-radius: 8px }
+#canvas:not(.grid, .checker)::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 4%;
+  background: radial-gradient(ellipse, #33596742, transparent 65%);
+}
+#art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain }
+#status, .hint, #file, dialog p { color: var(--muted); font-size: 12px }
+#status { text-align: center; overflow-wrap: anywhere }
+#export { padding-inline: 5px }
+.assets { grid-area: parts; scroll-margin-top: 10px }
+.toolbar { margin: -39px 0 0 auto; gap: 5px }
+.toolbar button { min-height: 32px; padding: 4px 10px; font-size: 12px }
+#parts {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-auto-rows: minmax(clamp(119px, 17vh, 185px), 1fr);
+  min-height: 0;
+  gap: clamp(5px, .7vw, 10px);
+}
+.tile { position: relative; min-width: 0; contain: size }
+.select {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  padding: 18px 7px 5px;
+  gap: 5px;
+  border: 1px solid #c8dce3;
+  background: linear-gradient(#ffffff8a, #e0edf77a);
+  border-radius: 10px;
+}
+.select canvas { display: block; width: 100%; height: 100%; object-fit: contain }
+.select span {
+  justify-self: center;
+  border-radius: 7px;
+  background: #30585e;
+  color: white;
+  padding: 4px 6px;
+  font-size: 12px;
+  line-height: 1.15;
+  font-weight: 500;
+}
+.select[aria-pressed=true] {
+  border-color: #019f8c;
+  background: linear-gradient(#dcfaf4, #c0eee7);
+  box-shadow: inset 0 0 0 1px #0abda5;
+}
+.select[aria-pressed=true] span { background: #00675d }
+.visibility {
+  position: absolute;
+  right: 3px;
+  top: 3px;
+  border-radius: 50%;
+  border-color: transparent;
+  color: var(--teal);
+  background: #fdffffe8;
+  width: 29px;
+  min-height: 29px;
+  padding: 0;
+}
+.visibility[aria-pressed=false] { color: var(--muted) }
+.visibility[aria-pressed=false]::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 2px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+.tile:has(.visibility[aria-pressed=false]) canvas { opacity: .32 }
+
+/* Inspection and registration details. */
+.controls { grid-area: tools }
+.selection { margin: 10px 0; gap: 12px; overflow-wrap: anywhere }
+#detail { width: 64px; height: 68px; flex: none; border-radius: 8px; padding: 4px; background: #dfedf3; object-fit: contain }
+#detail canvas { width: 100%; height: 100%; object-fit: contain }
+fieldset { min-width: 0; border: 0; margin: 0; padding: 0 }
+#tools label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 39px;
+  border-top: 1px solid var(--line);
+  cursor: pointer;
+}
+#tools svg, #tools i { color: var(--teal) }
+#tools i { width: 18px; height: 18px; border: 1px solid; border-radius: 4px; background-size: 10px 10px }
+#tools input[role=switch] {
+  appearance: none;
+  flex: none;
+  margin: 0 0 0 auto;
+  background: #94adb9;
+  padding: 3px;
+  width: 38px;
+  height: 22px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+#tools input[role=switch]::before {
+  display: block;
+  content: "";
+  background: white;
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  box-shadow: 0 1px 3px #00334247;
+}
+#tools input[role=switch]:checked { background: linear-gradient(110deg, #03695d, #0abda5) }
+#tools input[role=switch]:checked::before { transform: translateX(100%) }
+.actions { margin-top: 6px }
+.actions > * { flex: 1; padding-inline: 6px }
+.info { grid-area: info }
+dl { display: grid; grid-template-columns: auto 1fr; margin-top: 6px; font-size: 13px }
+dt, dd { padding-block: 6px; border-bottom: 1px solid var(--line) }
+dt { font-weight: bold; padding-right: 12px }
+dt:last-of-type, dd:last-of-type { border: 0 }
+aside {
+  background: #f7ffffa8;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  margin-bottom: 16px;
+  padding-right: 14px;
+  gap: 18px;
+  font-size: 13px;
+}
+aside strong {
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: var(--ribbon);
+  border-radius: 11px 0 0 11px;
+  clip-path: polygon(0 0,100% 0,calc(100% - 20px) 100%,0 100%);
+  padding: 12px 34px 12px 17px;
+  white-space: nowrap;
+}
+aside p { padding-block: 8px }
+aside a { font-family: Arial, "DejaVu Sans", sans-serif; margin-left: auto; font-weight: bold; white-space: nowrap }
+dialog { width: min(94%, 520px); padding: 14px; background: var(--paper); color: var(--ink); border: 1px solid var(--edge); border-radius: 14px }
+dialog::backdrop { background: #002a3699 }
+.grid, .checker { background: repeating-conic-gradient(#c0d2df 0 25%, #f9ffff 0 50%) 0 0 / 20px 20px }
+#pixels { display: flex; overflow: auto; max-height: 65dvh; margin-block: 12px; border-radius: 8px }
+#pixels > * { margin: auto; flex: none }
+
+@media (min-width: 961px) and (max-height: 800px) {
+  header { padding: 8px 0 }
+  .workspace { margin-block: 8px; gap: 8px }
+  .selection { margin-block: 6px }
+  #detail { width: 52px; height: 54px }
+  #tools label { min-height: 36px }
+  dt, dd { padding-block: 4px }
+  .brand { font-size: 39px }
+}
+
+@media (max-width: 1150px) {
+  .workspace { gap: 8px }
+  .toolbar { gap: 4px }
+  .toolbar button { padding-inline: 8px }
+  .select span { font-size: 11px; padding-inline: 3px }
+  .select { padding-inline: 4px }
+  .stage h2 { gap: 4px; padding-left: 8px; padding-right: 17px }
+  #export { font-size: 12px }
+}
+
+@media (max-width: 960px) {
+  header { flex-wrap: wrap }
+  nav a { font-size: 12px; padding: 10px }
+  .brand { font-size: 37px }
+  .brand small { font-size: 9px; letter-spacing: 1px }
+  .workspace {
+    grid-template-areas: "base tools info" "parts parts parts";
+    grid-template-columns: minmax(155px, .75fr) 1fr 1fr;
+    margin-block: 8px;
+  }
+  .stage, .controls, .info { position: sticky; top: 0; z-index: 1; box-shadow: 0 4px 12px #16394422 }
+  .assets { scroll-margin-top: 315px }
+  .selection { margin-block: 6px }
+  #detail { width: 44px; height: 48px }
+  #tools label { min-height: 34px; font-size: 13px }
+  .visibility { min-height: 34px; width: 34px; right: 0; top: 0 }
+  .tile button { scroll-margin-block-start: 355px }
+  dt, dd { font-size: 12px }
+  aside { flex-wrap: wrap; padding: 8px; gap: 4px }
+  aside strong { font-size: 17px; padding-block: 6px }
+  aside p { flex-basis: 100%; padding-inline: 4px }
+}
+
+@media (max-width: 740px) {
+  header { gap: 11px; padding: 9px 0 }
+  .workspace {
+    grid-template-areas: "base tools" "parts parts" "info info";
+    grid-template-columns: 39% minmax(0, 1fr);
+  }
+  .info { position: static }
+  .stage, .controls { min-height: min(40dvh, 336px) }
+  .assets { scroll-margin-top: 350px }
+  h1::after, .badge { display: none }
+  nav { width: 100%; margin-inline: 4px }
+  nav a { flex: 1 1 auto; padding: 11px 6px; text-align: center }
+  .stage h2, .controls h2 { font-size: 15px; padding-right: 17px; padding-left: 7px }
+  #parts { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  .select span { font-size: 12px; padding-inline: 6px }
+  #tools label { min-height: 37px }
+  .toolbar button { min-height: 36px }
+}
+@media (max-width: 540px) {
+  nav { align-items: stretch }
+  nav a { display: grid; place-items: center; white-space: normal; font-size: 11px; line-height: 1.1; padding-inline: 5px }
+  h1 { font-size: clamp(16px, 4.35vw, 21px); padding-inline: 16px 21px }
+  .workspace { gap: 5px }
+  .panel { padding: 7px }
+  h2 { margin: -4px 0 0 -4px }
+  .stage h2 svg, #export svg { display: none }
+  .stage h2 { font-size: 14px }
+  .stage, .controls { gap: 4px; min-height: 285px }
+  #status { font-size: 11px }
+  .selection { gap: 6px }
+  #file, #export { font-size: 11px }
+  .actions { gap: 4px }
+  .actions > * { font-size: 12px; padding-inline: 3px }
+  #name { font-size: 14px }
+  #tools label { min-height: 36px; gap: 6px; font-size: 12px }
+  #tools input[role=switch] { width: 34px; height: 20px }
+  #tools input[role=switch]::before { width: 14px; height: 14px }
+  .assets { scroll-margin-top: 315px }
+  .assets h2 { font-size: 15px; padding-left: 8px; padding-right: 18px }
+  .toolbar { margin-top: -36px }
+  .toolbar button { padding-inline: 6px; font-size: 11px }
+  .visibility { width: 36px; min-height: 36px }
+  .select { padding-top: 22px }
+}
+
+@media (max-width: 385px) {
+  .controls h2 svg, .assets h2 svg { display: none }
+  .stage h2 { font-size: 13px; padding-right: 14px }
+  #tools label svg, #tools label i { display: none }
+  .toolbar button { padding-inline: 4px }
+}
+@media (max-height: 520px) {
+  .stage, .controls, .info { position: static }
+  .assets, .tile button { scroll-margin-top: 4px }
+}

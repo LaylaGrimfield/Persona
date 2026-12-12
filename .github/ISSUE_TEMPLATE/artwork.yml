@@ -30,14 +30,14 @@ body:
     id: spec
     attributes:
       label: Asset contract and concept
-      description: Region/slot, anchors, views, parameters, palette channels, style reference, dependencies and provenance. Link approval if applicable.
+      description: Region, anatomical side, anchors, front/back and both profiles, parameters, palette, Base A reference, dependencies and provenance. Link approval if applicable.
     validations:
       required: true
   - type: textarea
     id: validation
     attributes:
       label: Validation and completion evidence
-      description: Specify parameter ranges, cross-view fit, occlusion, visual quality and required test evidence.
+      description: Specify parameter ranges, joint overlap, occlusion and visual evidence. Check that removing an asymmetric part stays consistent in every view and export.
     validations:
       required: true
   - type: checkboxes

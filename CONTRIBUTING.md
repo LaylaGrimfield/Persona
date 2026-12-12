@@ -1,6 +1,6 @@
 # Contributing to Persona
 
-Read [AGENTS.md](AGENTS.md) and the [design constraints](docs/design-constraints.md) first.
+Read [AGENTS.md](AGENTS.md) and the [design lock](docs/design-constraints.md#design-lock) and [visual guide](docs/visual-reference.md) first.
 
 ## Request-to-issue workflow
 1. Search open and closed issues and inspect the asset catalog for existing implementation/reusable components. Reopen or reference prior work as appropriate; avoid duplicates.
@@ -16,7 +16,9 @@ No idle/scheduled artwork creation or publishing is authorized. The user request
 Use the Change request form for features, presets, bindings, bug fixes and design work; use the Artwork form only after the reuse-first assessment identifies genuinely missing source art. Existing labels may be added by maintainers, but templates do not depend on them.
 
 ## Review checklist
-- Humanoid-only shared mannequin and supported views respected.
+- Follow the Base A adult humanoid design with neutral EU AA at zero. Record any approved design changes with the associated issue.
+- For artwork and placement, compare front, left, right and back at the same scale. Confirm a missing left arm stays absent when turning and the right arm remains independently available. Repeat for the opposite side and legs. Preserve overlapping source pixels, joint alignment and export registration.
+- Run `node --test tests/*.test.mjs` from the repository root. See [local development](README.md#local-development) for manual checks.
 - Reuse and mask-first decisions documented.
 - Minimal, independent, versioned components with no fused optional features.
 - Parameter coverage, deformation, anchors, occlusion and style validated with evidence.

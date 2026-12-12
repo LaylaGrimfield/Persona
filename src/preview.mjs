@@ -1,0 +1,236 @@
+import { atlases, canvasSize, partsFor, views, visibleParts } from "./base-a.mjs";
+
+const $ = id => document.getElementById(id);
+const art = $("art");
+[art.width, art.height] = canvasSize;
+const state = { hidden: new Set(), omitted: new Set(), solo: null };
+const images = {};
+let view = "front";
+let parts;
+let selected;
+const tiles = new Map();
+
+async function load(sheet) {
+  const image = new Image();
+  image.src = new URL("../assets/mannequin/" + sheet + ".png", import.meta.url);
+  await image.decode();
+  const [width, height] = sheet === "torso" ? [1774, 887] : [1254, 1254];
+  if (image.naturalWidth !== width || image.naturalHeight !== height) {
+    throw new Error("Wrong atlas size for " + sheet);
+  }
+  images[sheet] = image;
+}
+
+// Extract only for display. The source rectangles and registration stay unchanged.
+function sprite(part) {
+  const rect = part.source ?? atlases[part.sheet][part.cell];
+  const canvas = document.createElement("canvas");
+  canvas.width = rect[2];
+  canvas.height = rect[3];
+  const ctx = canvas.getContext("2d");
+  if (part.flip) {
+    ctx.translate(canvas.width, 0);
+    ctx.scale(-1, 1);
+  }
+  ctx.drawImage(images[part.sheet], ...rect, 0, 0, canvas.width, canvas.height);
+  if (part.suit && $("tint").value !== "#ffffff") {
+    ctx.globalCompositeOperation = "source-atop";
+    ctx.globalAlpha = 0.55;
+    ctx.fillStyle = $("tint").value;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  }
+  return canvas;
+}
+
+// Blend the hidden extension into its parent only when both parts are present.
+// Solo inspection retains the complete sprite, including the overlap.
+function joinedImage(part) {
+  if (!part.joined) {
+    const canvas = sprite(part);
+    const ctx = canvas.getContext("2d");
+    const hip = part.joint === "pelvis";
+    const fade = ctx.createLinearGradient(0, hip ? 44 : 25, 0, hip ? 110 : 98);
+    fade.addColorStop(0, "transparent");
+    fade.addColorStop(1, "black");
+    ctx.globalCompositeOperation = "destination-in";
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = fade;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    part.joined = canvas;
+  }
+  return part.joined;
+}
+
+function assemble(canvas, layers, highlight = false) {
+  const ctx = canvas.getContext("2d");
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  for (const part of layers) {
+    ctx.save();
+    ctx.translate(part.x, part.y);
+    ctx.rotate(part.angle * Math.PI / 180);
+    if (highlight && selected === part) {
+      ctx.shadowColor = "#00eccb";
+      ctx.shadowBlur = 32;
+    }
+    const joined = part.joint && !part.far && layers.some(p => p.id === part.joint);
+    ctx.drawImage(joined ? joinedImage(part) : part.image, -part.width / 2, 0, part.width, part.height);
+    ctx.restore();
+  }
+}
+
+function download(name, projections) {
+  const output = document.createElement("canvas");
+  output.width = art.width * projections.length;
+  output.height = art.height;
+  const ctx = output.getContext("2d");
+  const frame = document.createElement("canvas");
+  frame.width = art.width;
+  frame.height = art.height;
+  projections.forEach((layers, i) => {
+    assemble(frame, layers);
+    ctx.drawImage(frame, i * frame.width, 0);
+  });
+  output.toBlob(blob => {
+    if (!blob) {
+      $("status").textContent = "PNG export failed. Try again.";
+      return;
+    }
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "persona-base-a-" + name + ".png";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 2000);
+  }, "image/png");
+}
+
+function render() {
+  const layers = visibleParts(parts, state);
+  assemble(art, layers, $("highlight").checked);
+  $("status").textContent = layers.length + " / " + parts.length + " layers visible";
+  $("restore").disabled = !state.solo;
+  $("export").disabled = $("sheet").disabled = !layers.length;
+  for (const [part, tile] of tiles) {
+    const omitted = state.omitted.has(part.limb);
+    tile.classList.toggle("omitted", omitted);
+    tile.querySelector(".select").setAttribute("aria-pressed", part === selected);
+    const eye = tile.querySelector(".visibility");
+    eye.disabled = omitted;
+    eye.setAttribute("aria-pressed", layers.includes(part));
+  }
+
+  $("name").textContent = selected.label;
+  $("file").textContent = selected.image.width + " × " + selected.image.height + " px";
+  $("visible").checked = layers.includes(selected);
+  $("solo").checked = !!state.solo;
+  $("visible").disabled = $("solo").disabled = $("save").disabled = state.omitted.has(selected.limb);
+  $("detail").replaceChildren(sprite(selected));
+}
+
+function toggle(part) {
+  const hide = visibleParts(parts, state).includes(part);
+  state.solo = null;
+  if (hide) state.hidden.add(part.id);
+  else state.hidden.delete(part.id);
+  render();
+}
+
+function select(part) {
+  selected = part;
+  if (state.solo) state.solo = state.omitted.has(part.limb) ? null : part.id;
+  render();
+}
+
+function showGroup() {
+  tiles.clear();
+  $("parts").replaceChildren();
+  for (const part of parts.filter(p => p.group === $("group").value)) {
+    const tile = $("tile").content.firstElementChild.cloneNode(true);
+    const button = tile.querySelector(".select");
+    button.querySelector("span").textContent = part.label;
+    button.prepend(part.image);
+    button.onclick = () => select(part);
+    const eye = tile.querySelector(".visibility");
+    eye.setAttribute("aria-label", "Show " + part.label);
+    eye.onclick = () => toggle(part);
+    tiles.set(part, tile);
+    $("parts").append(tile);
+  }
+  const same = [...tiles.keys()].find(p => p.id === selected?.id);
+  if (!same) state.solo = null;
+  select(same || tiles.keys().next().value);
+}
+
+function projection(name) {
+  const layers = partsFor(name);
+  for (const part of layers) part.image = sprite(part);
+  return layers;
+}
+
+function showView(name) {
+  view = name;
+  for (const button of $("view").children) button.setAttribute("aria-pressed", button.value === name);
+  art.setAttribute("aria-label", "Base A · " + name + " view");
+  parts = projection(name);
+  showGroup();
+}
+
+function setup() {
+  for (const name of views) {
+    const button = document.createElement("button");
+    button.textContent = name[0].toUpperCase() + name.slice(1);
+    button.value = name;
+    button.onclick = () => showView(name);
+    $("view").append(button);
+  }
+  $("group").onchange = showGroup;
+  $("tint").oninput = () => showView(view);
+  $("limbs").onchange = ({ target }) => {
+    if (target.checked) state.omitted.delete(target.value);
+    else state.omitted.add(target.value);
+    state.solo = null;
+    render();
+  };
+  $("reset").onclick = () => {
+    state.omitted.clear();
+    state.hidden.clear();
+    state.solo = null;
+    for (const check of $("limbs").querySelectorAll("input")) check.checked = true;
+    $("tint").value = "#ffffff";
+    $("group").value = "body";
+    $("checker").checked = $("highlight").checked = false;
+    $("canvas").classList.remove("checker");
+    selected = null;
+    showView("front");
+  };
+  $("highlight").onchange = render;
+  $("checker").onchange = () => $("canvas").classList.toggle("checker", $("checker").checked);
+  $("visible").onchange = () => toggle(selected);
+  $("solo").onchange = () => { state.solo = $("solo").checked ? selected.id : null; render(); };
+  $("restore").onclick = () => { state.solo = null; render(); };
+  $("all").onclick = () => { state.solo = null; state.hidden.clear(); render(); };
+  $("none").onclick = () => {
+    state.solo = null;
+    for (const part of views.flatMap(partsFor)) state.hidden.add(part.id);
+    render();
+  };
+  $("inspect").onclick = () => {
+    $("inspect-title").textContent = selected.label + " · " + view;
+    $("pixels").replaceChildren(sprite(selected));
+    $("inspection").showModal();
+  };
+  $("save").onclick = () => download(view + "-" + selected.id, [[selected]]);
+  $("export").onclick = () => download(view + "-visible", [visibleParts(parts, state)]);
+  $("sheet").onclick = () => {
+    const projections = views.map(name => visibleParts(projection(name), state));
+    download("four-views", projections);
+  };
+  $("reset").click();
+  for (const id of ["all", "none", "tools"]) $(id).disabled = false;
+}
+
+try {
+  await Promise.all(Object.keys(atlases).map(load));
+  setup();
+} catch (error) {
+  $("status").textContent = "Could not load Base A. " + error.message;
+}

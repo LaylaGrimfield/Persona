@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#e8f0f3">
+<title>Persona | Base A concept cutouts</title>
+<link rel="stylesheet" href="./assets/studio.css">
+<style>
+.art-stage{position:relative;width:min(100%,calc(min(73vh,740px)*340/1220));aspect-ratio:340/1220;margin:auto;overflow:hidden}
+.art-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.art-stage img[hidden]{display:none}
+.canvas{padding:10px;background:radial-gradient(ellipse at 50% 35%,#fff,#e0ebf0)}
+.canvas.checker{background:repeating-conic-gradient(#d7e3e5 0 25%,#f3f8f8 0 50%) 0 0/24px 24px}
+.part{grid-template-columns:minmax(0,1fr) auto auto}
+.part a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:4px 8px;text-decoration:none;border:1px solid var(--line);border-radius:8px;font-size:12px}
+.part label{overflow-wrap:anywhere}
+.review-note{border-left:3px solid #43898a;background:#edf5f5;padding:8px 10px;font-size:13px}
+header a{display:flex;align-items:center;min-height:44px;font-weight:600;white-space:nowrap}
+h1{font-size:19px;margin:0 0 10px}
+@media(max-width:720px){.art-stage{width:min(100%,calc(clamp(165px,43dvh,410px)*340/1220))}
+.canvas{padding:4px}
+.stage .panel-title{min-height:30px}
+.stage .bar button{min-height:44px}
+.part label{font-size:12px}}
+@media(max-height:460px) and (orientation:landscape) and (max-width:950px){.art-stage{width:min(100%,calc(58vh*340/1220))}}
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="brand">Persona</div>
+      <div class="sub">BASE A · CONCEPT REFERENCE</div>
+    </div>
+    <a href="./index.html">← Four-view review</a>
+  </header>
+  <main>
+    <section class="panel stage">
+      <div class="panel-title"><span>Base A reference</span><span>Front · concept art</span></div>
+      <div class="canvas" id="canvas">
+        <div id="art" class="art-stage" role="img" aria-label="Assembled front view from the earlier Base A concept sheet"></div>
+      </div>
+      <div class="bar">
+        <span id="status" aria-live="polite">Loading artwork…</span>
+        <button id="export" disabled>Export visible PNG</button>
+      </div>
+    </section>
+    <section class="panel controls">
+      <div class="panel-title"><span>Layer inspector</span><span>Reference only</span></div>
+      <div class="section">
+        <h1>Earlier Base A concept cutouts</h1>
+        <p>These 18 aligned PNGs preserve the visible artwork from the original front illustration. Toggle, isolate or save any layer.</p>
+        <div class="review-note">The illustration combines the face into one layer and lacks hidden joint coverage and morphs. The chest shape is unverified against the AA baseline.</div>
+        <div class="buttons" id="layers">
+          <button id="all" disabled>Show all</button>
+          <button id="none" disabled>Hide all</button>
+          <button id="restore" disabled>Restore</button>
+        </div>
+        <label class="toggle"><input id="checker" type="checkbox" disabled> Transparency grid</label>
+        <div id="parts"></div>
+        <p class="hint">Left and right refer to screen sides. Each PNG uses a 340 × 1220 canvas enlarged from a 170 × 610 crop.</p>
+        <p><a href="./vector-studio.html">Vector diagnostics</a> · <a href="./lab.html">Geometry lab</a></p>
+      </div>
+    </section>
+  </main>
+  <footer>Persona · Base A concept reference · <a href="https://github.com/LaylaGrimfield/Persona/issues/122">Artwork review issue</a></footer>
+  <script type="module" src="./src/raster-review.mjs"></script>
+</body>
+</html>

@@ -1,5 +1,123 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e8f0f3"><title>Persona | Base A artwork review</title><link rel="stylesheet" href="./assets/studio.css"><style>
-.art-stage{position:relative;width:min(100%,calc(min(73vh,740px)*340/1220));aspect-ratio:340/1220;margin:auto;overflow:hidden}.art-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}.art-stage img[hidden]{display:none}.canvas{padding:10px;background:radial-gradient(ellipse at 50% 35%,#fff,#e0ebf0)}.canvas.checker{background:repeating-conic-gradient(#d7e3e5 0 25%,#f3f8f8 0 50%) 0 0/24px 24px}.thumb{width:44px;height:44px;object-fit:contain;background:#e6eff1;border-radius:4px}.part{grid-template-columns:minmax(0,1fr) auto auto}.part a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:4px 8px;text-decoration:none;border:1px solid var(--line);border-radius:8px;font-size:12px}.part label{overflow-wrap:anywhere}.review-note{border-left:3px solid #43898a;background:#edf5f5;padding:8px 10px;font-size:13px}.loading{min-height:160px;display:grid;place-items:center}.stage .bar{flex-wrap:wrap}@media(max-width:720px){.art-stage{width:min(100%,calc(clamp(165px,43dvh,410px)*340/1220))}.canvas{padding:4px}.stage .panel-title{min-height:30px}.stage .bar button{min-height:44px}.part label{font-size:12px}}@media(max-height:460px) and (orientation:landscape) and (max-width:950px){.art-stage{width:min(100%,calc(58vh*340/1220))}}
-</style></head><body><header><div><div class="brand">Persona</div><div class="sub">PARAMETRIC ANIME CHARACTER STUDIO</div></div><span class="chip">BASE A · ARTWORK</span></header>
-<main><section class="panel stage"><div class="panel-title"><span>Character preview</span><span>Front · reference art</span></div><div class="canvas" id="canvas"><div id="art" class="art-stage" aria-label="Assembled raster mannequin"></div></div><div class="bar"><span id="status" aria-live="polite">Loading artwork…</span><button id="export" disabled>Export visible PNG</button></div></section>
-<section class="panel controls"><div class="panel-title"><span>Modular asset review</span><span>Option A</span></div><div class="section"><h2>Original concept artwork</h2><p>18 aligned transparent PNGs extracted directly from the approved illustrated design sheet. Toggle, isolate or save any part.</p><div class="review-note">Review only: the source is flattened artwork. The face is still one image, the illustrated chest is not validated as AA, and hidden joint coverage and morphs are not yet authored. No vector redraw is used in this preview.</div><div class="buttons"><button id="all" disabled>Show all</button><button id="none" disabled>Hide all</button><button id="restore" disabled>Restore</button></div><label class="toggle"><input id="checker" type="checkbox"> Transparency grid</label><div id="parts"></div><p class="hint">Left/right refers to screen sides. Exported images share the same 340 × 1220 registration canvas, enlarged from a 170 × 610 source crop; no extra native detail.</p><p><a href="./vector-studio.html">Previous vector prototype (diagnostics only)</a> · <a href="./lab.html">Geometry lab</a></p></div></section></main><footer>Persona · Base A raster inspection · <a href="https://github.com/LaylaGrimfield/Persona/issues/122">Artwork review issue</a></footer><script type="module" src="./src/raster-review.mjs"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#eaf4f8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e5557'/%3E%3Ctext x='6' y='25' font-family='serif' font-size='26' font-style='italic' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <title>Persona Base A — Modular Asset Preview</title>
+  <link rel="stylesheet" href="./assets/review.css">
+  <link rel="stylesheet" href="./assets/views.css">
+</head>
+<body>
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="stack" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12q10-15 20 0-10 15-20 0Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="sliders" viewBox="0 0 24 24"><path d="M3 5h4m4 0h10M3 12h10m4 0h4M3 19h4m4 0h10"/><circle cx="9" cy="5" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="19" r="2"/></symbol>
+    <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v.2M12 12v5"/></symbol>
+    <symbol id="focus" viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5"/><circle cx="12" cy="12" r="4"/></symbol>
+  </svg>
+
+  <header>
+    <div class="brand">Persona<span aria-hidden="true">✦</span><small>Expandable 2.5D anime character system</small></div>
+    <nav aria-label="Persona tools">
+      <a aria-current="page" href="./index.html">Base A</a>
+      <a href="./reference.html">Original reference</a>
+      <a href="./lab.html">Geometry lab</a>
+      <a href="./technical-inspector.html">Technical layers</a>
+      <a href="./vector-studio.html">Vector diagnostics</a>
+    </nav>
+  </header>
+  <main>
+    <div class="title">
+      <h1>Persona Base A <span>— Modular Asset Preview</span></h1>
+      <span class="badge">Art review</span>
+    </div>
+
+    <div class="views">
+      <div id="view" role="group" aria-label="View from"></div>
+      <label>Parts <select id="group"><option value="body">Body</option><option value="face">Face</option></select></label>
+      <label>Suit tint <input type="color" id="tint" value="#ffffff"></label>
+      <button id="reset">Reset</button>
+    </div>
+    <div class="limbs" id="limbs">
+      <strong>Character’s limbs</strong>
+      <label><input type="checkbox" value="arm-left" checked> Left arm</label>
+      <label><input type="checkbox" value="arm-right" checked> Right arm</label>
+      <label><input type="checkbox" value="leg-left" checked> Left leg</label>
+      <label><input type="checkbox" value="leg-right" checked> Right leg</label>
+    </div>
+    <div class="workspace">
+      <section class="panel stage">
+        <h2><svg aria-hidden="true"><use href="#stack"/></svg>Assembled Base</h2>
+        <div id="canvas">
+          <canvas id="art" width="800" height="2400" role="img" aria-label="Assembled mannequin"></canvas>
+        </div>
+        <p id="status" role="status">Loading artwork…</p>
+        <button id="export" class="primary" disabled><svg aria-hidden="true"><use href="#download"/></svg>Export visible PNG</button>
+      </section>
+
+      <section class="panel assets" id="layers">
+        <h2><svg aria-hidden="true"><use href="#stack"/></svg>Modular Assets</h2>
+        <div class="toolbar">
+          <button id="all" disabled>Show all</button>
+          <button id="none" disabled>Hide all</button>
+          <button id="restore" disabled>Restore</button>
+        </div>
+        <div id="parts"></div>
+        <template id="tile">
+          <div class="tile">
+            <button class="select"><span></span></button>
+            <button class="visibility"><svg aria-hidden="true"><use href="#eye"/></svg></button>
+          </div>
+        </template>
+        <p class="hint">Select a part to inspect it. Use the eye to toggle visibility. L and R follow the character across views.</p>
+      </section>
+
+      <section class="panel controls">
+        <h2><svg aria-hidden="true"><use href="#sliders"/></svg>Asset Inspection</h2>
+        <div class="selection">
+          <div id="detail"></div>
+          <div><h3 id="name">Select a layer</h3><span id="file"></span></div>
+        </div>
+        <fieldset id="tools" disabled>
+          <label><svg aria-hidden="true"><use href="#eye"/></svg>Visible<input type="checkbox" id="visible" role="switch"></label>
+          <label><svg aria-hidden="true"><use href="#focus"/></svg>Solo<input type="checkbox" id="solo" role="switch"></label>
+          <label><svg aria-hidden="true"><use href="#stack"/></svg>Region highlight<input type="checkbox" id="highlight" role="switch"></label>
+          <label><i aria-hidden="true" class="grid"></i>Transparency grid<input type="checkbox" id="checker" role="switch"></label>
+          <div class="actions">
+            <button id="inspect"><svg aria-hidden="true"><use href="#zoom"/></svg>Inspect</button>
+            <button id="save"><svg aria-hidden="true"><use href="#download"/></svg>PNG</button>
+          </div>
+        </fieldset>
+      </section>
+
+      <section class="panel info">
+        <h2><svg aria-hidden="true"><use href="#info"/></svg>Asset Information</h2>
+        <dl>
+          <dt>Design</dt><dd>Balanced Modular Base</dd>
+          <dt>Character</dt><dd>Adult feminine · 2.5D anime</dd>
+          <dt>Target ratio</dt><dd>≈ 7.5 heads</dd>
+          <dt>Neutral target</dt><dd>EU AA · zero morph</dd>
+          <dt>Surface</dt><dd>Matte gray bodysuit</dd>
+        </dl>
+      </section>
+    </div>
+    <aside>
+      <strong>Review draft</strong>
+      <p>New modular artwork at zero morph. Profiles share mirrored source art. Anatomy, seams and rigging still need review.</p>
+      <button id="sheet" disabled><svg aria-hidden="true"><use href="#download"/></svg>Four-view PNG</button>
+      <a href="https://github.com/LaylaGrimfield/Persona/issues/122#issuecomment-7658896303">Review issue</a>
+    </aside>
+  </main>
+
+  <dialog id="inspection" aria-labelledby="inspect-title">
+    <form method="dialog"><h3 id="inspect-title"></h3><button>Close</button></form>
+    <div class="grid" id="pixels"></div>
+    <p>100% · Source sprite · Downloads retain the full registration canvas.</p>
+  </dialog>
+  <script type="module" src="./src/preview.mjs"></script>
+</body>
+</html>
