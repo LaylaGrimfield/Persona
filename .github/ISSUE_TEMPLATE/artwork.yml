@@ -11,4 +11,4 @@ body:
       required: true
   - type: markdown
     attributes:
-      value: "This issue is the parent request. After approval, each required asset/view/size is tracked in its own linked issue. An asset is complete only when implemented, visible in Persona and verified after deployment. For new visual designs, review concepts and reply Approve all, Approve 1 and 2, or describe changes. Do not include private character data."
+      value: "This issue is the parent request. After approval, each required asset/view/size is tracked in its own linked issue. An asset is complete when production artwork and runtime registration are committed to main; CI/deployment status is tracked separately. For new visual designs, review concepts and reply Approve all, Approve 1 and 2, or describe changes. Do not include private character data."

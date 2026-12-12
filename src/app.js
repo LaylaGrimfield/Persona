@@ -57,7 +57,7 @@ function publishedField(parent,label,value,options,changed){
 function list(){
  const host=$("characters"),q=$("search").value.toLowerCase();host.replaceChildren();
  for(const c of state.characters.filter(x=>[x.name,x.world,x.species,x.ethnicity].join(" ").toLowerCase().includes(q))){
-  const b=btn("",()=>{state.active=c.id;persist();render();},"entry"+(state.active===c.id?" active":""));
+  const b=btn("",()=>{state.active=c.id;setLibraryExpanded(false);persist();render();},"entry"+(state.active===c.id?" active":""));
   const sw=e("span",(c.name||"??").slice(0,2).toUpperCase(),"swatch initials");sw.style.background=c.top;
   const t=e("span");t.append(e("strong",c.name||"Unnamed"),e("small",[(c.world||c.species||"Character"),M.linked(state,c.id).length+" links"].join(" · ")));b.append(sw,t);host.append(b);
  }
@@ -80,11 +80,11 @@ function renderEditor(){
   parent.append(btn("+ Custom field",()=>{c.custom.push({key:"",value:""});persist();renderEditor();}));return;
  }
  const species=P.normalizeValue(c.species),dims=P.independentDimensions(species,d.choices,P.list(),"front",d.packId);
- parent.append(e("p","Atelier is the only active preset. Choose colours independently; missing layer or size artwork is tracked in the foundation backlog.","muted small"));
+ parent.append(e("p","Choose appearance options. The preview updates as artwork becomes available.","muted small"));
  publishedField(parent,"Species",species,P.availableSpecies(),v=>applyChoice(c,"species",v));
  const current=currentDesign(c,!!d.basePreview),upper=current.parts.find(a=>a.slot===(d.basePreview?"base":"upper"));
  publishedField(parent,"Breast size",d.breastSize,P.chestOptions(P.list(),upper,d.view,d.breastSize),v=>{d.breastSize=v;persist();render();return true;});
- parent.append(e("p","Each size uses individually authored chest artwork. Pending sizes retain the original artwork preview without changing arms or other parts.","muted small"));
+ parent.append(e("p","Sizes with artwork update the preview; pending sizes retain the original.","muted small"));
  for(const dim of dims)if(!["cup","frame"].includes(dim.id))publishedField(parent,dim.label,d.choices[dim.id]||"",dim.options,v=>applyChoice(c,dim.id,v));
  for(const p of P.list().filter(p=>P.normalizeValue(p.species||"human")===species&&P.completeDesign(p)))parent.append(btn("Load "+p.title+" preset",()=>applyDesign(c,P.completeDesign(p,{},p.defaults),species,"")));
  parent.append(btn("Randomize available parts",()=>{const candidates=P.list().filter(p=>P.normalizeValue(p.species||"human")===species&&P.completeDesign(p));if(!candidates.length){alert("No complete artwork is available for this species.");return;}const p=candidates[Math.floor(Math.random()*candidates.length)],preferred=Object.fromEntries(p.dimensions.map(x=>[x.id,x.options[Math.floor(Math.random()*x.options.length)].id]));applyDesign(c,P.completeDesign(p,{},preferred),species,"");},"primary"));
@@ -172,7 +172,9 @@ function newCharacter(random=false){
  state.characters.push(c);state.active=c.id;tab="appearance";persist();render();
 }
 function exportCanvas(canvas,suffix){if(!canvas)return;canvas.toBlob(blob=>{if(blob)download(nameFile(active()?.name)+"-"+suffix+".png",blob);else alert("PNG export failed.");},"image/png");}
+function setLibraryExpanded(open){const lib=document.querySelector(".library"),toggle=$("library-toggle");lib.classList.toggle("expanded",open);toggle.setAttribute("aria-expanded",String(open));toggle.textContent=open?"Hide library":"Library";}
 function init(){
+ $("library-toggle").onclick=()=>setLibraryExpanded(!document.querySelector(".library").classList.contains("expanded"));
  $("new").onclick=()=>newCharacter(false);$("generate").onclick=()=>newCharacter(true);
  $("duplicate").onclick=()=>{const c=active();if(!c)return;const copy=M.character({...structuredClone(c),id:M.uid(),name:c.name+" (copy)",attachments:c.attachments.map(x=>({...x,id:M.uid()}))});state.characters.push(copy);state.active=copy.id;persist();render();};
  $("remove").onclick=()=>{const c=active();if(!c||!confirm("Delete "+c.name+" and associated relationships?"))return;M.removeCharacter(state,c.id);selectedLink=null;persist();render();};

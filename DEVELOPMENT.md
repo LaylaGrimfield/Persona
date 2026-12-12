@@ -1,5 +1,10 @@
 # Persona development ledger
 
+## 5.6.0 — mobile-first editor and commit-based asset tracking
+
+- Compact phone layout, touch-size controls, collapsible character library and production details, persistent live artwork preview, adaptive relationship view and wider-screen layout. Existing IDs, exports and local data retained; added 360px Chromium regression checks.
+- Asset issues close after verified production registration commit on main. Deployment/test status remains separate and regressions are reopened. Prioritize visible front clothed chest variations for rapid owner feedback, without claiming physical calibration from front-only art.
+
 ## Atelier — independent front skirt (#19, request #10)
 
 - Registered a single native 397 × 477 skirt shade and fabric mask, at (45,528), preserving existing ivory, charcoal and sage choices and all 648 combinations. Original three WEBPs retained. Removed captured blouse/skin at the curved waistband and hem only (1,381 alpha changes; all other source alpha retained); no geometry deformation. Alpha-weighted RGB MAE 1.32, 2.52, 1.61/255 for ivory, charcoal and sage. Isolated comparison visually inspected; adds tests for palette fidelity, geometry invariance, actual interface selection and PNG export. No new size/view claims.

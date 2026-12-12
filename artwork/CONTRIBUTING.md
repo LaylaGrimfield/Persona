@@ -9,4 +9,4 @@ All extracted artwork must have missing hidden regions independently reconstruct
 
 ## Issue hierarchy and completion
 
-Follow the mandatory request/asset issue lifecycle in [REQUESTS.md](REQUESTS.md). Each new approved request is a parent with linked, individually tracked asset issues. Record work and handoffs on the asset issue, not just the parent. An asset issue is complete only after implementation, actual interface render/selection, applicable tests and successful deployment; staging never qualifies. Keep parent checklist synchronized with actual child states.
+Follow the mandatory request/asset issue lifecycle in [REQUESTS.md](REQUESTS.md). Each new approved request is a parent with linked, individually tracked asset issues. Record work and handoffs on the asset issue, not just the parent. An asset issue is complete once actual production artwork and runtime registration are committed and verified on main; staging never qualifies. Track CI/deployment separately and reopen regressions. Keep parent checklist synchronized with actual child states.
