@@ -109,6 +109,8 @@
     "requiredEvidence": "Same-scale fully clothed front and side fitting references, documented circumference model or measurements from a calibrated design mannequin; front pixels alone cannot establish circumference.",
     "fixed": "underbust, shoulder width, arms, waist, pose, scale",
     "noRuntimeGeometryModifiers": true,
-    "distinctAuthoredGeometry": true
+    "distinctAuthoredGeometry": true,
+    "flatFoundationRequired": true,
+    "chestOverlayPolicy": "Complete flat covered foundation; independently authored crisp overlays replace size region without blending; front-only shading previews are not measured geometry."
   }
 }

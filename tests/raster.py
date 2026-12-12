@@ -33,8 +33,12 @@ for manifest in catalog['packs']:
    fixed=load_layer(c['fixed']); original=load_layer(r)
    def composite(v):
     out=Image.new('RGBA',(p['canvas']['width'],p['canvas']['height']))
-    out.alpha_composite(fixed,(r['x'],r['y']))
-    out.alpha_composite(load_layer(v),(v['x'],v['y']))
+    if c.get('mode')=='replace-region-v1':
+     garment=fixed.copy();garment.paste(load_layer(v),(v['x']-r['x'],v['y']-r['y']))
+     out.alpha_composite(garment,(r['x'],r['y']))
+    else:
+     out.alpha_composite(fixed,(r['x'],r['y']))
+     out.alpha_composite(load_layer(v),(v['x'],v['y']))
     return out
    target=Image.new('RGBA',(p['canvas']['width'],p['canvas']['height']))
    target.alpha_composite(original,(r['x'],r['y']))
@@ -140,9 +144,22 @@ import hashlib
 hashes=set()
 for key,z in blouse['chestLayers']['sizes'].items():
  im=Image.open(z['src']).convert('RGBA'); mask=Image.open(z['materials'][0]['mask']).convert('RGBA')
- assert im.size==mask.size==(262,186)
+ assert im.size==mask.size==(262,228)
  assert im.getchannel('A').tobytes()==mask.getchannel('A').tobytes()
  assert all(r==g==b for r,g,b,a in im.getdata())
  hashes.add(hashlib.sha256(im.tobytes()).hexdigest())
 assert len(hashes)==13
-print('PASS: 13 distinct blouse inserts, shared exact alpha and fixed garment regions.')
+print('PASS: 13 distinct blouse inserts, exact individual mask alpha and fixed garment regions.')
+
+# Flat foundation is complete, not a cutout; replacement rectangle recovers archival art exactly.
+cl=blouse['chestLayers']; assert cl['mode']=='replace-region-v1'
+flat=Image.open(cl['fixed']['src']).convert('RGBA'); reference=Image.open(blouse['src']).convert('RGBA'); flatmask=Image.open(cl['fixed']['materials'][0]['mask']).convert('RGBA')
+assert flat.size==reference.size==flatmask.size==(420,482)
+assert flat.getchannel('A').tobytes()==flatmask.getchannel('A').tobytes()
+assert all(flat.getpixel((x,y))[3]>=250 for x,y in [(175,145),(210,170),(245,180),(200,230)])
+assert flat.tobytes()!=reference.tobytes()
+box=(80,70,342,298); rebuilt=flat.copy(); rebuilt.paste(Image.open(cl['sizes']['original']['src']).convert('RGBA'),box[:2]);assert rebuilt.tobytes()==reference.tobytes()
+for key,v in cl['sizes'].items():
+ layer=Image.open(v['src']).convert('RGBA'); assert layer.size==(262,228)
+ candidate=flat.copy();candidate.paste(layer,box[:2]);candidate.paste(reference.crop(box),box[:2]);assert candidate.tobytes()==reference.tobytes()
+print('PASS: independent flat garment coverage, exact original replacement and protected pixels.')

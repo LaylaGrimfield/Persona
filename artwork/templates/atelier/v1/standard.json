@@ -53,7 +53,7 @@
     "mouth",
     "front-hair"
   ],
-  "base": "Neutral adult fitting mannequin with opaque non-explicit coverage of intimate regions. No hair or garment geometry baked into base.",
+  "base": "Neutral adult fitting mannequin with opaque non-explicit coverage of intimate regions. No hair or garment geometry baked into base. Fixed layer must be complete, effectively flat-chested, with all size-specific form isolated in authored overlays.",
   "material": {
     "encoding": "RGBA achromatic maps",
     "alpha": "coverage",
@@ -358,5 +358,35 @@
     "note": "All three views per design; 36 cells per chest-dependent design. Back may share truly invariant geometry with documented equivalence. Original is archival."
   },
   "registrationFile": "artwork/templates/atelier/v1/registrations.json",
-  "legacyExceptions": "artwork/templates/atelier/v1/legacy-assets.json"
+  "legacyExceptions": "artwork/templates/atelier/v1/legacy-assets.json",
+  "chestOverlayPolicy": {
+    "version": 2,
+    "fixedFoundation": "Complete flat covered base and flat garment; no bust-specific geometry or shading in fixed layer.",
+    "composition": "replace-region-v1",
+    "overlayOwns": [
+      "size-dependent volume",
+      "contour",
+      "drape",
+      "closure",
+      "tension folds",
+      "shadows"
+    ],
+    "prohibited": [
+      "bust-shaped holes",
+      "double contours",
+      "broad feathering",
+      "ghosted shading",
+      "shading-only calibrated substitutes",
+      "geometry scaling",
+      "runtime warping"
+    ],
+    "evidence": [
+      "isolated fixed layer",
+      "isolated overlays",
+      "native assembled contact sheet",
+      "edge detail",
+      "same-scale front and side calibration"
+    ],
+    "previewStatus": "Same outer-alpha visual previews are provisional, not calibrated."
+  }
 }

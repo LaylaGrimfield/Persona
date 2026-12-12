@@ -1,5 +1,9 @@
 # Persona development ledger
 
+## Atelier — flat fixed blouse and isolated replacement overlays (#18, #51–63)
+
+- Replaced hollow fixed blouse with independently drawn flat, fully clothed torso and straight placket; removed residual bust-specific shading through lower torso. New replace-region-v1 composition replaces the complete chest rectangle on an offscreen garment canvas, never blends it with the fixed torso or clears underlying body. Original reproduces the pinned repaired source byte-for-byte; twelve separately rasterized crisp cel-shaded front previews use differing contour and folds, no runtime warping or broad feathering. They are still provisional stylistic sketches with unchanged overall outer silhouette, not calibrated physical size geometry. Complete covered fitting base and garment edge/style refinements remain open. Previous raster maps remain archived in Git. Added native masks, original reconstruction and replacement validations.
+
 ## Atelier — fixed blouse and front size previews (#18, #51–63)
 
 - Single repaired blouse and fixed garment layer, original exact split and twelve independently authored visual chest inserts. All sizes share one mask with the same outer alpha and fixed arms/shoulders/waist; cloth volume cues vary inside the authored chest region. All three top colour palettes remain available. Front visual previews are not measured geometry; #52–63 remain open for calibrated artwork, and compatibility audit excludes them. No base/side/back coverage claimed. Original and fixed layer registered on main. Tests verify distinct images, source split, fixed pixels and real selection rendering.

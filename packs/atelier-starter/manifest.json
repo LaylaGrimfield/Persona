@@ -3,7 +3,7 @@
   "kind": "persona-modular-pack",
   "id": "atelier-starter",
   "title": "Atelier",
-  "version": "1.2.5",
+  "version": "1.2.6",
   "license": "Original generated illustration from Persona Atelier, segmented and recoloured for this demonstration.",
   "canvas": {
     "width": 489,
@@ -469,19 +469,19 @@
               "x": 114,
               "y": 300,
               "width": 262,
-              "height": 186
+              "height": 228
             },
             "fixed": {
               "x": 34,
               "y": 230,
               "width": 420,
               "height": 482,
-              "src": "packs/atelier-starter/assets/blouse-front/blouse-fixed-shade.png",
+              "src": "packs/atelier-starter/assets/blouse-front-v2/fixed-flat-shade.png",
               "materials": [
                 {
                   "selector": "topColor",
                   "material": "fabric",
-                  "mask": "packs/atelier-starter/assets/blouse-front/blouse-fixed-mask.png"
+                  "mask": "packs/atelier-starter/assets/blouse-front-v2/fixed-flat-mask.png"
                 }
               ]
             },
@@ -490,13 +490,13 @@
                 "x": 114,
                 "y": 300,
                 "width": 262,
-                "height": 186,
-                "src": "packs/atelier-starter/assets/blouse-front/original-shade.png",
+                "height": 228,
+                "src": "packs/atelier-starter/assets/blouse-front-v2/original-crisp-shade.png",
                 "materials": [
                   {
                     "selector": "topColor",
                     "material": "fabric",
-                    "mask": "packs/atelier-starter/assets/blouse-front/original-mask.png"
+                    "mask": "packs/atelier-starter/assets/blouse-front-v2/overlay-original-mask.png"
                   }
                 ],
                 "label": "Original artwork"
@@ -505,13 +505,13 @@
                 "x": 114,
                 "y": 300,
                 "width": 262,
-                "height": 186,
-                "src": "packs/atelier-starter/assets/blouse-front/aa-shade.png",
+                "height": 228,
+                "src": "packs/atelier-starter/assets/blouse-front-v2/aa-crisp-shade.png",
                 "materials": [
                   {
                     "selector": "topColor",
                     "material": "fabric",
-                    "mask": "packs/atelier-starter/assets/blouse-front/original-mask.png"
+                    "mask": "packs/atelier-starter/assets/blouse-front-v2/overlay-mask.png"
                   }
                 ],
                 "label": "AA (visual preview)",
@@ -521,13 +521,13 @@
                 "x": 114,
                 "y": 300,
                 "width": 262,
-                "height": 186,
-                "src": "packs/atelier-starter/assets/blouse-front/a-shade.png",
+                "height": 228,
+                "src": "packs/atelier-starter/assets/blouse-front-v2/a-crisp-shade.png",
                 "materials": [
                   {
                     "selector": "topColor",
                     "material": "fabric",
-                    "mask": "packs/atelier-starter/assets/blouse-front/original-mask.png"
+                    "mask": "packs/atelier-starter/assets/blouse-front-v2/overlay-mask.png"
                   }
                 ],
                 "label": "A (visual preview)",
@@ -537,13 +537,13 @@
                 "x": 114,
                 "y": 300,
                 "width": 262,
-                "height": 186,
-                "src": "packs/atelier-starter/assets/blouse-front/b-shade.png",
+                "height": 228,
+                "src": "packs/atelier-starter/assets/blouse-front-v2/b-crisp-shade.png",
                 "materials": [
                   {
                     "selector": "topColor",
                     "material": "fabric",
-                    "mask": "packs/atelier-starter/assets/blouse-front/original-mask.png"
+                    "mask": "packs/atelier-starter/assets/blouse-front-v2/overlay-mask.png"
                   }
                 ],
                 "label": "B (visual preview)",
@@ -553,13 +553,13 @@
                 "x": 114,
                 "y": 300,
                 "width": 262,
-                "height": 186,
-                "src": "packs/atelier-starter/assets/blouse-front/c-shade.png",
+                "height": 228,
+                "src": "packs/atelier-starter/assets/blouse-front-v2/c-crisp-shade.png",
                 "materials": [
                   {
                     "selector": "topColor",
                     "material": "fabric",
-                    "mask": "packs/atelier-starter/assets/blouse-front/original-mask.png"
+                    "mask": "packs/atelier-starter/assets/blouse-front-v2/overlay-mask.png"
                   }
                 ],
                 "label": "C (visual preview)",
@@ -569,13 +569,13 @@
                 "x": 114,
                 "y": 300,
                 "width": 262,
-                "height": 186,
-                "src": "packs/atelier-starter/assets/blouse-front/d-shade.png",
+                "height": 228,
+                "src": "packs/atelier-starter/assets/blouse-front-v2/d-crisp-shade.png",
                 "materials": [
                   {
                     "selector": "topColor",
                     "material": "fabric",
-                    "mask": "packs/atelier-starter/assets/blouse-front/original-mask.png"
+                    "mask": "packs/atelier-starter/assets/blouse-front-v2/overlay-mask.png"
                   }
                 ],
                 "label": "D (visual preview)",
@@ -585,13 +585,13 @@
                 "x": 114,
                 "y": 300,
                 "width": 262,
-                "height": 186,
-                "src": "packs/atelier-starter/assets/blouse-front/e-shade.png",
+                "height": 228,
+                "src": "packs/atelier-starter/assets/blouse-front-v2/e-crisp-shade.png",
                 "materials": [
                   {
                     "selector": "topColor",
                     "material": "fabric",
-                    "mask": "packs/atelier-starter/assets/blouse-front/original-mask.png"
+                    "mask": "packs/atelier-starter/assets/blouse-front-v2/overlay-mask.png"
                   }
                 ],
                 "label": "E (visual preview)",
@@ -601,13 +601,13 @@
                 "x": 114,
                 "y": 300,
                 "width": 262,
-                "height": 186,
-                "src": "packs/atelier-starter/assets/blouse-front/f-shade.png",
+                "height": 228,
+                "src": "packs/atelier-starter/assets/blouse-front-v2/f-crisp-shade.png",
                 "materials": [
                   {
                     "selector": "topColor",
                     "material": "fabric",
-                    "mask": "packs/atelier-starter/assets/blouse-front/original-mask.png"
+                    "mask": "packs/atelier-starter/assets/blouse-front-v2/overlay-mask.png"
                   }
                 ],
                 "label": "F (visual preview)",
@@ -617,13 +617,13 @@
                 "x": 114,
                 "y": 300,
                 "width": 262,
-                "height": 186,
-                "src": "packs/atelier-starter/assets/blouse-front/g-shade.png",
+                "height": 228,
+                "src": "packs/atelier-starter/assets/blouse-front-v2/g-crisp-shade.png",
                 "materials": [
                   {
                     "selector": "topColor",
                     "material": "fabric",
-                    "mask": "packs/atelier-starter/assets/blouse-front/original-mask.png"
+                    "mask": "packs/atelier-starter/assets/blouse-front-v2/overlay-mask.png"
                   }
                 ],
                 "label": "G (visual preview)",
@@ -633,13 +633,13 @@
                 "x": 114,
                 "y": 300,
                 "width": 262,
-                "height": 186,
-                "src": "packs/atelier-starter/assets/blouse-front/h-shade.png",
+                "height": 228,
+                "src": "packs/atelier-starter/assets/blouse-front-v2/h-crisp-shade.png",
                 "materials": [
                   {
                     "selector": "topColor",
                     "material": "fabric",
-                    "mask": "packs/atelier-starter/assets/blouse-front/original-mask.png"
+                    "mask": "packs/atelier-starter/assets/blouse-front-v2/overlay-mask.png"
                   }
                 ],
                 "label": "H (visual preview)",
@@ -649,13 +649,13 @@
                 "x": 114,
                 "y": 300,
                 "width": 262,
-                "height": 186,
-                "src": "packs/atelier-starter/assets/blouse-front/i-shade.png",
+                "height": 228,
+                "src": "packs/atelier-starter/assets/blouse-front-v2/i-crisp-shade.png",
                 "materials": [
                   {
                     "selector": "topColor",
                     "material": "fabric",
-                    "mask": "packs/atelier-starter/assets/blouse-front/original-mask.png"
+                    "mask": "packs/atelier-starter/assets/blouse-front-v2/overlay-mask.png"
                   }
                 ],
                 "label": "I (visual preview)",
@@ -665,13 +665,13 @@
                 "x": 114,
                 "y": 300,
                 "width": 262,
-                "height": 186,
-                "src": "packs/atelier-starter/assets/blouse-front/j-shade.png",
+                "height": 228,
+                "src": "packs/atelier-starter/assets/blouse-front-v2/j-crisp-shade.png",
                 "materials": [
                   {
                     "selector": "topColor",
                     "material": "fabric",
-                    "mask": "packs/atelier-starter/assets/blouse-front/original-mask.png"
+                    "mask": "packs/atelier-starter/assets/blouse-front-v2/overlay-mask.png"
                   }
                 ],
                 "label": "J (visual preview)",
@@ -681,19 +681,20 @@
                 "x": 114,
                 "y": 300,
                 "width": 262,
-                "height": 186,
-                "src": "packs/atelier-starter/assets/blouse-front/k-shade.png",
+                "height": 228,
+                "src": "packs/atelier-starter/assets/blouse-front-v2/k-crisp-shade.png",
                 "materials": [
                   {
                     "selector": "topColor",
                     "material": "fabric",
-                    "mask": "packs/atelier-starter/assets/blouse-front/original-mask.png"
+                    "mask": "packs/atelier-starter/assets/blouse-front-v2/overlay-mask.png"
                   }
                 ],
                 "label": "K (visual preview)",
                 "fitStatus": "provisional-front-visual"
               }
-            }
+            },
+            "mode": "replace-region-v1"
           }
         }
       }

@@ -5,7 +5,7 @@ body:
     id: request
     attributes:
       label: What would you like Persona to do or add?
-      description: Describe it in your own words. Include reference images or links if helpful. All compatible variants are included by default. Do not include private character data.
+      description: Describe it in your own words. Include reference images or links if helpful. All compatible variants are included by default. Size-aware garments require a complete flat fixed torso and independent crisp size overlays. Do not include private character data.
       placeholder: I want a new gothic outfit with a high collar, lace details and three colour options.
     validations:
       required: true

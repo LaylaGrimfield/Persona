@@ -59,12 +59,15 @@ function validate(p,{local=false}={}){
     const c=r.chestLayers;
     if(!c||!rect(c.bounds,W,H)||!c.fixed||!c.sizes||typeof c.sizes!=="object"||Array.isArray(c.sizes)||!Object.hasOwn(c.sizes,"original"))fail("Invalid independent chest registration: "+a.id);
     validateRaster(c.fixed,p,local);
+    if(c.mode!==undefined&&c.mode!=="replace-region-v1")fail("Unknown chest composition mode.");
+    if(c.mode==="replace-region-v1"){const b=c.bounds;if(b.x<r.x||b.y<r.y||b.x+b.width>r.x+r.width||b.y+b.height>r.y+r.height)fail("Replacement chest region must lie inside fixed raster.");}
     if(c.fixed.x!==r.x||c.fixed.y!==r.y||c.fixed.width!==r.width||c.fixed.height!==r.height||c.fixed.src===r.src)fail("Fixed upper must preserve original placement with separately registered artwork.");
     const entries=Object.entries(c.sizes);
     if(entries.length>200||entries.some(([k,v])=>!id(k)||!label(v?.label)))fail("Invalid chest-size options: "+a.id);
     const sources=new Set([c.fixed.src,r.src]);
     for(const [key,asset] of entries){
      validateRaster(asset,p,local);
+     if(c.mode==="replace-region-v1"&&["x","y","width","height"].some(k=>asset[k]!==c.bounds[k]))fail("Replacement chest asset must cover the entire authored chest region.");
      const b=c.bounds;
      if(asset.x<b.x||asset.y<b.y||asset.x+asset.width>b.x+b.width||asset.y+asset.height>b.y+b.height||(sources.has(asset.src)&&!(v==="back"&&c.invariantBack===true&&typeof c.invarianceEvidence==="string"&&c.invarianceEvidence.length>0&&asset.src!==c.fixed.src&&asset.src!==r.src)))fail("Chest layer must use unique artwork entirely inside its chest region: "+a.id+" / "+key);
      sources.add(asset.src);
@@ -110,9 +113,9 @@ function chestPlan(r,size="original"){
  return {layers:[c.fixed,c.sizes[ready?size:"original"]],ready};
 }
 function renderPlan(result,view,size="original"){
- let ready=true;const layers=[];
- for(const a of result.parts){const r=a.views[view];if(a.slot==="upper"||(a.slot==="base"&&r.chestLayers)){const plan=chestPlan(r,size);layers.push(...plan.layers);ready&&=plan.ready;}else layers.push(r);}
- return {layers,ready};
+ let ready=true;const layers=[],replacements=[];
+ for(const a of result.parts){const r=a.views[view];if(a.slot==="upper"||(a.slot==="base"&&r.chestLayers)){const plan=chestPlan(r,size);if(r.chestLayers?.mode==="replace-region-v1")replacements.push(layers.length);layers.push(...plan.layers);ready&&=plan.ready;}else layers.push(r);}
+ return {layers,ready,replacements};
 }
 
 const cache=new Map();
@@ -138,8 +141,8 @@ async function compose(p,raw,view="front",portrait=false,breastSize="original",b
  const result=resolve(p,raw,view,basePreview);if(result.issues.length)fail(result.issues.join("; "));
  if(portrait&&view!=="front")fail("Portrait crop is authored only for front view.");
  const box=portrait?p.canvas.portrait:[0,0,p.canvas.width,p.canvas.height],canvas=document.createElement("canvas");canvas.width=box[2];canvas.height=box[3];const ctx=canvas.getContext("2d");if(!ctx)fail("Canvas unavailable.");
- const {layers,ready}=renderPlan(result,view,breastSize);if(basePreview&&!ready)fail("Requested fitting-base size is not authored.");const images=await Promise.all(layers.map(r=>materialImage(p,result.chosen,r)));
- for(let i=0;i<images.length;i++)ctx.drawImage(images[i],layers[i].x-box[0],layers[i].y-box[1]);
+ const {layers,ready,replacements}=renderPlan(result,view,breastSize);if(basePreview&&!ready)fail("Requested fitting-base size is not authored.");const images=await Promise.all(layers.map(r=>materialImage(p,result.chosen,r)));
+ for(let i=0;i<images.length;i++){const fixed=layers[i];if(replacements.includes(i)){const insert=layers[i+1],garment=document.createElement("canvas");garment.width=fixed.width;garment.height=fixed.height;const gc=garment.getContext("2d");gc.drawImage(images[i],0,0);const x=insert.x-fixed.x,y=insert.y-fixed.y;gc.clearRect(x,y,insert.width,insert.height);gc.drawImage(images[i+1],x,y);ctx.drawImage(garment,fixed.x-box[0],fixed.y-box[1]);i++;}else ctx.drawImage(images[i],fixed.x-box[0],fixed.y-box[1]);}
  return canvas;
 }
 // A single public catalog; registration families stay internal. Never combine
