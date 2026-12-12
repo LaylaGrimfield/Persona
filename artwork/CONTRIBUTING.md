@@ -4,3 +4,5 @@
 
 
 Only Atelier is active. Follow ART_SPEC.md and #10. Use original native 489 × 1521 registered artwork, independent layers, one original plus AA–K per unique upper geometry, reused across all palettes. No Core Anime references, new designs, geometry modifiers or explicit artwork. Preserve existing source files and colour IDs as archival references and palette presets. Author only neutral alpha/shading/material masks, no baked-in colours on any layer. Define coordinated palettes separately, including trim, ink and highlights. Stage unvalidated assets, register actual images and run all checks. No private character data.
+
+All extracted artwork must have missing hidden regions independently reconstructed before production registration; source cutouts with holes are staging only. Follow the run evidence and handoff contract in REQUESTS.md. Report concrete outputs or blockers, not silent success.
