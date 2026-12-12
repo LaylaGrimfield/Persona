@@ -96,7 +96,7 @@ function coverage(p){if(!coverageCache.has(p))coverageCache.set(p,P.audit(p));re
 async function updatePreview(){
  if(workspace!=="studio")return;
  const seq=++previewSerial,c=active(),status=$("layer-status"),full=$("layer-full"),portrait=$("layer-portrait"),views=$("views");
- previewCanvas=portraitCanvas=null;$("layer-png").disabled=$("layer-portrait-png").disabled=true;
+ previewCanvas=portraitCanvas=null;$("layer-png").disabled=$("layer-portrait-png").disabled=true;$("expand-full-body").disabled=true;if($("full-body-dialog").open)$("full-body-dialog").close();
  full.replaceChildren();portrait.replaceChildren();views.replaceChildren();$("coverage").textContent="Artwork coverage";
  $("layer-name").textContent=c?.name||"No character selected";
  if(!c){status.textContent="Create a character to begin.";return;}
@@ -115,7 +115,7 @@ async function updatePreview(){
   if(seq!==previewSerial||workspace!=="studio")return;
   full.replaceChildren(canvas);if(closeup)portrait.replaceChildren(closeup);else portrait.append(e("p","Front portrait only.","empty"));
   previewCanvas=canvas;portraitCanvas=closeup;
-  $("layer-png").disabled=false;$("layer-portrait-png").disabled=!closeup;
+  $("layer-png").disabled=false;$("layer-portrait-png").disabled=!closeup;$("expand-full-body").disabled=false;
   const plan=P.renderPlan(result,d.view,d.breastSize);
   status.textContent=(d.basePreview?"Neutral fitting base · ":"Shared artwork catalog · ")+plan.layers.length+" independent image layers · "+d.view+(plan.ready?"":" · Breast size "+d.breastSize+" pending: showing original artwork");
  }catch(err){if(seq===previewSerial)status.textContent="Artwork could not load: "+err.message;}
@@ -173,7 +173,12 @@ function newCharacter(random=false){
 }
 function exportCanvas(canvas,suffix){if(!canvas)return;canvas.toBlob(blob=>{if(blob)download(nameFile(active()?.name)+"-"+suffix+".png",blob);else alert("PNG export failed.");},"image/png");}
 function setLibraryExpanded(open){const lib=document.querySelector(".library"),toggle=$("library-toggle");lib.classList.toggle("expanded",open);toggle.setAttribute("aria-expanded",String(open));toggle.textContent=open?"Hide library":"Library";}
+function showFullBody(){
+ if(!previewCanvas)return;
+ const dialog=$("full-body-dialog"),host=$("expanded-full-body"),canvas=document.createElement("canvas");canvas.width=previewCanvas.width;canvas.height=previewCanvas.height;canvas.getContext("2d").drawImage(previewCanvas,0,0);host.replaceChildren(canvas);$("full-body-title").textContent=(active()?.name||"Character")+" · Full body";if(!dialog.open)dialog.showModal();
+}
 function init(){
+ $("expand-full-body").onclick=showFullBody;$("close-full-body").onclick=()=>$("full-body-dialog").close();$("full-body-dialog").addEventListener("close",()=>{$("expanded-full-body").replaceChildren();if(!$("expand-full-body").disabled)$("expand-full-body").focus({preventScroll:true});});
  $("library-toggle").onclick=()=>setLibraryExpanded(!document.querySelector(".library").classList.contains("expanded"));
  $("new").onclick=()=>newCharacter(false);$("generate").onclick=()=>newCharacter(true);
  $("duplicate").onclick=()=>{const c=active();if(!c)return;const copy=M.character({...structuredClone(c),id:M.uid(),name:c.name+" (copy)",attachments:c.attachments.map(x=>({...x,id:M.uid()}))});state.characters.push(copy);state.active=copy.id;persist();render();};

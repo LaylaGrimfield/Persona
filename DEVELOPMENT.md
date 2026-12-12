@@ -1,5 +1,9 @@
 # Persona development ledger
 
+## 5.6.1 — expanded full-body viewer
+
+- Full-body preview now has a touch-sized Expand button opening the current rendered character in a viewport-filling native dialog on phones and large overlay on desktop. Preserves native pixels/aspect ratio and current appearance; close or Escape restores compact editing. Added mobile browser regression tests for size, pixels and selection persistence.
+
 ## 5.6.0 — mobile-first editor and commit-based asset tracking
 
 - Compact phone layout, touch-size controls, collapsible character library and production details, persistent live artwork preview, adaptive relationship view and wider-screen layout. Existing IDs, exports and local data retained; added 360px Chromium regression checks.
