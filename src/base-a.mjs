@@ -35,15 +35,16 @@ export function partsFor(view) {
     parts.push({ id, label, sheet, cell, x: canvasSize[0] / 2 + x, y, width, height, angle, depth,
       flip: mirror, group: sheet === "face" ? "face" : "body", ...extra });
   }
-  add("head", "Head", body, 0, [profile ? -14 * direction : 0,30,profile ? 290 : 246,308], 50);
+  add("head", "Head", body, 0, [profile ? -14 * direction : 0,30,profile ? 290 : 246,308], 50, { surface: "skin", tone: "peach" });
 
-  // Overlapping strips sample one continuous surface, so varying the shared tint
-  // or hiding a neighbor never introduces a second, differently shaded garment.
+  // Overlapping strips sample the same continuous skin surface.
   const torso = profile ? 1 : back ? 2 : 0;
   const [sx,sy,sw] = atlases.torso[torso];
   function region(id, label, top, bottom, depth) {
     add(id, label, "torso", torso, [0,280 + top,profile ? 296 : 484,bottom - top], depth,
-      { suit: true, source: [sx,sy + top,sw,bottom - top] });
+      { surface: "skin", tone: "gray",
+        outfitRegion: id === "neck" ? null : id === "pelvis" ? "leggings" : "top",
+        source: [sx,sy + top,sw,bottom - top] });
   }
   region("neck", "Neck", 0,120,44);
   region("shoulders", "Shoulders", 104,272,43);
@@ -70,7 +71,9 @@ export function partsFor(view) {
         const box = [origin - Math.sin(radians) * start, y + Math.cos(radians) * start,
           width, end - start, angle];
         add(id + "-" + side, label + (side === "left" ? " L" : " R"), "limbs", cell, box, depth,
-          { side, limb: kind + "-" + side, flip, far, suit: id !== "hand",
+          { side, limb: kind + "-" + side, flip, far, surface: "skin",
+            tone: id === "hand" || id === "forearm" ? "wrist" : "gray",
+            outfitRegion: id === "hand" || id === "foot" ? null : kind === "arm" ? "top" : "leggings",
             source: [u,v + top,w,bottom - top],
             joint: id === "thigh" ? "pelvis" : id === "upper-arm" ? "shoulders" : null });
       }
@@ -91,20 +94,24 @@ export function partsFor(view) {
     function feature(item, label, cell, front, lateral, depth) {
       const [x,y,w,h] = profile ? lateral : front;
       add(item + "-" + side, label + (side === "left" ? " L" : " R"), "face", cell,
-        [x * (profile ? direction : sign), y,w,h], depth, { side, flip: profile ? !mirror : flip });
+        [x * (profile ? direction : sign), y,w,h], depth, { side, flip: profile ? !mirror : flip, surface: item === "ear" ? "skin" : null, tone: "peach" });
     }
-    feature("ear", "Ear", 6, [106,215,35,64], [12,213,39,68], profile ? 52 : 49);
+    // Base A's eye line sits about 60% of the way from crown to chin.
+    // Bind both profiles and the front to one height, including the eyelids.
+    const eyeY = 214;
+    feature("ear", "Ear", 6, [106,198,35,64], [12,196,39,68], profile ? 52 : 49);
     if (back) continue;
-    feature("sclera", "Eye white", 1, [51,219,57,38], [-98,216,36,37], 52);
-    feature("iris", "Iris", 0, [51,218,37,39], [-105,216,23,36], 53);
-    feature("upper-lash", "Upper lash", 2, [54,214,72,24], [-92,212,51,22], 54);
-    feature("lower-lash", "Lower lash", 3, [54,247,50,12], [-94,244,32,12], 54);
-    feature("crease", "Lid crease", 4, [51,205,49,10], [-94,204,37,9], 54);
-    feature("brow", "Brow", 5, [54,187,59,11], [-99,187,42,10], 54);
+    feature("sclera", "Eye white", 1, [51,eyeY-18,57,38], [-98,eyeY-18,36,37], 52);
+    feature("iris", "Iris", 0, [51,eyeY-19,37,39], [-105,eyeY-18,23,36], 53);
+    feature("upper-lash", "Upper lash", 2, [54,eyeY-23,72,24], [-92,eyeY-22,51,22], 54);
+    feature("lower-lash", "Lower lash", 3, [54,eyeY+10,50,12], [-94,eyeY+10,32,12], 54);
+    feature("crease", "Lid crease", 4, [51,eyeY-32,49,10], [-94,eyeY-31,37,9], 54);
+    feature("brow", "Brow", 5, [54,eyeY-50,59,11], [-99,eyeY-49,42,10], 54);
   }
   if (view === "front") {
-    add("nose", "Nose", "face", 7, [0,261,9,13], 54);
-    add("mouth", "Mouth", "face", 8, [0,287,36,14], 54);
+    // Match the nose and mouth landmarks in the profile silhouette.
+    add("nose", "Nose", "face", 7, [0,251,9,13], 54);
+    add("mouth", "Mouth", "face", 8, [0,277,36,14], 54);
   }
   return parts;
 }

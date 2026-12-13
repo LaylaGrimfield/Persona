@@ -142,3 +142,20 @@ test("every registered region stays inside its source and overlaps its neighbors
     }
   }
 });
+
+test("front and profile eye layers share the reference eye line", () => {
+  const centerY = part => part.y + part.height / 2;
+  for (const view of ["front", "left", "right"]) {
+    const parts = Object.fromEntries(partsFor(view).map(part => [part.id, part]));
+    for (const side of view === "front" ? sides : [view]) {
+      const feature = id => parts[id + "-" + side];
+      const eye = centerY(feature("iris"));
+      const ratio = (eye - parts.head.y) / parts.head.height;
+      assert.ok(Math.abs(ratio - 0.60) < 0.01, view + " eye line");
+      assert.ok(Math.abs(eye - centerY(feature("sclera"))) <= 1);
+      const order = ["brow", "crease", "upper-lash", "iris", "lower-lash"].map(id => centerY(feature(id)));
+      assert.deepEqual(order, [...order].sort((a,b) => a - b));
+      assert.ok(Math.abs(eye - feature("ear").y - 17) <= 2);
+    }
+  }
+});

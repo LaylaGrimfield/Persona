@@ -17,13 +17,15 @@ Keep one set of equipped parts and visibility choices. A view change only change
 
 Register transparent components to a common frame with matching landmarks for each view. Preserve their offsets and scale in individual and composite exports. Finalize canonical IDs and topology at approval. The [Phase 1](design-constraints.md#phase-1) artwork is under review.
 
+Use the [shared skin and outfit masks](asset-contract.md#skin-and-outfit-masks) in all views. Verify that changing the skin tone or optional clothing preserves the silhouette and registration. Check the wrists and ankles in the assembled view and in isolation.
+
 The geometry lab uses a provisional front SVG viewBox of `0 0 600 850`, origin upper left and centerline x=300. Its design units have no physical scale. The preview crops unused horizontal space. The older SVG and the 340 × 1220 reference extraction use screen-based side labels. Map those explicitly to anatomy when comparing a front reference. Keep their original IDs for compatibility. Their coordinates do not establish production geometry.
 
 ## Geometry lab regions
 - head, neck/shoulders, left and right arms, legs, lower torso, localized chest region.
 - The front torso outline is a continuous closed path; the chest panel shares the exact side curves with that outline. It joins invariant axilla and underbust endpoints. Reference keys change width, control-point bulge and lower curvature independently of all other regions.
 - Future morphs (height, waist, hips, limbs, facial geometry) need their own declared region and propagation rules. Shared anchors may only change for explicitly authorized parameters; test all combinations before approval.
-- Future skin/material rendering must share the same color pipeline and edge/occlusion rules. No arbitrary PNG stretching.
+- Keep shared surface coordinates through deformation. Avoid arbitrary PNG stretching.
 
 ## Asset contract proposal
 See the normative [asset contract](asset-contract.md) for type-specific metadata. Each reference key must preserve topology and boundary anchors. Missing compatibility within the supported domain blocks release. Never silently distort or accept permanent fit exclusions. Production artwork requires approval of the front, back and both profiles.

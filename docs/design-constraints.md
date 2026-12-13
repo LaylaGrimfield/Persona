@@ -6,7 +6,8 @@ Follow these owner decisions when creating or reviewing assets. The [six referen
 
 - [#116](https://github.com/LaylaGrimfield/Persona/issues/116) establishes one extensible humanoid foundation, the smallest independently reusable parts, and fitted clothing through shared surfaces and masks.
 - [#117](https://github.com/LaylaGrimfield/Persona/issues/117) selects **Option A — Balanced Modular Base**. Preserve the adult feminine 2.5D anime silhouette, balanced proportions, relaxed stance, neutral expression and independent motion regions. Approximately 7½ heads is an artistic guide. Exact geometry, topology, measurements and production artwork await approval.
-- [#118](https://github.com/LaylaGrimfield/Persona/issues/118) sets the nearly flat **EU AA neutral at chest morph 0**, overriding illustrated volume. Use the revised gray matte suit. Larger sizes require independent additive changes from neutral. Keep the thorax, shoulders, arms and unrelated anchors invariant. Preserve existing explicit v1 recipe values and AA–L diagnostic mappings.
+- [#118](https://github.com/LaylaGrimfield/Persona/issues/118) sets the nearly flat **EU AA neutral at chest morph 0**, overriding illustrated volume. Larger sizes require independent additive changes from neutral. Keep the thorax, shoulders, arms and unrelated anchors invariant. Preserve existing explicit v1 recipe values and AA–L diagnostic mappings.
+- The owner clarified that **gray represents shading only** on the supplied sheets and review atlases. Base A starts with one skin material across all anatomical surfaces and no clothing. Preserve the PNG silhouette alpha. On load and reset, use skin tone `#fae1d8` and **Outfit → None**. Follow the [skin and outfit masks](asset-contract.md#skin-and-outfit-masks) for optional clothing.
 
 ## Phase 1
 
@@ -14,7 +15,7 @@ The [owner's update to #122](https://github.com/LaylaGrimfield/Persona/issues/12
 
 1. Reuse the tracked work for head and scalp, ears and iris (#123–125), hands and feet (#126–127), neck through pelvis (#128–132), limb segments (#133–136) and facial details (#137–142). Preserve separate facial features and hidden coverage at joins.
 2. Keep anatomical identity across views. Verify that a missing left arm stays missing and the right arm stays present when turning. Follow the [view convention](mannequin-contract.md#anatomical-identity) for every paired part.
-3. Review shared tint and coverage across seams, mobile inspection, solo and restore, native pixels and transparent exports. Check each view assembled and each component in isolation. Record missing coverage, fit failures and approval status.
+3. Check skin continuity and optional clothing coverage across seams. Review mobile inspection, solo and restore, native pixels and transparent exports. Check each view assembled and each component in isolation. Record missing coverage, fit failures and approval status.
 
 **Review remains open.** Keep new assets separate from the [18 extracted front cutouts](../assets/base-a/README.md) and diagnostic SVGs. Neither the old pixels nor a successful render establishes anatomy, motion, rig or production approval.
 

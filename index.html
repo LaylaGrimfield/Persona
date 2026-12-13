@@ -39,7 +39,6 @@
     <div class="views">
       <div id="view" role="group" aria-label="View from"></div>
       <label>Parts <select id="group"><option value="body">Body</option><option value="face">Face</option></select></label>
-      <label>Suit tint <input type="color" id="tint" value="#ffffff"></label>
       <button id="reset">Reset</button>
     </div>
     <div class="limbs" id="limbs">
@@ -48,6 +47,29 @@
       <label><input type="checkbox" value="arm-right" checked> Right arm</label>
       <label><input type="checkbox" value="leg-left" checked> Left leg</label>
       <label><input type="checkbox" value="leg-right" checked> Right leg</label>
+    </div>
+    <div class="materials" id="materials">
+      <fieldset>
+        <legend>Skin</legend>
+        <select id="skin" aria-label="Skin tone"></select>
+        <span id="skinSample" aria-hidden="true"></span>
+        <label id="customControl" hidden>Color <input type="color" id="customSkin" aria-label="Custom skin color"></label>
+      </fieldset>
+      <fieldset>
+        <legend>Outfit</legend>
+        <select id="outfit" aria-label="Outfit overlay">
+          <option value="none">None</option>
+          <option value="top">Top</option>
+          <option value="leggings">Leggings</option>
+          <option value="both">Top and leggings</option>
+        </select>
+        <div id="outfitControls" hidden>
+          <label>Color <input type="color" id="tint" aria-label="Outfit color"></label>
+          <label>Opacity <input type="range" min="0" max="100" id="outfitAlpha" aria-label="Outfit opacity">
+            <output for="outfitAlpha" id="outfitValue"></output>
+          </label>
+        </div>
+      </fieldset>
     </div>
     <div class="workspace">
       <section class="panel stage">
@@ -101,7 +123,7 @@
           <dt>Character</dt><dd>Adult feminine · 2.5D anime</dd>
           <dt>Target ratio</dt><dd>≈ 7.5 heads</dd>
           <dt>Neutral target</dt><dd>EU AA · zero morph</dd>
-          <dt>Surface</dt><dd>Matte gray bodysuit</dd>
+          <dt>Surface</dt><dd>Shared skin material</dd>
         </dl>
       </section>
     </div>
@@ -116,7 +138,7 @@
   <dialog id="inspection" aria-labelledby="inspect-title">
     <form method="dialog"><h3 id="inspect-title"></h3><button>Close</button></form>
     <div class="grid" id="pixels"></div>
-    <p>100% · Source sprite · Downloads retain the full registration canvas.</p>
+    <p>100% · Material preview · Downloads retain the full registration canvas.</p>
   </dialog>
   <script type="module" src="./src/preview.mjs"></script>
 </body>

@@ -6,7 +6,11 @@ Use the six owner-supplied sheets alongside the [design lock](design-constraints
 
 **Candidate A — Balanced Modular Base** records the selection in #117. Aim for an adult feminine anime silhouette, roughly 7½ heads tall, with moderate leg length, a balanced torso and stable shoulder and hip landmarks. The selection scores, slider ranges and illustrated B setting are historical examples.
 
-**Persona Base A — Balanced Modular Base** supersedes the earlier outfit and chest. Follow #118 even where the illustration suggests more volume. Start nearly flat at EU AA, morph **0**. Keep the stance upright, feet together, arms slightly clear of the torso and hands relaxed. Use a bare scalp, calm forward gaze, fine contours and soft shading. The pale gray, high-neck, long-sleeved matte suit follows the body through shared coverage and tint. Leave the head and hands exposed. Match height, landmarks, colors and identity in the [four neutral views](mannequin-contract.md#anatomical-identity). Check the profile silhouettes independently for mirrored details or swapped limbs.
+**Persona Base A — Balanced Modular Base** sets the revised appearance. Follow #118 even where the illustration suggests more volume. Start nearly flat at EU AA, morph **0**. Keep the stance upright, feet together, arms slightly clear of the torso and hands relaxed. Use a bare scalp, calm forward gaze, fine contours and soft shading. Match height, landmarks, colors and identity in the [four neutral views](mannequin-contract.md#anatomical-identity). Check the profile silhouettes independently for mirrored details or swapped limbs.
+
+In the neutral pose, place the eye centers about 60% of the way from crown to chin. Check the front and both profiles at the same scale. Keep the brows, lid creases, lashes, eye whites and irises aligned when adjusting the eye line.
+
+Read gray on the sheets and atlases as shading only. Inspect the base with **Outfit → None** first. The same skin tone should continue from head to feet, including the ears and the transition from forearm to hand. Then check the [optional clothing masks](asset-contract.md#skin-and-outfit-masks) at full and partial opacity.
 
 ## Inspection
 
@@ -14,7 +18,7 @@ Use the six owner-supplied sheets alongside the [design lock](design-constraints
 
 Group the scalp, neck, shoulders, chest, abdomen and pelvis together. Pair upper arms, forearms, hands, thighs, lower legs and feet with distinct left and right controls. Give eyes, brows, mouth, ears and facial overlays independent layers in the masters. Show visibility, solo, restore, detail inspection and region highlighting. Keep inspection marks out of transparent exports.
 
-For [#122](https://github.com/LaylaGrimfield/Persona/issues/122#issuecomment-7658896303), inspect each master at native resolution and assembled. Check registration, edge halos, shading continuity and hidden overlap at joints. Compare assembled front and back at the same scale. In each profile, inspect the far limb separately so occlusion cannot hide a missing part. Test tint and coverage across seams. The [18 reference cutouts](../assets/base-a/README.md) have a merged face, unverified chest and no hidden overlap. Keep those limitations visible until reviewed masters replace them.
+For [#122](https://github.com/LaylaGrimfield/Persona/issues/122#issuecomment-7658896303), inspect each master at native resolution and assembled. Check registration, edge halos, shading continuity and hidden overlap at joints. Compare assembled front and back at the same scale. In each profile, inspect the far limb separately so occlusion cannot hide a missing part. The [18 reference cutouts](../assets/base-a/README.md) have a merged face, unverified chest and no hidden overlap. Keep those limitations visible until reviewed masters replace them.
 
 ## Expansion
 

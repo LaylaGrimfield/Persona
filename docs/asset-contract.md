@@ -22,6 +22,16 @@
 ## Proposed data model
 Each reusable component must have stable asset ID, asset/schema version, license/provenance, canonical mannequin version, category ID, slot/region bindings, view mappings, attachment IDs, palette/material channels, coverage and occlusion masks where applicable, draw-order constraints, dependencies, supported parameter domain, deformation binding and reference shape keys if required. Each type declares only relevant fields. Source textures and masks use the shared geometry’s surface coordinates. Symmetric pairs may share mirrored source artwork. Give each side a distinct anatomical instance binding, including its own visibility, placement, pivot and inherited attachments. Preserve asymmetry in markings, materials and accessories.
 
+## Skin and outfit masks
+
+Bind the head, ears, neck, torso, arms, hands, legs and feet to one skin material. Keep the original PNG alpha as the silhouette mask. Preserve shading and the colors of the independent eye, brow and mouth layers. Skin has no opacity control. Offer seven tones and show the color picker only for **Custom**. Use `#fae1d8` and **Outfit → None** on load and reset.
+
+Gray in the reference sheets and source atlases supplies shading only. Normalize the gray and peach source colors to the same skin tone. Sample the shared wrist coordinates in both forearm and hand crops so the overlap receives the same treatment.
+
+Apply optional clothing through region masks on the existing geometry. **Top** covers the shoulders, chest, abdomen and arms down to the wrists. **Leggings** covers the pelvis and legs down to the ankles. **Top and leggings** combines both masks. The overlay has its own color and opacity. Opacity controls how much skin shows through and leaves silhouette alpha unchanged. At zero opacity the result must match **None**.
+
+Use the same settings for all four views, thumbnails, inspection and PNG exports. See the [material renderer](../src/materials.mjs) and [mask tests](../tests/materials.test.mjs).
+
 ## Four-view bindings
 
 Map one logical component to front, back, left profile and right profile according to the [anatomical convention](mannequin-contract.md#anatomical-identity). Resolve registration, coverage, draw order and clipping per view. A component may be fully occluded in a view. Distinguish that case from an absent asset or missing view mapping. When the character lacks a limb, omit its dependent parts and attachments from every view and export. Never substitute its opposite.

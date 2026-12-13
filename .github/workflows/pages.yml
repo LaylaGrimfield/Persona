@@ -60,3 +60,25 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify published Persona version and inspector
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          site="${PAGE_URL%/}"
+          fetch() {
+            curl --fail --silent --show-error --location --max-time 15 "$site/$1?revision=$GITHUB_SHA"
+          }
+          for attempt in {1..12}; do
+            if [[ "$(fetch version.txt)" == "$GITHUB_SHA" ]] &&
+               fetch index.html > "$RUNNER_TEMP/persona.html" &&
+               grep -q 'src/preview.mjs' "$RUNNER_TEMP/persona.html" &&
+               grep -q '<select id="skin"' "$RUNNER_TEMP/persona.html" &&
+               grep -q 'id="customSkin"' "$RUNNER_TEMP/persona.html" &&
+               fetch src/materials.mjs > /dev/null; then
+              echo "Verified $GITHUB_SHA on $site"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::Could not verify the deployed revision at $site"
+          exit 1

@@ -16,7 +16,13 @@
   border-color: var(--teal);
   box-shadow: inset 0 -2px var(--mint);
 }
-#tint {
+#skinSample {
+  width: 32px;
+  height: 24px;
+  border: 1px solid #14343d45;
+  border-radius: 6px;
+}
+.materials input[type=color] {
   cursor: pointer;
   padding: 1px;
   border: 1px solid var(--edge);
@@ -32,7 +38,7 @@
 
 @media (min-width: 1160px) {
   main { display: grid; grid-template-columns: 1fr auto; column-gap: 24px }
-  .title, .workspace, aside { grid-column: 1 / -1 }
+  .title, .workspace, .materials, aside { grid-column: 1 / -1 }
   .limbs { padding-left: 24px; border-left: 1px solid var(--edge) }
 }
 @media (max-width: 700px) {
@@ -48,3 +54,35 @@
 }
 
 #sheet { white-space: nowrap; flex-shrink: 0 }
+
+.materials {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: var(--paper);
+  margin-top: 10px;
+  padding: 5px 0;
+  font-size: 13px;
+}
+#outfitControls { display:flex; flex:1; min-width:0; align-items:center; gap:12px }
+.materials fieldset { display: flex; align-items: center; padding: 0 16px; gap: 20px }
+.materials fieldset + fieldset { border-left: 1px solid var(--line) }
+.materials legend { float: left; color: var(--teal); font-weight: bold; width: 40px }
+.materials label { display: flex; align-items: center; gap: 8px; min-height: 36px }
+#outfitControls label:last-child { flex: 1; min-width: 0 }
+.materials input[type=range] { width: 100%; min-width: 40px; accent-color: var(--teal); cursor: pointer }
+.materials output { min-width: 4ch; text-align: right; font-variant-numeric: tabular-nums }
+@media (max-width: 1040px) {
+  .materials { grid-template-columns: 1fr; font-size: 12px }
+  .materials fieldset { padding: 2px 8px; gap: 8px }
+  .materials fieldset + fieldset { border-left: 0; border-top: 1px solid var(--line) }
+  .materials label { gap: 4px }
+  .materials legend { width: 29px }
+  .materials input[type=color] { width: 35px }
+}
+
+@media (max-width: 540px) {
+  .materials fieldset { flex-wrap: wrap }
+  #outfitControls { flex-basis: 100%; padding-left: 37px; gap: 8px }
+}

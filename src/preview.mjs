@@ -1,4 +1,5 @@
 import { atlases, canvasSize, partsFor, views, visibleParts } from "./base-a.mjs";
+import { defaults, palette, paint, skinTones } from "./materials.mjs";
 
 const $ = id => document.getElementById(id);
 const art = $("art");
@@ -8,6 +9,7 @@ const images = {};
 let view = "front";
 let parts;
 let selected;
+let colors;
 const tiles = new Map();
 
 async function load(sheet) {
@@ -22,23 +24,30 @@ async function load(sheet) {
 }
 
 // Extract only for display. The source rectangles and registration stay unchanged.
-function sprite(part) {
+function makeSprite(part) {
   const rect = part.source ?? atlases[part.sheet][part.cell];
   const canvas = document.createElement("canvas");
-  canvas.width = rect[2];
-  canvas.height = rect[3];
-  const ctx = canvas.getContext("2d");
+  const width = canvas.width = rect[2];
+  const height = canvas.height = rect[3];
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
   if (part.flip) {
-    ctx.translate(canvas.width, 0);
+    ctx.translate(width, 0);
     ctx.scale(-1, 1);
   }
-  ctx.drawImage(images[part.sheet], ...rect, 0, 0, canvas.width, canvas.height);
-  if (part.suit && $("tint").value !== "#ffffff") {
-    ctx.globalCompositeOperation = "source-atop";
-    ctx.globalAlpha = 0.55;
-    ctx.fillStyle = $("tint").value;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(images[part.sheet], ...rect, 0, 0, width, height);
+  part.image = canvas;
+  if (part.surface === "skin") {
+    const data = ctx.getImageData(0, 0, width, height);
+    paint(data.data, width, part, colors);
+    ctx.putImageData(data, 0, 0);
   }
+}
+
+function copy(source) {
+  const canvas = document.createElement("canvas");
+  canvas.width = source.width;
+  canvas.height = source.height;
+  canvas.getContext("2d").drawImage(source, 0, 0);
   return canvas;
 }
 
@@ -46,14 +55,13 @@ function sprite(part) {
 // Solo inspection retains the complete sprite, including the overlap.
 function joinedImage(part) {
   if (!part.joined) {
-    const canvas = sprite(part);
+    const canvas = copy(part.image);
     const ctx = canvas.getContext("2d");
     const hip = part.joint === "pelvis";
     const fade = ctx.createLinearGradient(0, hip ? 44 : 25, 0, hip ? 110 : 98);
     fade.addColorStop(0, "transparent");
     fade.addColorStop(1, "black");
     ctx.globalCompositeOperation = "destination-in";
-    ctx.globalAlpha = 1;
     ctx.fillStyle = fade;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     part.joined = canvas;
@@ -73,7 +81,8 @@ function assemble(canvas, layers, highlight = false) {
       ctx.shadowBlur = 32;
     }
     const joined = part.joint && !part.far && layers.some(p => p.id === part.joint);
-    ctx.drawImage(joined ? joinedImage(part) : part.image, -part.width / 2, 0, part.width, part.height);
+    const image = joined ? joinedImage(part) : part.image;
+    ctx.drawImage(image, -part.width / 2, 0, part.width, part.height);
     ctx.restore();
   }
 }
@@ -123,7 +132,7 @@ function render() {
   $("visible").checked = layers.includes(selected);
   $("solo").checked = !!state.solo;
   $("visible").disabled = $("solo").disabled = $("save").disabled = state.omitted.has(selected.limb);
-  $("detail").replaceChildren(sprite(selected));
+  $("detail").replaceChildren(copy(selected.image));
 }
 
 function toggle(part) {
@@ -162,7 +171,7 @@ function showGroup() {
 
 function projection(name) {
   const layers = partsFor(name);
-  for (const part of layers) part.image = sprite(part);
+  for (const part of layers) makeSprite(part);
   return layers;
 }
 
@@ -174,7 +183,25 @@ function showView(name) {
   showGroup();
 }
 
+function readMaterials() {
+  const custom = $("skin").value === "custom";
+  const skin = custom ? $("customSkin").value : $("skin").value;
+  $("customControl").hidden = !custom;
+  $("skinSample").hidden = custom;
+  $("skinSample").style.backgroundColor = skin;
+  const outfit = {
+    region: $("outfit").value,
+    color: $("tint").value,
+    alpha: $("outfitAlpha").valueAsNumber / 100,
+  };
+  $("outfitValue").value = $("outfitAlpha").value + "%";
+  $("outfitControls").hidden = outfit.region === "none";
+  colors = palette({ skin, outfit });
+}
+
 function setup() {
+  for (const [label, color] of skinTones) $("skin").add(new Option(label, color));
+  $("skin").add(new Option("Custom", "custom"));
   for (const name of views) {
     const button = document.createElement("button");
     button.textContent = name[0].toUpperCase() + name.slice(1);
@@ -183,7 +210,12 @@ function setup() {
     $("view").append(button);
   }
   $("group").onchange = showGroup;
-  $("tint").oninput = () => showView(view);
+  for (const control of $("materials").querySelectorAll("input, select")) {
+    control.oninput = () => {
+      readMaterials();
+      showView(view);
+    };
+  }
   $("limbs").onchange = ({ target }) => {
     if (target.checked) state.omitted.delete(target.value);
     else state.omitted.add(target.value);
@@ -195,7 +227,11 @@ function setup() {
     state.hidden.clear();
     state.solo = null;
     for (const check of $("limbs").querySelectorAll("input")) check.checked = true;
-    $("tint").value = "#ffffff";
+    $("outfit").value = defaults.outfit.region;
+    $("tint").value = defaults.outfit.color;
+    $("skin").value = $("customSkin").value = defaults.skin;
+    $("outfitAlpha").value = defaults.outfit.alpha * 100;
+    readMaterials();
     $("group").value = "body";
     $("checker").checked = $("highlight").checked = false;
     $("canvas").classList.remove("checker");
@@ -215,7 +251,7 @@ function setup() {
   };
   $("inspect").onclick = () => {
     $("inspect-title").textContent = selected.label + " · " + view;
-    $("pixels").replaceChildren(sprite(selected));
+    $("pixels").replaceChildren(copy(selected.image));
     $("inspection").showModal();
   };
   $("save").onclick = () => download(view + "-" + selected.id, [[selected]]);
