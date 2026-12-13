@@ -137,6 +137,11 @@ test("every registered region stays inside its source and overlaps its neighbors
         const along = dy * Math.cos(angle) - dx * Math.sin(angle);
         assert.ok(Math.abs(across) < 0.01, joint + " shifted off axis");
         assert.ok(along > 0 && along < a.height, joint + " lost its canvas overlap");
+        if (b.limb) {
+          assert.equal(b.overlap.id, a.id);
+          assert.ok(Math.abs(a.height - along - b.overlap.height) < .01, joint);
+          assert.ok(b.overlap.height >= 1 && b.overlap.height < b.height);
+        }
         assert.ok(a.source[1] + a.source[3] > b.source[1], joint + " lost its source overlap");
       }
     }

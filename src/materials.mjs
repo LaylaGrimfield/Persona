@@ -14,12 +14,14 @@ export const defaults = {
   outfit: { region: "none", color: "#367975", alpha: 1 },
 };
 
+const wristRow = part => part.cell === 1 ? 827 : 822;
+
 // Normalize the two source palettes, independently of any clothing selection.
 // Wrist pixels occur in both hand and forearm crops, so use atlas coordinates.
 export function grayWeight(part, row, red, blue) {
   if (part.tone !== "wrist") return part.tone === "gray" ? 1 : 0;
   const y = part.source[1] + row;
-  const edge = part.cell === 1 ? 827 : 822;
+  const edge = wristRow(part);
   if (y < edge - 4) return 1;
   if (y > edge + 3) return 0;
   return Math.max(0, Math.min(1, (24 - (red - blue)) / 19));
@@ -64,6 +66,31 @@ export function paint(pixels, width, part, colors) {
     for (let k = 0; k < 3; k++) {
       const { source, target, contrast } = entry[k];
       pixels[i + k] = target + (pixels[i + k] - source) * contrast;
+    }
+  }
+  if (part.tone === "wrist") softenWrist(pixels, width, part, table[0]);
+}
+
+// The atlas changes palette at a dark line through both wrist crops. Taper
+// the interior to the same midtone there, retaining the actual silhouette,
+// edge shading and the separate sleeve color when a top is selected.
+function softenWrist(pixels, width, part, channels) {
+  const edge = wristRow(part) - part.source[1];
+  const height = pixels.length / (4 * width);
+  const mid = channels.map(({ target }) => target * .98);
+  for (let y = Math.max(0, edge - 10); y < Math.min(height, edge + 10); y++) {
+    const row = y * width;
+    let left = 0, right = width - 1;
+    while (left < right && pixels[4 * (row + left) + 3] < 128) left++;
+    while (right > left && pixels[4 * (row + right) + 3] < 128) right--;
+    const weight = Math.min(1, (10 - Math.abs(y - edge)) / 6);
+    for (let x = left + 1; x < right; x++) {
+      const i = 4 * (row + x);
+      const distance = Math.min(x - left, right - x);
+      const light = 1 - .22 * Math.exp(-distance / 4);
+      for (let k = 0; k < 3; k++) {
+        pixels[i + k] += (mid[k] * light - pixels[i + k]) * weight;
+      }
     }
   }
 }

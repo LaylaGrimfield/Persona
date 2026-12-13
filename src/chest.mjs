@@ -29,16 +29,16 @@ function gradient(fill, stops) {
 
 // Work in the same grayscale as the torso atlas. The shared material pass
 // subsequently supplies the skin or fitted top color, leaving alpha intact.
-function shade(ctx, contour, x, y, radius, bottom, stroke) {
+function shade(ctx, surface, x, y, radius, bottom, stroke, contour = surface) {
   ctx.fillStyle = gradient(ctx.createRadialGradient(x, y, 0, x, y, radius), [
     [0, "#d5d5d5"], [.33, "#cdcdcd"], [.67, "#c8c8c8"], [1, "#bfbfbf"],
   ]);
-  ctx.fill(contour);
+  ctx.fill(surface);
   ctx.fillStyle = gradient(ctx.createLinearGradient(0, y, 0, bottom), [
     [0, "rgba(60,60,60,0)"], [.48, "rgba(60,60,60,.02)"],
     [.84, "rgba(60,60,60,.16)"], [.96, "rgba(60,60,60,.24)"], [1, "rgba(60,60,60,.19)"],
   ]);
-  ctx.fill(contour);
+  ctx.fill(surface);
   ctx.lineWidth = 1.4;
   ctx.strokeStyle = stroke;
   ctx.stroke(contour);
@@ -47,14 +47,18 @@ function shade(ctx, contour, x, y, radius, bottom, stroke) {
 function front(ctx, shape, t) {
   const { span, apex, bottom } = shape;
   const center = span * .49;
-  const gap = 11 * (1 - t);
   const depth = bottom - apex;
+  const fold = apex + .42 * depth * (1 - t);
   const contour = new Path2D();
-  contour.moveTo(132, 478);
-  contour.bezierCurveTo(139, 516, span, apex - depth * .80, span, apex);
+  // Follow the armhole tangent into the side of the chest.
+  contour.moveTo(137, 478);
+  contour.bezierCurveTo(134 + 24 * t * (1 - t), 539 + 18 * t, span, apex - depth * .62, span, apex);
   contour.bezierCurveTo(span, apex + depth * .57, span * .77, bottom, center, bottom);
-  contour.bezierCurveTo(span * .22, bottom, gap, apex + depth * .53, gap, apex);
-  contour.bezierCurveTo(gap, apex - depth * .78, 40, 510, 65, 478);
+  contour.bezierCurveTo(span * .22, bottom, 0, fold + .53 * (bottom - fold), 0, fold);
+  // Join the halves on the midline above the fold. A diagonal closing
+  // edge would leave a V-shaped cut through the sternum at larger sizes.
+  const surface = new Path2D(contour);
+  surface.lineTo(0, 478);
   for (const side of [-1, 1]) {
     ctx.save();
     ctx.translate(400, 0);
@@ -66,12 +70,26 @@ function front(ctx, shape, t) {
       [.45, "rgba(80,80,80," + (.10 + .30 * t) + ")"],
       [1, "rgba(80,80,80," + (.25 + .42 * t) + ")"],
     ]);
-    shade(ctx, contour, center - 7, apex - depth * .28, depth + 42, bottom, edge);
+    shade(ctx, surface, center - 7, apex - depth * .28, depth + 42, bottom, edge, contour);
+    // Soften the transition between the two highlights.
+    ctx.clip(surface);
+    ctx.translate(0, fold);
+    ctx.scale(.42, 1);
+    ctx.fillStyle = gradient(ctx.createRadialGradient(0, 0, 0, 0, 0, depth), [
+      [0, "rgba(80,80,80," + (.035 + .12 * t) + ")"],
+      [.45, "rgba(80,80,80," + .045 * t + ")"],
+      [1, "rgba(80,80,80,0)"],
+    ]);
+    ctx.fillRect(0, -depth, depth, depth * 2);
     ctx.restore();
   }
   ctx.globalCompositeOperation = "destination-in";
   ctx.fillStyle = gradient(ctx.createLinearGradient(0, 478, 0, 554), [
     [0, "transparent"], [.45, "rgba(0,0,0,.32)"], [1, "black"],
+  ]);
+  ctx.fillRect(0, 430, 800, 380);
+  ctx.fillStyle = gradient(ctx.createRadialGradient(400, 480, 0, 400, 480, apex - 480), [
+    [0, "transparent"], [.45, "rgba(0,0,0,.08)"], [.92, "black"],
   ]);
   ctx.fillRect(0, 430, 800, 380);
 }

@@ -1,3 +1,4 @@
+import { blendJoint, registerJoint } from "./joins.mjs";
 import { chestSurface } from "./chest.mjs";
 import { EU_CUPS, cupToMorph, morphToCup } from "./recipes.mjs";
 import { atlases, canvasSize, partsFor, views, visibleParts } from "./base-a.mjs";
@@ -79,13 +80,10 @@ function joinedImage(part) {
   if (!part.joined) {
     const canvas = copy(part.image);
     const ctx = canvas.getContext("2d");
-    const hip = part.joint === "pelvis";
-    const fade = ctx.createLinearGradient(0, hip ? 44 : 25, 0, hip ? 110 : 98);
-    fade.addColorStop(0, "transparent");
-    fade.addColorStop(1, "black");
-    ctx.globalCompositeOperation = "destination-in";
-    ctx.fillStyle = fade;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    registerJoint(ctx, part);
+    const data = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    blendJoint(data.data, canvas.width, part);
+    ctx.putImageData(data, 0, 0);
     part.joined = canvas;
   }
   return part.joined;
@@ -106,7 +104,13 @@ function assemble(canvas, layers, highlight = false) {
     }
     const joined = part.joint && !part.far && layers.some(p => p.id === part.joint);
     const image = joined ? joinedImage(part) : part.image;
-    ctx.drawImage(image, -part.width / 2, 0, part.width, part.height);
+    // Elbows, knees, wrists and ankles share a source strip. Keep one pixel
+    // of bleed for rotation so overlapping edges do not draw a second outline.
+    const inset = part.overlap && layers.some(p => p.id === part.overlap.id)
+      ? part.overlap.height - 1 : 0;
+    const sourceTop = inset * image.height / part.height;
+    ctx.drawImage(image, 0, sourceTop, image.width, image.height - sourceTop,
+      -part.width / 2, inset, part.width, part.height - inset);
     ctx.restore();
   }
 }

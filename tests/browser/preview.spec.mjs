@@ -103,6 +103,35 @@ for (const limb of ["arm-left", "arm-right", "leg-left", "leg-right"]) {
   });
 }
 
+test("shoulder and hip joins release their overlap when either part is isolated", async ({ page }) => {
+  const toggle = name => page.getByRole("button", { name: "Show " + name, exact: true }).click();
+  for (const view of views) {
+    await turn(page, view);
+    const side = view === "right" ? "right" : "left";
+    for (const [parent, child, kind] of [["Shoulders", "Upper arm", "arm"], ["Pelvis", "Thigh", "leg"]]) {
+      const name = child + (side === "left" ? " L" : " R");
+      const limb = page.locator('#limbs [value="' + kind + "-" + side + '"]');
+      await page.click("#none");
+      await toggle(parent);
+      const parentOnly = await frames(page);
+      await toggle(name);
+      const joined = await frames(page);
+      expect(joined, view + " " + name).not.toEqual(parentOnly);
+
+      await page.getByRole("button", { name, exact: true }).click();
+      await page.check("#solo");
+      const childOnly = await frames(page);
+      expect(childOnly).not.toEqual(joined);
+      await limb.uncheck();
+      expect(await frames(page)).toEqual(parentOnly);
+      await limb.check();
+      expect(await frames(page)).toEqual(joined);
+      await toggle(parent);
+      expect(await frames(page)).toEqual(childOnly);
+    }
+  }
+});
+
 test("AA–L morph persists across views and exports with a fitted top", async ({ page }) => {
   const cup = page.locator("#cup");
   const size = page.locator("#size");
@@ -127,6 +156,14 @@ test("AA–L morph persists across views and exports with a fitted top", async (
   const middle = await frames(page);
   expect(middle).not.toEqual(neutral.front);
   await cup.selectOption("L");
+  // The added surface must blend across the sternum before the flat atlas
+  // strip starts at y=536. The former triangular cut left this band empty.
+  const chest = page.locator(".tile .select").filter({ hasText: /^Chest$/ }).locator("canvas");
+  const continuous = await chest.evaluate(canvas => {
+    const band = canvas.getContext("2d").getImageData(canvas.width / 2 - 20, 80, 40, 4);
+    return band.data.every((byte, i) => i % 4 !== 3 || byte > 0);
+  });
+  expect(continuous).toBe(true);
   const expected = [];
   for (const view of views) {
     await turn(page, view);

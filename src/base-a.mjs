@@ -67,6 +67,7 @@ export function partsFor(view) {
       const origin = profile ? direction * (x - (far ? 10 : 0)) : sign * x;
       const angle = tilt * (profile ? direction : -sign);
       const radians = angle * Math.PI / 180;
+      let previous;
       for (const [id,label,top,bottom,start,end,depth] of regions) {
         const box = [origin - Math.sin(radians) * start, y + Math.cos(radians) * start,
           width, end - start, angle];
@@ -75,7 +76,9 @@ export function partsFor(view) {
             tone: id === "hand" || id === "forearm" ? "wrist" : "gray",
             outfitRegion: id === "hand" || id === "foot" ? null : kind === "arm" ? "top" : "leggings",
             source: [u,v + top,w,bottom - top],
+            overlap: previous && { id: previous.id, height: previous.end - start },
             joint: id === "thigh" ? "pelvis" : id === "upper-arm" ? "shoulders" : null });
+        previous = { id: id + "-" + side, end };
       }
     }
     const wrist = profile ? 677 : 673;
