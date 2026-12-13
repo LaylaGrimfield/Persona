@@ -261,6 +261,9 @@ function chooseOutfit(id) {
   const look = findOutfit(id);
   const fitted = colors.region !== "none";
   if (look) {
+    // Reveal a newly equipped outfit. The original overlays only recolor
+    // existing parts, so keep the selected body part isolated for those.
+    state.solo = null;
     $("tint").value = look.main;
     $("contrast").value = look.secondary;
   }
@@ -269,7 +272,6 @@ function chooseOutfit(id) {
   $("contrastControl").hidden = !look;
   if (!look && $("group").value === "outfit") $("group").value = "body";
   for (const key of state.hidden) if (key.startsWith("outfit-")) state.hidden.delete(key);
-  state.solo = null;
   readMaterials();
   if (look && !fitted) return refreshGarments();
   showView(view);
