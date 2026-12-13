@@ -21,6 +21,12 @@ Use the [shared skin and outfit masks](asset-contract.md#skin-and-outfit-masks) 
 
 The geometry lab uses a provisional front SVG viewBox of `0 0 600 850`, origin upper left and centerline x=300. Its design units have no physical scale. The preview crops unused horizontal space. The older SVG and the 340 × 1220 reference extraction use screen-based side labels. Map those explicitly to anatomy when comparing a front reference. Keep their original IDs for compatibility. Their coordinates do not establish production geometry.
 
+## Base A chest morph
+
+The inspector uses 13 EU-style artistic labels from AA through L. Its fine control interpolates between five shape keys, **AA (0), C (25), F (50), I (75) and L (100)**. The [registered chest surface](../src/chest.mjs) adds width, forward projection and a lower curve as the setting increases. L is the upper design limit for this adult mannequin. At zero, including on load and reset, reproduce the existing AA artwork exactly. Preserve intermediate values when switching views.
+
+Deform only the front and profile chest surfaces. Keep the shoulder and arm anchors, every other part and the entire back view fixed. Skin and the fitted top use the same geometry. Check the contour in both profiles, thumbnails, solo inspection, individual PNGs and the assembled four-view export. The [review](design-constraints.md#phase-1) covers static artwork. Approval of the shapes and their motion coverage remains open.
+
 ## Geometry lab regions
 - head, neck/shoulders, left and right arms, legs, lower torso, localized chest region.
 - The front torso outline is a continuous closed path; the chest panel shares the exact side curves with that outline. It joins invariant axilla and underbust endpoints. Reference keys change width, control-point bulge and lower curvature independently of all other regions.
@@ -31,7 +37,7 @@ The geometry lab uses a provisional front SVG viewBox of `0 0 600 850`, origin u
 See the normative [asset contract](asset-contract.md) for type-specific metadata. Each reference key must preserve topology and boundary anchors. Missing compatibility within the supported domain blocks release. Never silently distort or accept permanent fit exclusions. Production artwork requires approval of the front, back and both profiles.
 
 ## Garment fitting
-The current test garment is exactly the same torso path with a different material. Skin-tight portions MUST use the existing body surface plus coverage/color/material masks, sharing its exact deformation at every cup size. Do not author duplicate garment/body sprites. Only nonconforming silhouette/depth elements require separate geometry and, where reuse is impossible, reference artwork. Future such elements require topology-aware bindings, seam/hem anchors, clearance and occlusion policies. Matching the test contour does not establish general garment fitting.
+The geometry lab's test garment uses the same torso path with a different material. Skin-tight portions MUST use the existing body surface plus coverage/color/material masks, sharing its exact deformation at every cup size. Do not author duplicate garment/body sprites. Only nonconforming silhouette/depth elements require separate geometry and, where reuse is impossible, reference artwork. Future such elements require topology-aware bindings, seam/hem anchors, clearance and occlusion policies. Matching the test contour does not establish general garment fitting.
 
 ## Approval gates
 1. Review the neutral artwork and approve its proportions, silhouette and anchors across all four views.
@@ -45,7 +51,7 @@ GitHub Actions runs `tests/mannequin.test.mjs` to check 1,001 diagnostic chest s
 
 ## Cup semantics and scalable generation
 
-Initial artistic reference labels: AA, A, B, C, D, E, F, G, H, I, J, K, L. The five geometric keys correspond to AA/C/F/I/L; intermediate labels and fine adjustment are interpolated. No claim of actual bra fit. Physical cup classification needs a separate underbust/bust measurement model and a documented sizing convention. Larger ranges can be introduced through versioned approved reference shapes rather than unlimited extrapolation.
+The inspector and diagnostics share the ordered labels AA, A, B, C, D, E, F, G, H, I, J, K, L. These describe artistic shapes only. Physical cup classification would require an underbust and bust measurement model and a documented sizing convention. Extending the range requires approved, versioned reference shapes.
 
 A character recipe records schema version, mannequin version, seed, index and canonical parameter values. Each random parameter has a stable independently keyed stream, so adding a new parameter need not change existing ones. Production recipes must also lock asset catalog version and asset IDs, palettes and constraints. The target is open-ended on-demand generation with compatible body, face, eyes, hair, species features, apparel and accessories. Distinct indices are reproducible, not a guarantee of visibly unique characters. Respect explicit same-slot occupancy and resolve fit dependencies; missing compatibility blocks release rather than permanently excluding combinations. Never silently stretch an unbound asset. A future quality gate must validate geometry, collisions, seams, occlusion, shading, cross-view identity and stylistic coherence. No final character artwork until mannequin approval.
 

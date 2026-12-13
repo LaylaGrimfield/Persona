@@ -4,7 +4,8 @@ Start with the [design lock](docs/design-constraints.md#design-lock). Read the [
 
 ## Preserve the design
 
-- Option A (Balanced Modular Base) sets the adult humanoid anime direction. The neutral chest is nearly flat, EU AA at morph **0**. This overrides the illustration. Use the [six-sheet visual guide](docs/visual-reference.md). Phase 1 now covers front, left profile, right profile and back at neutral. Keep the existing AA–L experiments and v1 recipes working in diagnostics.
+- Option A (Balanced Modular Base) sets the adult humanoid anime direction. Use the [six-sheet visual guide](docs/visual-reference.md). Preserve the exact nearly flat AA base at morph **0** on load and reset (#118). This overrides the illustration.
+- Follow the [Base A chest morph](docs/mannequin-contract.md#base-a-chest-morph) for #122 and #130. Deform only the chest in front and both profiles. Keep the back, other parts and anchors fixed. Skin and the fitted top share one contour from AA through L in previews and exports. Preserve diagnostic mappings and v1 recipes.
 - Bind each part to the character’s anatomical side. Use the same ID in every projection. Never mirror the assembled character to generate an opposite view. Only symmetric source art may be shared. Remove a limb and its dependents together across all views and exports.
 - The [review atlases](assets/mannequin/README.md) and [registration data](src/base-a.mjs) drive the main page. Keep neighboring parts on one axis and preserve their overlap. Inspect the joins and compare asymmetrical states at export resolution.
 - The 18 PNGs in `assets/base-a/` are a registered concept reference. Preserve their provenance. Never promote these cutouts, a flattened export, a vector redraw or lab coordinates to production masters. See [Phase 1](docs/design-constraints.md#phase-1) and the existing component issues before touching artwork.

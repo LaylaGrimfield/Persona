@@ -15,4 +15,6 @@ The [renderer](../../src/preview.mjs) uses 18 body components plus 16 face compo
 
 Gray in the sheets and atlases supplies shading only. The [material renderer](../../src/materials.mjs) maps gray and peach source pixels to one skin tone while retaining the PNG alpha mask. It uses shared atlas coordinates where the hand and forearm overlap. The [optional outfit masks](../../docs/asset-contract.md#skin-and-outfit-masks) reuse those same surfaces. The default mannequin wears no outfit.
 
+The [AA–L control](../../docs/mannequin-contract.md#base-a-chest-morph) reuses the neutral atlas. Zero preserves the original AA surface. Larger settings change only the chest geometry in front and both profiles. Skin and the fitted top follow the same contour. No additional masters are required.
+
 These images support static inspection. The front nose and mouth have separate layers. The profile nose and lips belong to the head silhouette. Pupils and glints share the iris texture. Further separation, review of hidden surfaces and approval of the neutral proportions remain open. The artwork has no animated deformation or validated motion coverage.

@@ -12,6 +12,8 @@ In the neutral pose, place the eye centers about 60% of the way from crown to ch
 
 Read gray on the sheets and atlases as shading only. Inspect the base with **Outfit → None** first. The same skin tone should continue from head to feet, including the ears and the transition from forearm to hand. Then check the [optional clothing masks](asset-contract.md#skin-and-outfit-masks) at full and partial opacity.
 
+Compare [AA, C, F, I and L](mannequin-contract.md#base-a-chest-morph) at the same scale. Look for increasing projection in both profiles and fuller lower curves toward L. Inspect the transition into the fixed shoulders and abdomen. Repeat with **Top** and check for gaps or slipping edges.
+
 ## Inspection
 
 **Persona Base A — Modular Asset Preview** places the assembled figure beside separated, labeled parts. Use pale blue panels, thin teal outlines, dark teal section ribbons, mint highlights, italic serif display type and readable sans-serif controls. Keep the assembled view visible while browsing on a phone. Preserve the selected component and visibility when switching views.

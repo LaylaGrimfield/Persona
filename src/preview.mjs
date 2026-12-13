@@ -1,10 +1,12 @@
+import { chestSurface } from "./chest.mjs";
+import { EU_CUPS, cupToMorph, morphToCup } from "./recipes.mjs";
 import { atlases, canvasSize, partsFor, views, visibleParts } from "./base-a.mjs";
 import { defaults, palette, paint, skinTones } from "./materials.mjs";
 
 const $ = id => document.getElementById(id);
 const art = $("art");
 [art.width, art.height] = canvasSize;
-const state = { hidden: new Set(), omitted: new Set(), solo: null };
+const state = { chest: 0, hidden: new Set(), omitted: new Set(), solo: null };
 const images = {};
 let view = "front";
 let parts;
@@ -36,11 +38,31 @@ function makeSprite(part) {
   }
   ctx.drawImage(images[part.sheet], ...rect, 0, 0, width, height);
   part.image = canvas;
-  if (part.surface === "skin") {
-    const data = ctx.getImageData(0, 0, width, height);
-    paint(data.data, width, part, colors);
-    ctx.putImageData(data, 0, 0);
-  }
+  if (part.surface === "skin") applyMaterial(canvas, part);
+}
+
+function applyMaterial(canvas, part) {
+  const ctx = canvas.getContext("2d");
+  const data = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  paint(data.data, canvas.width, part, colors);
+  ctx.putImageData(data, 0, 0);
+}
+
+function fitChest(part, name) {
+  const volume = part.volume = chestSurface(name, state.chest);
+  part.preview = part.image;
+  if (!volume) return;
+  applyMaterial(volume.image, part);
+
+  // Compose a single inspection image with room for projection and drop.
+  const canvas = document.createElement("canvas");
+  canvas.width = volume.width;
+  canvas.height = volume.height;
+  const ctx = canvas.getContext("2d");
+  ctx.drawImage(part.image, part.x - volume.x + (volume.width - part.width) / 2,
+    part.y - volume.y, part.width, part.height);
+  ctx.drawImage(volume.image, 0, 0);
+  part.preview = canvas;
 }
 
 function copy(source) {
@@ -72,11 +94,13 @@ function joinedImage(part) {
 function assemble(canvas, layers, highlight = false) {
   const ctx = canvas.getContext("2d");
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-  for (const part of layers) {
+  const chest = layers.find(part => part.volume);
+  const drawOrder = chest ? [...layers, chest.volume].sort((a, b) => a.depth - b.depth) : layers;
+  for (const part of drawOrder) {
     ctx.save();
     ctx.translate(part.x, part.y);
     ctx.rotate(part.angle * Math.PI / 180);
-    if (highlight && selected === part) {
+    if (highlight && (selected === part || selected.volume === part)) {
       ctx.shadowColor = "#00eccb";
       ctx.shadowBlur = 32;
     }
@@ -128,11 +152,12 @@ function render() {
   }
 
   $("name").textContent = selected.label;
-  $("file").textContent = selected.image.width + " × " + selected.image.height + " px";
+  const image = selected.preview ?? selected.image;
+  $("file").textContent = image.width + " × " + image.height + " px";
   $("visible").checked = layers.includes(selected);
   $("solo").checked = !!state.solo;
   $("visible").disabled = $("solo").disabled = $("save").disabled = state.omitted.has(selected.limb);
-  $("detail").replaceChildren(copy(selected.image));
+  $("detail").replaceChildren(copy(image));
 }
 
 function toggle(part) {
@@ -156,7 +181,7 @@ function showGroup() {
     const tile = $("tile").content.firstElementChild.cloneNode(true);
     const button = tile.querySelector(".select");
     button.querySelector("span").textContent = part.label;
-    button.prepend(part.image);
+    button.prepend(part.preview ?? part.image);
     button.onclick = () => select(part);
     const eye = tile.querySelector(".visibility");
     eye.setAttribute("aria-label", "Show " + part.label);
@@ -172,6 +197,7 @@ function showGroup() {
 function projection(name) {
   const layers = partsFor(name);
   for (const part of layers) makeSprite(part);
+  fitChest(layers.find(p => p.id === "chest"), name);
   return layers;
 }
 
@@ -199,7 +225,28 @@ function readMaterials() {
   colors = palette({ skin, outfit });
 }
 
+function setChest(size) {
+  state.chest = size;
+  const label = morphToCup(size);
+  $("cup").value = label;
+  $("size").value = size;
+  $("sizeValue").value = Math.round(size) + "%";
+  $("size").setAttribute("aria-valuetext", label + " · " + $("sizeValue").value);
+  $("chestInfo").textContent = label + (size === 0 ? " · Neutral" : " · " + $("sizeValue").value);
+}
+
+function adjustChest(size) {
+  setChest(size);
+  const part = parts.find(p => p.id === "chest");
+  fitChest(part, view);
+  tiles.get(part)?.querySelector("canvas").replaceWith(part.preview);
+  render();
+}
+
 function setup() {
+  for (const cup of EU_CUPS) $("cup").add(new Option(cup, cup));
+  $("cup").oninput = () => adjustChest(cupToMorph($("cup").value));
+  $("size").oninput = () => adjustChest($("size").valueAsNumber);
   for (const [label, color] of skinTones) $("skin").add(new Option(label, color));
   $("skin").add(new Option("Custom", "custom"));
   for (const name of views) {
@@ -210,7 +257,7 @@ function setup() {
     $("view").append(button);
   }
   $("group").onchange = showGroup;
-  for (const control of $("materials").querySelectorAll("input, select")) {
+  for (const control of $("materials").querySelectorAll("fieldset:not(.chest) :is(input, select)")) {
     control.oninput = () => {
       readMaterials();
       showView(view);
@@ -223,6 +270,7 @@ function setup() {
     render();
   };
   $("reset").onclick = () => {
+    setChest(0);
     state.omitted.clear();
     state.hidden.clear();
     state.solo = null;
@@ -251,7 +299,7 @@ function setup() {
   };
   $("inspect").onclick = () => {
     $("inspect-title").textContent = selected.label + " · " + view;
-    $("pixels").replaceChildren(copy(selected.image));
+    $("pixels").replaceChildren(copy(selected.preview ?? selected.image));
     $("inspection").showModal();
   };
   $("save").onclick = () => download(view + "-" + selected.id, [[selected]]);

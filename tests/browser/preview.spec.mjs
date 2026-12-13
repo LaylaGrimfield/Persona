@@ -103,6 +103,85 @@ for (const limb of ["arm-left", "arm-right", "leg-left", "leg-right"]) {
   });
 }
 
+test("AA–L morph persists across views and exports with a fitted top", async ({ page }) => {
+  const cup = page.locator("#cup");
+  const size = page.locator("#size");
+  await expect(cup).toHaveValue("AA");
+  await expect(size).toHaveValue("0");
+  expect(await cup.locator("option").evaluateAll(options => options.map(o => o.value)))
+    .toEqual(["AA", ..."ABCDEFGHIJKL"]);
+  const initial = await frames(page);
+  await page.selectOption("#skin", "custom");
+  await page.locator("#customSkin").fill("#925137");
+  await page.selectOption("#outfit", "top");
+  await page.uncheck('[value="arm-left"]');
+
+  const neutral = {};
+  for (const view of views) {
+    await turn(page, view);
+    neutral[view] = await frames(page);
+  }
+  await turn(page, "front");
+  await size.fill("50");
+  await expect(cup).toHaveValue("F");
+  const middle = await frames(page);
+  expect(middle).not.toEqual(neutral.front);
+  await cup.selectOption("L");
+  const expected = [];
+  for (const view of views) {
+    await turn(page, view);
+    await expect(cup).toHaveValue("L");
+    await expect(size).toHaveValue("100");
+    const current = await frames(page);
+    if (view === "back") expect(current).toEqual(neutral.back);
+    else expect(current, view).not.toEqual(neutral[view]);
+    if (view === "front") expect(current).not.toEqual(middle);
+    expected.push(...current);
+  }
+  await checkExport(page, "#sheet", "four-views", expected);
+  await page.click("#reset");
+  await expect(cup).toHaveValue("AA");
+  await expect(size).toHaveValue("0");
+  expect(await frames(page)).toEqual(initial);
+});
+
+test("all 13 profile contours project progressively and the fitted top retains the mask", async ({ page }) => {
+  await turn(page, "left");
+  await page.locator(".tile .select").filter({ hasText: /^Chest$/ }).click();
+  await page.check("#solo");
+  const art = page.locator("#art");
+  const silhouette = () => art.evaluate(canvas => {
+    const { data } = canvas.getContext("2d").getImageData(0, 450, canvas.width, 340);
+    const alpha = new Uint8Array(data.length / 4);
+    let left = canvas.width;
+    for (let i = 0; i < alpha.length; i++) {
+      alpha[i] = data[4*i + 3];
+      if (alpha[i] >= 128) left = Math.min(left, i % canvas.width);
+    }
+    return crypto.subtle.digest("SHA-256", alpha).then(hash => ({ left, hash: Array.from(new Uint8Array(hash)) }));
+  });
+  let previous = 800;
+  for (const label of ["AA", ..."ABCDEFGHIJKL"]) {
+    await page.selectOption("#cup", label);
+    const current = await silhouette();
+    expect(current.left, label).toBeLessThan(previous);
+    expect(current.left, label).toBeGreaterThan(0);
+    previous = current.left;
+  }
+  const skin = await silhouette();
+  const original = await frames(page);
+  await page.selectOption("#outfit", "top");
+  expect(await silhouette()).toEqual(skin);
+  const fitted = await frames(page);
+  expect(fitted).not.toEqual(original);
+  await checkExport(page, "#save", "left-chest", fitted);
+  await page.click("#restore");
+  await page.uncheck("#visible");
+  const hidden = await frames(page);
+  await page.selectOption("#cup", "AA");
+  expect(await frames(page)).toEqual(hidden);
+});
+
 test("solo, inspection, restore and transparent exports exclude guides", async ({ page }) => {
   await page.selectOption("#skin", "custom");
   await page.locator("#customSkin").fill("#925137");

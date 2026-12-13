@@ -57,7 +57,7 @@
 
 .materials {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(310px, .9fr) minmax(260px, 1fr) minmax(510px, 1.65fr);
   border: 1px solid var(--edge);
   border-radius: 10px;
   background: var(--paper);
@@ -66,22 +66,30 @@
   font-size: 13px;
 }
 #outfitControls { display:flex; flex:1; min-width:0; align-items:center; gap:12px }
-.materials fieldset { display: flex; align-items: center; padding: 0 16px; gap: 20px }
+.materials fieldset { display: flex; align-items: center; padding: 0 14px; gap: 12px }
 .materials fieldset + fieldset { border-left: 1px solid var(--line) }
 .materials legend { float: left; color: var(--teal); font-weight: bold; width: 40px }
 .materials label { display: flex; align-items: center; gap: 8px; min-height: 36px }
 #outfitControls label:last-child { flex: 1; min-width: 0 }
 .materials input[type=range] { width: 100%; min-width: 40px; accent-color: var(--teal); cursor: pointer }
 .materials output { min-width: 4ch; text-align: right; font-variant-numeric: tabular-nums }
-@media (max-width: 1040px) {
-  .materials { grid-template-columns: 1fr; font-size: 12px }
+#size { flex: 1; margin: 0 }
+.materials .chest legend { width: auto }
+@media (max-width: 1159px) {
+  .materials { grid-template-columns: 1fr 1fr; font-size: 12px }
+  .materials .outfit { grid-column: 1 / -1 }
   .materials fieldset { padding: 2px 8px; gap: 8px }
-  .materials fieldset + fieldset { border-left: 0; border-top: 1px solid var(--line) }
+  .materials fieldset.outfit { border-left: 0; border-top: 1px solid var(--line) }
   .materials label { gap: 4px }
   .materials legend { width: 29px }
   .materials input[type=color] { width: 35px }
 }
 
+@media (max-width: 670px) {
+  .materials { grid-template-columns: 1fr }
+  .materials fieldset.chest { border-left: 0; border-top: 1px solid var(--line) }
+  .materials legend, .materials .chest legend { width: 36px }
+}
 @media (max-width: 540px) {
   .materials fieldset { flex-wrap: wrap }
   #outfitControls { flex-basis: 100%; padding-left: 37px; gap: 8px }

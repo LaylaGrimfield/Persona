@@ -6,9 +6,10 @@ Persona is an expandable 2.5D anime character designer. Its [design lock](docs/d
 
 The homepage assembles [transparent artwork](assets/mannequin/README.md) in four views. Select **Body** or **Face**, pick a tile, then try visibility, solo, region highlight or pixel inspection. Use the transparency grid to check edges and joints.
 
+- **Chest** offers 13 EU-style labels from AA through L and a fine adjustment from 0 to 100. Compare the front and both profiles with the fitted top on and off. Only the chest changes. The back stays fixed. L is a deliberately very large adult anime silhouette. The [scale](docs/mannequin-contract.md#base-a-chest-morph) is artistic and has no physical sizing meaning.
 - **Skin** offers seven preset tones. Choose **Custom** to reveal the color picker. One tone covers the whole body, including the head, ears, hands and feet. The separate eyes, brows and mouth keep their own colors.
-- **Outfit** starts at **None**. Choose **Top**, **Leggings** or **Top and leggings** to set the overlay color and opacity. At zero opacity the skin shows through. The body keeps its original silhouette and transparency.
-- **Reset** restores the default skin tone (`#fae1d8`) and removes the overlay. All four views, thumbnails and PNG exports use the same material settings.
+- **Outfit** starts at **None**. Choose **Top**, **Leggings** or **Top and leggings** to set the overlay color and opacity. At zero opacity the skin shows through. The top follows the selected chest contour.
+- **Reset** restores the original AA shape at zero, the default skin tone (`#fae1d8`) and **Outfit → None**. The selected shape and materials carry through to thumbnails, inspection and PNG exports.
 
 ### Check anatomical sides and exports
 
@@ -17,7 +18,7 @@ The homepage assembles [transparent artwork](assets/mannequin/README.md) in four
 3. **Show all** restores hidden layers while respecting missing limbs. **Reset** brings back missing limbs too. Changes last for the current page session.
 4. Save the selected part with **PNG**, the current composition with **Export visible PNG**, or all four views with **Four-view PNG**. Individual and composed images share an 800 × 2400 canvas. The 3200 × 2400 sheet runs front, left, right, back. The grid and highlights stay out of exports.
 
-**Art review is open.** The new artwork extends [#122](https://github.com/LaylaGrimfield/Persona/issues/122#issuecomment-7658896303) to both profiles and the rear. The profiles use symmetric source art with separate anatomical bindings. Anatomy, motion coverage and fit still require visual approval. The review has no rig, tracking, additional validated morphs or external VTuber package.
+**Art review is open.** The static [Base A review](https://github.com/LaylaGrimfield/Persona/issues/122#issuecomment-7658896303) uses symmetric profile art with separate anatomical bindings. Proportions, chest shapes, coverage and fit still require visual approval. The review has no rig, tracking or external VTuber package.
 
 ## Automated checks
 
@@ -49,7 +50,7 @@ Open [Persona locally](http://127.0.0.1:3000/). Use HTTP so modules and artwork 
 | `/technical-inspector.html` | Inspect and export 18 procedural SVG regions from the lab geometry. |
 | `/vector-studio.html` | Separate 35-part vector prototype with palette, layer and recipe tools. |
 
-The diagnostic AA–L labels are artistic anchors. The prototypes interpolate chest shape on a 0–100 scale. The derived labels have no physical fitting semantics. Version 1 recipes reproduce a chest value from seed and index and support batches of up to 1,000.
+The diagnostic prototypes share the AA–L scale and use separate geometry. Version 1 recipes reproduce a chest value from seed and index and support batches of up to 1,000.
 
 ## Contributing and deployment
 

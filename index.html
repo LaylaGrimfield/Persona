@@ -55,7 +55,13 @@
         <span id="skinSample" aria-hidden="true"></span>
         <label id="customControl" hidden>Color <input type="color" id="customSkin" aria-label="Custom skin color"></label>
       </fieldset>
-      <fieldset>
+      <fieldset class="chest">
+        <legend>Chest</legend>
+        <select id="cup" aria-label="Chest size (EU cup reference)"></select>
+        <input type="range" min="0" max="100" step="any" value="0" id="size" aria-label="Fine chest adjustment">
+        <output for="size" id="sizeValue">0%</output>
+      </fieldset>
+      <fieldset class="outfit">
         <legend>Outfit</legend>
         <select id="outfit" aria-label="Outfit overlay">
           <option value="none">None</option>
@@ -122,14 +128,14 @@
           <dt>Design</dt><dd>Balanced Modular Base</dd>
           <dt>Character</dt><dd>Adult feminine · 2.5D anime</dd>
           <dt>Target ratio</dt><dd>≈ 7.5 heads</dd>
-          <dt>Neutral target</dt><dd>EU AA · zero morph</dd>
+          <dt>Chest size</dt><dd id="chestInfo">AA · Neutral</dd>
           <dt>Surface</dt><dd>Shared skin material</dd>
         </dl>
       </section>
     </div>
     <aside>
       <strong>Review draft</strong>
-      <p>New modular artwork at zero morph. Profiles share mirrored source art. Anatomy, seams and rigging still need review.</p>
+      <p>AA is the original base. The AA–L scale is an artistic guide. Profiles share mirrored source art. Anatomy and fit are under review.</p>
       <button id="sheet" disabled><svg aria-hidden="true"><use href="#download"/></svg>Four-view PNG</button>
       <a href="https://github.com/LaylaGrimfield/Persona/issues/122#issuecomment-7658896303">Review issue</a>
     </aside>
