@@ -4,6 +4,7 @@ import { EU_CUPS, cupToMorph, morphToCup } from "./recipes.mjs";
 import { atlases, canvasSize, partsFor, views, visibleParts } from "./base-a.mjs";
 import { defaults, palette, paint, skinTones } from "./materials.mjs";
 import { hairstyles, hairParts } from "./hair.mjs";
+import { outfits, findOutfit, outfitParts } from "./wardrobe.mjs";
 
 const $ = id => document.getElementById(id);
 const art = $("art");
@@ -28,7 +29,7 @@ async function load(sheet) {
 }
 
 // Extract only for display. The source rectangles and registration stay unchanged.
-function makeSprite(part) {
+function makeSprite(part, material = colors) {
   const rect = part.source ?? atlases[part.sheet][part.cell];
   const canvas = document.createElement("canvas");
   const width = canvas.width = rect[2];
@@ -40,21 +41,21 @@ function makeSprite(part) {
   }
   ctx.drawImage(images[part.sheet], ...rect, 0, 0, width, height);
   part.image = canvas;
-  if (part.surface === "skin") applyMaterial(canvas, part);
+  if (material && part.surface === "skin") applyMaterial(canvas, part, material);
 }
 
-function applyMaterial(canvas, part) {
+function applyMaterial(canvas, part, material) {
   const ctx = canvas.getContext("2d");
   const data = ctx.getImageData(0, 0, canvas.width, canvas.height);
-  paint(data.data, canvas.width, part, colors);
+  paint(data.data, canvas.width, part, material);
   ctx.putImageData(data, 0, 0);
 }
 
-function fitChest(part, name) {
+function fitChest(part, name, material = colors) {
   const volume = part.volume = chestSurface(name, state.chest);
   part.preview = part.image;
   if (!volume) return;
-  applyMaterial(volume.image, part);
+  applyMaterial(volume.image, part, material);
 
   // Compose a single inspection image with room for projection and drop.
   const canvas = document.createElement("canvas");
@@ -183,6 +184,7 @@ function showGroup() {
   tiles.clear();
   $("parts").replaceChildren();
   $("parts").classList.toggle("hair", $("group").value === "hair");
+  $("parts").classList.toggle("outfit", $("group").value === "outfit");
   for (const part of parts.filter(p => p.group === $("group").value)) {
     const tile = $("tile").content.firstElementChild.cloneNode(true);
     const button = tile.querySelector(".select");
@@ -200,11 +202,131 @@ function showGroup() {
   select(same || tiles.keys().next().value);
 }
 
-function projection(name) {
+// Assemble untinted surfaces using exactly the same joints, alignment and
+// volume as the model. The gallery shares these masks between its thumbnails.
+function surfaces(name, scale = 1) {
+  const cache = new Map();
+  return (key, y, height) => {
+    if (cache.has(key)) return cache.get(key);
+    const layers = partsFor(name).filter(part => {
+      if (key === "torso") return part.sheet === "torso" && part.id !== "pelvis";
+      if (key === "lower") return part.id === "abdomen" || part.id === "pelvis" ||
+        (part.limb?.startsWith("leg-") && !state.omitted.has(part.limb));
+      return part.limb === key && !part.id.startsWith("hand-");
+    });
+    for (const part of layers) {
+      makeSprite(part, null);
+      if (part.id === "chest") part.volume = chestSurface(name, state.chest);
+    }
+    const canvas = document.createElement("canvas");
+    canvas.width = 800 * scale;
+    canvas.height = height * scale;
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    ctx.scale(scale, scale);
+    ctx.translate(0, -y);
+    assemble(canvas, layers.sort((a,b) => a.depth - b.depth));
+    const mask = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    cache.set(key, mask);
+    return mask;
+  };
+}
+
+function mannequin(name, material = colors) {
   const layers = partsFor(name);
-  for (const part of layers) makeSprite(part);
-  fitChest(layers.find(p => p.id === "chest"), name);
+  for (const part of layers) makeSprite(part, material);
+  fitChest(layers.find(p => p.id === "chest"), name, material);
   return layers.concat(hairParts(name, $("hairstyle").value, $("hairColor").value));
+}
+
+let currentFit;
+function garments(name) {
+  const look = findOutfit($("outfit").value);
+  if (!look) return [];
+  const custom = { ...look, main: $("tint").value, secondary: $("contrast").value };
+  const key = [name, state.chest, ...state.omitted].join("/");
+  if (currentFit?.key !== key) currentFit = { key, mask: surfaces(name) };
+  return outfitParts(custom, name, state.chest, currentFit.mask, $("outfitAlpha").valueAsNumber / 100);
+}
+
+function projection(name) {
+  return mannequin(name).concat(garments(name));
+}
+
+function refreshGarments() {
+  parts = parts.filter(p => p.group !== "outfit").concat(garments(view));
+  showGroup();
+}
+
+function chooseOutfit(id) {
+  const look = findOutfit(id);
+  const fitted = colors.region !== "none";
+  if (look) {
+    $("tint").value = look.main;
+    $("contrast").value = look.secondary;
+  }
+  $("outfit").value = id;
+  $("outfitGroup").disabled = !look;
+  $("contrastControl").hidden = !look;
+  if (!look && $("group").value === "outfit") $("group").value = "body";
+  for (const key of state.hidden) if (key.startsWith("outfit-")) state.hidden.delete(key);
+  state.solo = null;
+  readMaterials();
+  if (look && !fitted) return refreshGarments();
+  showView(view);
+}
+
+function openWardrobe() {
+  const scale = .25;
+  const masks = surfaces("front", scale);
+  const base = mannequin("front", palette({ skin: currentSkin(), outfit: defaults.outfit }));
+  const gallery = $("outfitGallery");
+  $("looks").replaceChildren();
+  for (const look of outfits) {
+    const button = document.createElement("button");
+    button.dataset.outfit = look.id;
+    button.dataset.category = look.category;
+    button.setAttribute("aria-pressed", $("outfit").value === look.id);
+    const thumb = document.createElement("canvas");
+    thumb.width = 800 * scale;
+    thumb.height = 2400 * scale;
+    thumb.getContext("2d").scale(scale, scale);
+    const layers = base.concat(outfitParts(look, "front", state.chest, masks, 1, scale));
+    assemble(thumb, visibleParts(layers, { hidden: new Set(), omitted: state.omitted }));
+    button.append(thumb, look.name);
+    button.onclick = () => {
+      chooseOutfit(look.id);
+      gallery.close();
+    };
+    $("looks").append(button);
+  }
+  $("categories").firstElementChild.click();
+  gallery.showModal();
+  gallery.scrollTop = 0;
+}
+
+function setupWardrobe() {
+  const groups = new Map();
+  for (const { id, name, category } of outfits) {
+    if (!groups.has(category)) {
+      const group = document.createElement("optgroup");
+      group.label = category;
+      $("outfit").append(group);
+      groups.set(category, group);
+    }
+    groups.get(category).append(new Option(name, id));
+  }
+  for (const name of ["All", ...groups.keys()]) {
+    const button = document.createElement("button");
+    button.textContent = name;
+    button.onclick = () => {
+      for (const item of $("categories").children) item.setAttribute("aria-pressed", item === button);
+      for (const card of $("looks").children) card.hidden = name !== "All" && name !== card.dataset.category;
+      $("outfitGallery").scrollTop = 0;
+    };
+    $("categories").append(button);
+  }
+  $("wardrobe").onclick = openWardrobe;
+  $("outfit").oninput = () => chooseOutfit($("outfit").value);
 }
 
 function refreshHair() {
@@ -288,9 +410,13 @@ function showView(name) {
   showGroup();
 }
 
+function currentSkin() {
+  return $("skin").value === "custom" ? $("customSkin").value : $("skin").value;
+}
+
 function readMaterials() {
   const custom = $("skin").value === "custom";
-  const skin = custom ? $("customSkin").value : $("skin").value;
+  const skin = currentSkin();
   $("customControl").hidden = !custom;
   $("skinSample").hidden = custom;
   $("skinSample").style.backgroundColor = skin;
@@ -301,7 +427,7 @@ function readMaterials() {
   };
   $("outfitValue").value = $("outfitAlpha").value + "%";
   $("outfitControls").hidden = outfit.region === "none";
-  colors = palette({ skin, outfit });
+  colors = palette({ skin, outfit: findOutfit(outfit.region) ? defaults.outfit : outfit });
 }
 
 function setChest(size) {
@@ -318,12 +444,14 @@ function adjustChest(size) {
   setChest(size);
   const part = parts.find(p => p.id === "chest");
   fitChest(part, view);
+  if (findOutfit($("outfit").value)) return refreshGarments();
   tiles.get(part)?.querySelector("canvas").replaceWith(part.preview);
   render();
 }
 
 function setup() {
   setupHair();
+  setupWardrobe();
   for (const cup of EU_CUPS) $("cup").add(new Option(cup, cup));
   $("cup").oninput = () => adjustChest(cupToMorph($("cup").value));
   $("size").oninput = () => adjustChest($("size").valueAsNumber);
@@ -338,8 +466,10 @@ function setup() {
   }
   $("group").onchange = showGroup;
   for (const control of $("materials").querySelectorAll("fieldset:not(.chest, .hair) :is(input, select)")) {
+    if (control === $("outfit")) continue;
     control.oninput = () => {
       readMaterials();
+      if (control.closest("#outfitControls") && findOutfit($("outfit").value)) return refreshGarments();
       showView(view);
     };
   }
@@ -347,6 +477,7 @@ function setup() {
     if (target.checked) state.omitted.delete(target.value);
     else state.omitted.add(target.value);
     state.solo = null;
+    if (findOutfit($("outfit").value)) return refreshGarments();
     render();
   };
   $("reset").onclick = () => {
@@ -356,6 +487,8 @@ function setup() {
     state.solo = null;
     for (const check of $("limbs").querySelectorAll("input")) check.checked = true;
     $("outfit").value = defaults.outfit.region;
+    $("outfitGroup").disabled = $("contrastControl").hidden = true;
+    $("contrast").value = $("contrast").defaultValue;
     $("hairstyle").value = "none";
     $("hairGroup").disabled = true;
     $("hairColor").value = $("hairColor").defaultValue;

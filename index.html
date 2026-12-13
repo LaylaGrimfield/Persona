@@ -38,7 +38,7 @@
 
     <div class="views">
       <div id="view" role="group" aria-label="View from"></div>
-      <label>Parts <select id="group"><option value="body">Body</option><option value="face">Face</option><option value="hair" id="hairGroup" disabled>Hair</option></select></label>
+      <label>Parts <select id="group"><option value="body">Body</option><option value="face">Face</option><option value="hair" id="hairGroup" disabled>Hair</option><option value="outfit" id="outfitGroup" disabled>Outfit</option></select></label>
       <button id="reset">Reset</button>
     </div>
     <div class="limbs" id="limbs">
@@ -69,8 +69,10 @@
           <option value="leggings">Leggings</option>
           <option value="both">Top and leggings</option>
         </select>
+        <button id="wardrobe"><svg aria-hidden="true"><use href="#stack"/></svg>Wardrobe</button>
         <div id="outfitControls" hidden>
           <label>Color <input type="color" id="tint" aria-label="Outfit color"></label>
+          <label id="contrastControl" hidden>Accent <input type="color" id="contrast" value="#fff3dc" aria-label="Outfit accent"></label>
           <label>Opacity <input type="range" min="0" max="100" id="outfitAlpha" aria-label="Outfit opacity">
             <output for="outfitAlpha" id="outfitValue"></output>
           </label>
@@ -150,6 +152,13 @@
     </aside>
   </main>
 
+  <dialog id="outfitGallery" aria-labelledby="outfitTitle">
+    <div class="wardrobeHeader">
+      <form method="dialog"><h3 id="outfitTitle">Wardrobe</h3><button>Close</button></form>
+      <div id="categories" role="group" aria-label="Outfit category"></div>
+    </div>
+    <div id="looks"></div>
+  </dialog>
   <dialog id="hairGallery" aria-labelledby="galleryTitle">
     <form method="dialog"><h3 id="galleryTitle">Hairstyles</h3><button>Close</button></form>
     <div id="cuts"></div>

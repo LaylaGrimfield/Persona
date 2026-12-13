@@ -140,3 +140,60 @@
   #hairSwatches { flex: 1; justify-content: space-between; gap: 2px }
   #hairSwatches button { width: 22px; min-height: 22px }
 }
+
+.materials .outfit { flex-wrap: wrap; row-gap: 4px }
+#outfit { max-width: 185px; min-width: 0 }
+#outfitControls { flex-basis: 365px }
+#wardrobe { color: var(--teal) }
+#parts.outfit { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+#outfitGallery {
+  padding: 0 12px 12px;
+  max-height: 92dvh;
+  width: min(96%, 960px);
+}
+.wardrobeHeader {
+  position: sticky;
+  top: 0;
+  background: #f0f8fc;
+  padding: 10px 0;
+  z-index: 1;
+  border-bottom: 1px solid var(--line);
+}
+#outfitTitle { color: #155153; font: bold italic 25px Georgia, serif }
+#categories { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px }
+#categories button { min-height: 32px; font-size: 12px; padding: 4px 10px }
+#categories button[aria-pressed=true] { background: var(--ribbon); color: white }
+#looks {
+  display: grid;
+  grid-template-columns: repeat(6,minmax(0,1fr));
+  gap: 8px;
+  padding-top: 10px;
+}
+#looks button {
+  flex-direction: column;
+  justify-content: start;
+  border-color: var(--line);
+  padding: 9px 3px;
+  font-size: 12px;
+  background: radial-gradient(ellipse at 50% 40%, white, #e1edf7);
+}
+#looks button:is(:hover,[aria-pressed=true]) {
+  border-color: var(--teal);
+  box-shadow: inset 0 0 0 2px var(--mint);
+  background: linear-gradient(white, #c7f1ed);
+}
+#looks canvas { height: clamp(180px, 31vh, 296px); width: 100%; object-fit: contain }
+@media (max-width: 840px) {
+  #looks { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+}
+@media (max-width: 600px) {
+  #looks { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px }
+  #looks canvas { height: 190px }
+  #looks button, #categories button { font-size: 11px }
+  #outfitControls { padding-left: 0; gap: 5px; flex-wrap: wrap }
+  #outfitControls label:last-child { min-width: 126px }
+  #outfitGallery { padding-inline: 8px }
+  #wardrobe { padding-inline: 7px; font-size: 12px }
+  #wardrobe svg { display: none }
+  #outfit { flex: 1; padding-inline: 3px; font-size: 12px }
+}

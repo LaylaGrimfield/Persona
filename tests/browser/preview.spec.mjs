@@ -312,6 +312,76 @@ test("twelve hairstyles render distinctly and gallery layers carry through to PN
   expect(await frames(page)).toEqual(initial);
 });
 
+test("the wardrobe lists 24 distinct outfits and supports transparent clothing", async ({ page }) => {
+  const outfit = page.locator("#outfit");
+  const ids = await outfit.locator("optgroup option").evaluateAll(options => options.map(o => o.value));
+  expect(ids).toHaveLength(24);
+  expect(new Set(["none", "top", "leggings", "both", ...ids]).size).toBe(28);
+  const seen = new Set([String(await frames(page))]);
+  for (const id of ids) {
+    await outfit.selectOption(id);
+    const signature = String(await frames(page));
+    expect(seen.has(signature), id).toBe(false);
+    seen.add(signature);
+  }
+
+  await outfit.selectOption("none");
+  await page.uncheck('[value="arm-left"]');
+  const base = await frames(page);
+  await outfit.selectOption("tuxedo");
+  const suit = await frames(page);
+  expect(suit).not.toEqual(base);
+  await page.selectOption("#group", "outfit");
+  await expect(page.getByRole("button", { name: "Show Sleeve L", exact: true })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Show Sleeve R", exact: true })).toBeEnabled();
+  await page.locator("#outfitAlpha").fill("50");
+  const partial = await frames(page);
+  expect(partial).not.toEqual(base);
+  expect(partial).not.toEqual(suit);
+  await page.locator("#outfitAlpha").fill("0");
+  expect(await frames(page)).toEqual(base);
+  await outfit.selectOption("none");
+  await expect(page.locator("#group")).toHaveValue("body");
+});
+
+test("gallery sundress retains tint and character settings in the four-view PNG", async ({ page }, info) => {
+  const initial = await frames(page);
+  await page.click("#wardrobe");
+  const gallery = page.locator("#outfitGallery");
+  await expect(gallery.locator("button[data-outfit]")).toHaveCount(24);
+  await gallery.screenshot({ path: info.outputPath("outfit-gallery.png") });
+  await gallery.getByRole("button", { name: "Dresses", exact: true }).click();
+  await expect(gallery.locator("button[data-outfit]:visible")).toHaveCount(6);
+  await gallery.locator('[data-outfit="sundress"]').click();
+  await expect(gallery).toBeHidden();
+  await expect(page.locator("#outfit")).toHaveValue("sundress");
+  await page.selectOption("#cup", "L");
+  await page.selectOption("#hairstyle", "lob");
+  await page.uncheck('[value="arm-left"]');
+  await page.uncheck('[value="leg-left"]');
+  await page.selectOption("#group", "outfit");
+  const original = await frames(page);
+  await page.locator("#tint").fill("#6c318e");
+  expect(await frames(page)).not.toEqual(original);
+
+  const expected = [];
+  for (const view of views) {
+    await turn(page, view);
+    await expect(page.locator("#outfit")).toHaveValue("sundress");
+    await expect(page.getByRole("button", { name: "Show Shoe L", exact: true })).toBeDisabled();
+    await expect(page.getByRole("button", { name: "Show Shoe R", exact: true })).toBeEnabled();
+    await expect(page.locator("#tint")).toHaveValue("#6c318e");
+    await expect(page.locator("#cup")).toHaveValue("L");
+    await expect(page.locator("#hairstyle")).toHaveValue("lob");
+    await expect(page.locator('[value="arm-left"]')).not.toBeChecked();
+    expected.push(...await frames(page));
+  }
+  await checkExport(page, "#sheet", "four-views", expected);
+  await page.click("#reset");
+  await expect(page.locator("#outfit")).toHaveValue("none");
+  expect(await frames(page)).toEqual(initial);
+});
+
 test("solo, inspection, restore and transparent exports exclude guides", async ({ page }) => {
   await page.selectOption("#skin", "custom");
   await page.locator("#customSkin").fill("#925137");
