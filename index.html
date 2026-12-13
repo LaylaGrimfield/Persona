@@ -38,7 +38,7 @@
 
     <div class="views">
       <div id="view" role="group" aria-label="View from"></div>
-      <label>Parts <select id="group"><option value="body">Body</option><option value="face">Face</option></select></label>
+      <label>Parts <select id="group"><option value="body">Body</option><option value="face">Face</option><option value="hair" id="hairGroup" disabled>Hair</option></select></label>
       <button id="reset">Reset</button>
     </div>
     <div class="limbs" id="limbs">
@@ -74,6 +74,15 @@
           <label>Opacity <input type="range" min="0" max="100" id="outfitAlpha" aria-label="Outfit opacity">
             <output for="outfitAlpha" id="outfitValue"></output>
           </label>
+        </div>
+      </fieldset>
+      <fieldset class="hair">
+        <legend>Hair</legend>
+        <select id="hairstyle" aria-label="Hairstyle"><option value="none">None</option></select>
+        <button id="styles"><svg aria-hidden="true"><use href="#stack"/></svg>Gallery</button>
+        <div class="hairColors">
+          <label>Color <input type="color" value="#80729e" id="hairColor" aria-label="Hair color"></label>
+          <div id="hairSwatches" role="group" aria-label="Hair color presets"></div>
         </div>
       </fieldset>
     </div>
@@ -141,6 +150,10 @@
     </aside>
   </main>
 
+  <dialog id="hairGallery" aria-labelledby="galleryTitle">
+    <form method="dialog"><h3 id="galleryTitle">Hairstyles</h3><button>Close</button></form>
+    <div id="cuts"></div>
+  </dialog>
   <dialog id="inspection" aria-labelledby="inspect-title">
     <form method="dialog"><h3 id="inspect-title"></h3><button>Close</button></form>
     <div class="grid" id="pixels"></div>

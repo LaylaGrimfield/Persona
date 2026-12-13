@@ -219,6 +219,99 @@ test("all 13 profile contours project progressively and the fitted top retains t
   expect(await frames(page)).toEqual(hidden);
 });
 
+test("each hairstyle fits its transparent bounds in every view", async ({ page }) => {
+  const issues = await page.evaluate(async views => {
+    const { hairstyles, hairParts } = await import("./src/hair.mjs");
+    const issues = [];
+    for (const { id } of hairstyles) {
+      for (const view of views) {
+        const parts = hairParts(view, id, "#80729e");
+        const label = id + " " + view;
+        const left = parts.find(p => p.id === "hair-left");
+        const right = parts.find(p => p.id === "hair-right");
+        if (view === "left" || view === "right") {
+          if ((view === "left") !== (left.depth > right.depth)) issues.push(label + " depth");
+        } else if ((view === "front") !== (left.x > right.x)) issues.push(label + " side");
+        for (const { image, id: layer, width, height } of parts) {
+          const ctx = image.getContext("2d");
+          const pixels = ctx.getImageData(0, 0, width, height).data;
+          let painted = false;
+          for (let i = 3; i < pixels.length; i += 4) {
+            if (!pixels[i]) continue;
+            painted = true;
+            const x = (i >> 2) % width;
+            if (!x || x === width - 1 || i < width * 4 || i >= (height - 1) * width * 4) {
+              issues.push(label + " clipped " + layer);
+              break;
+            }
+          }
+          if (!painted) issues.push(label + " empty " + layer);
+        }
+      }
+    }
+    return issues;
+  }, views);
+  expect(issues).toEqual([]);
+});
+
+test("twelve hairstyles render distinctly and gallery layers carry through to PNG", async ({ page }, info) => {
+  const style = page.locator("#hairstyle");
+  await expect(style).toHaveValue("none");
+  const groups = await style.locator("optgroup").evaluateAll(items =>
+    items.map(group => [group.label, Array.from(group.children, option => option.value)]));
+  expect(groups).toEqual([
+    ["Short", ["pixie", "bob"]],
+    ["Medium", ["lob", "shag", "curls", "pigtails"]],
+    ["Long", ["hime", "ponytail", "waves", "braids"]],
+    ["Extremely long", ["veil", "streamers"]],
+  ]);
+  const initial = await frames(page);
+  const seen = new Set([String(initial)]);
+  for (const id of groups.flatMap(([, ids]) => ids)) {
+    await style.selectOption(id);
+    const signature = String(await frames(page));
+    expect(seen.has(signature), id).toBe(false);
+    seen.add(signature);
+  }
+
+  await page.click("#styles");
+  const gallery = page.locator("#hairGallery");
+  await expect(gallery.locator("button[data-style]")).toHaveCount(12);
+  await gallery.screenshot({ path: info.outputPath("hair-gallery.png") });
+  await gallery.locator('[data-style="braids"]').click();
+  await expect(gallery).toBeHidden();
+  await expect(style).toHaveValue("braids");
+  const original = await frames(page);
+  await page.locator("#hairColor").fill("#2563ad");
+  const dyed = await frames(page);
+  expect(dyed).not.toEqual(original);
+  await page.selectOption("#group", "hair");
+  await page.getByRole("button", { name: "Side L", exact: true }).click();
+  await page.check("#solo");
+  await expect(page.locator("#status")).toHaveText("1 / 38 layers visible");
+  await page.click("#restore");
+  expect(await frames(page)).toEqual(dyed);
+  await page.uncheck("#visible");
+  expect(await frames(page)).not.toEqual(dyed);
+
+  const expected = [];
+  for (const view of views) {
+    await turn(page, view);
+    await expect(page.locator(".tile")).toHaveCount(4);
+    await expect(page.locator("#status")).toHaveText((counts[view] + 3) + " / " + (counts[view] + 4) + " layers visible");
+    expected.push(...await frames(page));
+  }
+  await checkExport(page, "#sheet", "four-views", expected);
+  await style.selectOption("none");
+  await expect(page.locator("#group")).toHaveValue("body");
+  await turn(page, "front");
+  expect(await frames(page)).toEqual(initial);
+  await style.selectOption("veil");
+  await page.click("#reset");
+  await expect(style).toHaveValue("none");
+  expect(await frames(page)).toEqual(initial);
+});
+
 test("solo, inspection, restore and transparent exports exclude guides", async ({ page }) => {
   await page.selectOption("#skin", "custom");
   await page.locator("#customSkin").fill("#925137");

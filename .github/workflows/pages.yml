@@ -85,6 +85,9 @@ jobs:
                grep -q '<select id="skin"' "$RUNNER_TEMP/persona.html" &&
                grep -q 'id="customSkin"' "$RUNNER_TEMP/persona.html" &&
                grep -q '<select id="cup"' "$RUNNER_TEMP/persona.html" &&
+               grep -q '<select id="hairstyle"' "$RUNNER_TEMP/persona.html" &&
+               fetch src/hair.mjs > /dev/null &&
+               fetch src/hair-brush.mjs > /dev/null &&
                fetch src/chest.mjs > /dev/null &&
                fetch src/materials.mjs > /dev/null; then
               echo "Verified $GITHUB_SHA on $site"

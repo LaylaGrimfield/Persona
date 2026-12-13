@@ -4,12 +4,13 @@ Persona is an expandable 2.5D anime character designer. Its [design lock](docs/d
 
 ## Inspect Base A
 
-The homepage assembles [transparent artwork](assets/mannequin/README.md) in four views. Select **Body** or **Face**, pick a tile, then try visibility, solo, region highlight or pixel inspection. Use the transparency grid to check edges and joints.
+The homepage assembles [transparent artwork](assets/mannequin/README.md) in four views. Under **Parts**, choose **Body**, **Face** or **Hair** when equipped. Pick a tile to hide, solo, highlight, inspect or export a layer. Use the transparency grid to check edges and joints.
 
+- **Hair** starts at **None**. Pick a style from the top bar or open **Gallery** to compare all 12 previews (2 short, 4 medium, 4 long and 2 extremely long). Choose a swatch or a custom color for all four hair layers.
 - **Chest** offers 13 EU-style labels from AA through L and a fine adjustment from 0 to 100. Compare the front and both profiles with the fitted top on and off. Only the chest changes. The back stays fixed. L is a deliberately very large adult anime silhouette. The [scale](docs/mannequin-contract.md#base-a-chest-morph) is artistic and has no physical sizing meaning.
 - **Skin** offers seven preset tones. Choose **Custom** to reveal the color picker. One tone covers the whole body, including the head, ears, hands and feet. The separate eyes, brows and mouth keep their own colors.
 - **Outfit** starts at **None**. Choose **Top**, **Leggings** or **Top and leggings** to set the overlay color and opacity. At zero opacity the skin shows through. The top follows the selected chest contour.
-- **Reset** restores the original AA shape at zero, the default skin tone (`#fae1d8`) and **Outfit → None**. The selected shape and materials carry through to thumbnails, inspection and PNG exports.
+- **Reset** restores the original AA shape at zero, the default skin tone (`#fae1d8`) and **None** for both hair and outfit. The selected shape, hairstyle and colors carry through to thumbnails, inspection and PNG exports.
 
 ### Check anatomical sides and exports
 
@@ -26,7 +27,7 @@ The homepage assembles [transparent artwork](assets/mannequin/README.md) in four
 
 - Node.js checks module syntax, local documentation links, geometry, registration, recipes, source artwork, skin and outfit masks.
 - Playwright runs Chrome against the staged `/Persona/` site, checks its file list and compares served bytes with the checkout. Desktop and mobile viewport tests cover all six routes, the four views, every missing limb, presets, inspection, diagnostic morphs and PNG output.
-- Download **persona-review** from the run for desktop and mobile screenshots, a neutral four-view PNG, the missing-left-arm comparison and any failure screenshots. GitHub keeps these for five days. Review anatomy, styling and joins by eye.
+- Download **persona-review** from the run for desktop and mobile screenshots, the hairstyle gallery, a neutral four-view PNG, the missing-left-arm comparison and any failure screenshots. GitHub keeps these for five days. Review anatomy, styling and joins by eye.
 - The [workflow](.github/workflows/pages.yml) publishes only the tested site files from `main`. It verifies the live commit in `version.txt`, the inspector controls and the materials module. No scheduled jobs run.
 
 Use the results for the current revision. Routine local runs are unnecessary. For targeted debugging with Node.js 22, run a single suite such as `node --test tests/materials.test.mjs`. To reproduce a browser failure with Python 3 and Google Chrome installed, run `npm ci --ignore-scripts`, `npm run stage`, then `npm run test:browser -- --project=desktop -g "solo"`. The test server starts and stops automatically.

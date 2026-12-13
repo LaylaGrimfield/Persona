@@ -3,6 +3,7 @@ import { chestSurface } from "./chest.mjs";
 import { EU_CUPS, cupToMorph, morphToCup } from "./recipes.mjs";
 import { atlases, canvasSize, partsFor, views, visibleParts } from "./base-a.mjs";
 import { defaults, palette, paint, skinTones } from "./materials.mjs";
+import { hairstyles, hairParts } from "./hair.mjs";
 
 const $ = id => document.getElementById(id);
 const art = $("art");
@@ -181,6 +182,7 @@ function select(part) {
 function showGroup() {
   tiles.clear();
   $("parts").replaceChildren();
+  $("parts").classList.toggle("hair", $("group").value === "hair");
   for (const part of parts.filter(p => p.group === $("group").value)) {
     const tile = $("tile").content.firstElementChild.cloneNode(true);
     const button = tile.querySelector(".select");
@@ -202,7 +204,80 @@ function projection(name) {
   const layers = partsFor(name);
   for (const part of layers) makeSprite(part);
   fitChest(layers.find(p => p.id === "chest"), name);
-  return layers;
+  return layers.concat(hairParts(name, $("hairstyle").value, $("hairColor").value));
+}
+
+function refreshHair() {
+  const style = $("hairstyle").value;
+  $("hairGroup").disabled = style === "none";
+  if (style === "none" && $("group").value === "hair") $("group").value = "body";
+  parts = parts.filter(p => p.group !== "hair").concat(hairParts(view, style, $("hairColor").value));
+  showGroup();
+}
+
+function chooseHair(id) {
+  $("hairstyle").value = id;
+  state.solo = null;
+  for (const part of parts) if (part.group === "hair") state.hidden.delete(part.id);
+  refreshHair();
+}
+
+function openGallery() {
+  const portrait = partsFor("front").filter(p => p.y < 480);
+  for (const part of portrait) makeSprite(part);
+  const frame = document.createElement("canvas");
+  frame.width = 800;
+  frame.height = 480;
+  $("cuts").replaceChildren();
+  for (const { id, name, length } of hairstyles) {
+    const button = document.createElement("button");
+    button.dataset.style = id;
+    button.setAttribute("aria-pressed", $("hairstyle").value === id);
+    const layers = portrait.concat(hairParts("front", id, $("hairColor").value, frame.height));
+    assemble(frame, layers.sort((a, b) => a.depth - b.depth));
+    const thumb = document.createElement("canvas");
+    thumb.width = 320;
+    thumb.height = 240;
+    thumb.getContext("2d").drawImage(frame, 80, 0, 640, 480, 0, 0, 320, 240);
+    const caption = document.createElement("small");
+    caption.textContent = length;
+    button.append(thumb, name, caption);
+    button.onclick = () => {
+      chooseHair(id);
+      $("hairGallery").close();
+    };
+    $("cuts").append(button);
+  }
+  $("hairGallery").showModal();
+}
+
+function setupHair() {
+  let group;
+  for (const { id, name, length } of hairstyles) {
+    if (group?.label !== length) {
+      group = document.createElement("optgroup");
+      group.label = length;
+      $("hairstyle").append(group);
+    }
+    group.append(new Option(name, id));
+  }
+  $("styles").onclick = openGallery;
+  $("hairstyle").onchange = () => chooseHair($("hairstyle").value);
+  $("hairColor").oninput = refreshHair;
+  const presets = {
+    Ink: "#322f40", Chestnut: "#754941", Copper: "#bd6248", Honey: "#deb377",
+    Pearl: "#d7d4e4", Wisteria: $("hairColor").defaultValue, Rose: "#d789a2", Lagoon: "#468b90",
+  };
+  for (const [name, color] of Object.entries(presets)) {
+    const button = document.createElement("button");
+    button.title = name;
+    button.style.backgroundColor = color;
+    button.onclick = () => {
+      $("hairColor").value = color;
+      refreshHair();
+    };
+    $("hairSwatches").append(button);
+  }
 }
 
 function showView(name) {
@@ -248,6 +323,7 @@ function adjustChest(size) {
 }
 
 function setup() {
+  setupHair();
   for (const cup of EU_CUPS) $("cup").add(new Option(cup, cup));
   $("cup").oninput = () => adjustChest(cupToMorph($("cup").value));
   $("size").oninput = () => adjustChest($("size").valueAsNumber);
@@ -261,7 +337,7 @@ function setup() {
     $("view").append(button);
   }
   $("group").onchange = showGroup;
-  for (const control of $("materials").querySelectorAll("fieldset:not(.chest) :is(input, select)")) {
+  for (const control of $("materials").querySelectorAll("fieldset:not(.chest, .hair) :is(input, select)")) {
     control.oninput = () => {
       readMaterials();
       showView(view);
@@ -280,6 +356,9 @@ function setup() {
     state.solo = null;
     for (const check of $("limbs").querySelectorAll("input")) check.checked = true;
     $("outfit").value = defaults.outfit.region;
+    $("hairstyle").value = "none";
+    $("hairGroup").disabled = true;
+    $("hairColor").value = $("hairColor").defaultValue;
     $("tint").value = defaults.outfit.color;
     $("skin").value = $("customSkin").value = defaults.skin;
     $("outfitAlpha").value = defaults.outfit.alpha * 100;
@@ -299,6 +378,7 @@ function setup() {
   $("none").onclick = () => {
     state.solo = null;
     for (const part of views.flatMap(partsFor)) state.hidden.add(part.id);
+    for (const part of parts) state.hidden.add(part.id);
     render();
   };
   $("inspect").onclick = () => {
