@@ -5,48 +5,58 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish to Pages after checks pass on main
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 concurrency:
   group: persona-pages-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Validate Persona
-        run: node --test tests/*.test.mjs
-      - name: Stage static website
+          cache: npm
+      - name: Check JavaScript syntax
         run: |
-          mkdir _site _site/src _site/assets _site/assets/base-a _site/assets/mannequin
-          cp index.html reference.html inspector.html lab.html technical-inspector.html vector-studio.html _site/
-          cp src/*.mjs _site/src/
-          cp assets/studio.css assets/review.css assets/views.css _site/assets/
-          cp assets/mannequin/{front,back,side,limbs,face,torso}.png _site/assets/mannequin/
-          cp assets/base-a/manifest.json _site/assets/base-a/
-          node <<'JS'
-          const { copyFileSync } = require('node:fs');
-          for (const { file } of require('./assets/base-a/manifest.json').layers) {
-            copyFileSync('assets/base-a/' + file, '_site/assets/base-a/' + file);
-          }
-          JS
-          touch _site/.nojekyll
-          printf '%s\n' "$GITHUB_SHA" > _site/version.txt
-      - uses: actions/upload-pages-artifact@v3
-        if: github.ref == 'refs/heads/main'
+          for file in src/*.mjs scripts/*.mjs tests/*.mjs tests/browser/*.mjs playwright.config.mjs; do
+            node --check "$file"
+          done
+      - name: Check docs, geometry, assets, materials and recipes
+        run: npm test
+      - name: Stage static website
+        run: npm run stage
+      - name: Install locked browser test tooling
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Test staged Pages files and desktop and mobile layouts
+        run: npm run test:browser
+      - name: Save review images and failure evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
         with:
-          path: _site
+          name: persona-review
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 5
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.publish)
+        with:
+          path: _site/Persona
 
   deploy:
     needs: build
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.publish)
     runs-on: ubuntu-latest
     permissions:
       pages: write

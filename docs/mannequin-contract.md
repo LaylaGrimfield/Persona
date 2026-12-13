@@ -41,7 +41,7 @@ The current test garment is exactly the same torso path with a different materia
 5. Obtain approval for the canonical mannequin before authoring finished character art.
 
 ## Verification
-Run `node tests/mannequin.test.mjs` to check 1,001 diagnostic chest samples for anchor and unrelated path stability, monotonic width and garment contour parity. It also checks exact keys, clamping and nonfinite input rejection. Review the rendered artwork, collisions and occlusion separately.
+GitHub Actions runs `tests/mannequin.test.mjs` to check 1,001 diagnostic chest samples for anchor and unrelated path stability, monotonic width and garment contour parity. It also checks exact keys, clamping and nonfinite input rejection. Review the rendered artwork, collisions and occlusion separately.
 
 ## Cup semantics and scalable generation
 

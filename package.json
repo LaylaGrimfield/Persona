@@ -1,0 +1,12 @@
+{
+  "name": "persona-review",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "stage": "node scripts/stage.mjs",
+    "test:browser": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0"
+  }
+}

@@ -18,7 +18,7 @@ Use the Change request form for features, presets, bindings, bug fixes and desig
 ## Review checklist
 - Follow the Base A adult humanoid design with neutral EU AA at zero. Record any approved design changes with the associated issue.
 - For artwork and placement, compare front, left, right and back at the same scale. Confirm a missing left arm stays absent when turning and the right arm remains independently available. Repeat for the opposite side and legs. Preserve overlapping source pixels, joint alignment and export registration.
-- Run `node --test tests/*.test.mjs` from the repository root. See [local development](README.md#local-development) for manual checks.
+- Link the [GitHub Actions run](README.md#automated-checks) for the reviewed commit. Use its review images for visual checks. Repeat only a failing or uncovered check locally when needed.
 - Reuse and mask-first decisions documented.
 - Minimal, independent, versioned components with no fused optional features.
 - Parameter coverage, deformation, anchors, occlusion and style validated with evidence.

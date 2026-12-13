@@ -19,12 +19,22 @@ The homepage assembles [transparent artwork](assets/mannequin/README.md) in four
 
 **Art review is open.** The new artwork extends [#122](https://github.com/LaylaGrimfield/Persona/issues/122#issuecomment-7658896303) to both profiles and the rear. The profiles use symmetric source art with separate anatomical bindings. Anatomy, motion coverage and fit still require visual approval. The review has no rig, tracking, additional validated morphs or external VTuber package.
 
+## Automated checks
+
+[GitHub Actions](https://github.com/LaylaGrimfield/Persona/actions/workflows/pages.yml) runs the full suite on pull requests and pushes to `main`. For an on-demand check, select **Run workflow** and a branch. Leave **Publish to Pages** off to test without deploying. A push to `main` publishes automatically after the checks pass.
+
+- Node.js checks module syntax, local documentation links, geometry, registration, recipes, source artwork, skin and outfit masks.
+- Playwright runs Chrome against the staged `/Persona/` site, checks its file list and compares served bytes with the checkout. Desktop and mobile viewport tests cover all six routes, the four views, every missing limb, presets, inspection, diagnostic morphs and PNG output.
+- Download **persona-review** from the run for desktop and mobile screenshots, a neutral four-view PNG, the missing-left-arm comparison and any failure screenshots. GitHub keeps these for five days. Review anatomy, styling and joins by eye.
+- The [workflow](.github/workflows/pages.yml) publishes only the tested site files from `main`. It verifies the live commit in `version.txt`, the inspector controls and the materials module. No scheduled jobs run.
+
+Use the results for the current revision. Routine local runs are unnecessary. For targeted debugging with Node.js 22, run a single suite such as `node --test tests/materials.test.mjs`. To reproduce a browser failure with Python 3 and Google Chrome installed, run `npm ci --ignore-scripts`, `npm run stage`, then `npm run test:browser -- --project=desktop -g "solo"`. The test server starts and stops automatically.
+
 ## Local development
 
-Use Node.js 22 (as in CI) and Python 3. No package install or build step is required. Run from the repository root.
+The static preview needs only Python 3. From the repository root run
 
 ```sh
-node --test tests/*.test.mjs
 python3 -m http.server 3000 --bind 127.0.0.1
 ```
 
@@ -44,5 +54,3 @@ The diagnostic AA–L labels are artistic anchors. The prototypes interpolate ch
 ## Contributing and deployment
 
 Read [AGENTS.md](AGENTS.md) and [CONTRIBUTING.md](CONTRIBUTING.md). The [asset contract](docs/asset-contract.md), [mannequin contract](docs/mannequin-contract.md) and [VTuber architecture](docs/vtuber-architecture.md) describe compatibility and approval requirements.
-
-[GitHub Actions](.github/workflows/pages.yml) runs tests and stages the site on pull requests and pushes to `main`. Only `main` can deploy to Pages. Set Pages source to GitHub Actions. After deployment the workflow checks the live commit in `version.txt`, the inspector page and its materials module. No scheduled artwork jobs run.

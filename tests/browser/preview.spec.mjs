@@ -1,0 +1,140 @@
+import { readFile } from "node:fs/promises";
+import { expect, test } from "./fixtures.mjs";
+
+const counts = { front: 34, left: 25, right: 25, back: 20 };
+const views = Object.keys(counts);
+const turn = (page, view) => page.locator('#view [value="' + view + '"]').click();
+
+test.beforeEach(async ({ page }) => {
+  await page.goto("./");
+  await expect(page.locator("#export")).toBeEnabled();
+  await expect(page.locator("#status")).toHaveText("34 / 34 layers visible");
+});
+
+// Compare decoded RGBA values, not the browser's choice of PNG compression.
+// Only a short digest per frame crosses the browser boundary during rendering.
+async function frames(page, png) {
+  return page.locator("#art").evaluate(async (canvas, encoded) => {
+    let source = canvas;
+    if (encoded) {
+      source = new Image();
+      source.src = "data:image/png;base64," + encoded;
+      await source.decode();
+    }
+    const frame = document.createElement("canvas");
+    frame.width = 800;
+    frame.height = 2400;
+    const ctx = frame.getContext("2d", { willReadFrequently: true });
+    const result = [];
+    for (let x = 0; x < source.width; x += frame.width) {
+      ctx.clearRect(0, 0, frame.width, frame.height);
+      ctx.drawImage(source, -x, 0);
+      const rgba = ctx.getImageData(0, 0, frame.width, frame.height).data;
+      const hash = await crypto.subtle.digest("SHA-256", rgba);
+      result.push(Array.from(new Uint8Array(hash)));
+    }
+    return result;
+  }, png?.toString("base64"));
+}
+
+async function checkExport(page, button, name, expected, saveTo) {
+  const pending = page.waitForEvent("download");
+  await page.locator(button).click();
+  const file = await pending;
+  expect(file.suggestedFilename()).toBe("persona-base-a-" + name + ".png");
+  const png = await readFile(await file.path());
+  expect(png.readUInt32BE(16)).toBe(expected.length * 800);
+  expect(png.readUInt32BE(20)).toBe(2400);
+  expect(png[25]).toBe(6); // RGBA
+  expect(await frames(page, png)).toEqual(expected);
+  if (saveTo) await file.saveAs(saveTo);
+}
+
+test("all views, responsive controls and neutral sheet", async ({ page }, info) => {
+  await page.screenshot({ path: info.outputPath("inspector.png"), fullPage: true });
+  const expected = [];
+  for (const view of views) {
+    await turn(page, view);
+    await expect(page.locator("#status")).toHaveText(counts[view] + " / " + counts[view] + " layers visible");
+    await expect(page.locator("#art")).toHaveAttribute("aria-label", "Base A · " + view + " view");
+    expected.push(...await frames(page));
+  }
+  expect(new Set(expected.map(String)).size).toBe(4);
+  await checkExport(page, "#sheet", "four-views", expected,
+    info.project.name === "desktop" ? info.outputPath("four-views.png") : undefined);
+  await page.selectOption("#skin", "custom");
+  await page.selectOption("#outfit", "both");
+  for (const width of [320, 375, 539, 541, 720, 840, 1041, 1200, 1600]) {
+    await page.setViewportSize({ width, height: 820 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  }
+});
+
+for (const limb of ["arm-left", "arm-right", "leg-left", "leg-right"]) {
+  test(limb + " omission matches hiding its three layers in each view and PNG", async ({ page }, info) => {
+    const [kind, side] = limb.split("-");
+    const names = kind === "arm" ? ["Upper arm", "Forearm", "Hand"] : ["Thigh", "Lower leg", "Foot"];
+    const suffix = side === "left" ? " L" : " R";
+    const toggle = label => page.getByRole("button", { name: "Show " + label, exact: true });
+    const expected = [];
+    // Hide individual layers independently to establish the expected pixels.
+    for (const name of names) await toggle(name + suffix).click();
+    for (const view of views) {
+      await turn(page, view);
+      expected.push(...await frames(page));
+    }
+    await page.click("#all");
+    await page.uncheck('#limbs [value="' + limb + '"]');
+    for (const [index, view] of views.entries()) {
+      await turn(page, view);
+      await expect(page.locator(".tile.omitted")).toHaveCount(3);
+      await expect(page.locator("#status")).toHaveText((counts[view] - 3) + " / " + counts[view] + " layers visible");
+      for (const name of names) {
+        await expect(toggle(name + suffix)).toBeDisabled();
+        await expect(toggle(name + (side === "left" ? " R" : " L"))).toHaveAttribute("aria-pressed", "true");
+      }
+      expect(await frames(page), view).toEqual([expected[index]]);
+    }
+    const review = limb === "arm-left" && info.project.name === "desktop";
+    await checkExport(page, "#sheet", "four-views", expected, review ? info.outputPath("without-left-arm.png") : undefined);
+    await page.click("#reset");
+    await expect(page.locator("#limbs input:checked")).toHaveCount(4);
+    expect(await frames(page)).not.toEqual([expected[0]]);
+  });
+}
+
+test("solo, inspection, restore and transparent exports exclude guides", async ({ page }) => {
+  await page.selectOption("#skin", "custom");
+  await page.locator("#customSkin").fill("#925137");
+  await page.selectOption("#outfit", "both");
+  await page.locator("#tint").fill("#3d8496");
+  await page.locator("#outfitAlpha").fill("65");
+  await page.uncheck('[value="arm-left"]');
+  const expected = [];
+  for (const view of views) {
+    await turn(page, view);
+    expected.push(...await frames(page));
+  }
+  await turn(page, "front");
+  await page.getByRole("button", { name: "Upper arm R", exact: true }).click();
+  await page.check("#solo");
+  await expect(page.locator("#status")).toHaveText("1 / 34 layers visible");
+  await page.click("#inspect");
+  await expect(page.locator("#inspection")).toBeVisible();
+  expect(await page.locator("#pixels canvas").evaluate(canvas => canvas.toDataURL()))
+    .toBe(await page.locator("#detail canvas").evaluate(canvas => canvas.toDataURL()));
+  await page.getByRole("button", { name: "Close" }).click();
+  const solo = await frames(page);
+  await page.check("#checker");
+  await page.check("#highlight");
+  await checkExport(page, "#save", "front-upper-arm-right", solo);
+  await page.click("#restore");
+  await checkExport(page, "#export", "front-visible", [expected[0]]);
+  await checkExport(page, "#sheet", "four-views", expected);
+  await page.click("#none");
+  await turn(page, "back");
+  await expect(page.locator("#export")).toBeDisabled();
+  await expect(page.locator("#sheet")).toBeDisabled();
+  await page.click("#all");
+  await expect(page.locator("#status")).toHaveText("17 / 20 layers visible");
+});
